@@ -1,0 +1,231 @@
+[
+  {
+    "id": "hidroclima-studio",
+    "name": "HidroClima Studio",
+    "version": "v1.0.0",
+    "domain": "Hidrología, Clima y Pavimentos",
+    "category": "hidrologia",
+    "status": "Disponible",
+    "status_class": "status-live",
+    "featured": true,
+    "license": "MIT · Código Abierto",
+    "platform": "Windows 10 / 11 (x64)",
+    "short": "Suite de escritorio para series climáticas diarias, curvas IDF (RAS / INVIAS), balance hídrico FAO-56, geotecnia de lluvias SGC, erosividad RUSLE y diseño térmico de pavimentos (TMAP / Superpave PG).",
+    "tags": ["IDF RAS/INVIAS", "FAO-56", "SGC R3–R15", "TMAP / PG", "RUSLE / SPEI"],
+    "features": [
+      "Catálogo local precargado con 8.973 estaciones de Colombia (33 departamentos, 1.121 municipios) y puente abierto hacia Datos Abiertos (datos.gov.co), Open-Meteo ERA5 y NASA POWER.",
+      "Ponderación espacial sobre corredores KML, KMZ y GeoJSON mediante Distancia Inversa Ponderada (IDW), Polígonos de Thiessen o pesos manuales.",
+      "Modelación de máximos diarios P24h (Gumbel, Log-Normal, Log-Pearson III y GEV), 4 metodologías IDF, Bloques Alternos e hidrogramas SCS-CN / Kirpich.",
+      "Balance hídrico cíclico (Penman-Monteith FAO-56 y Thornthwaite), índices climáticos (Caldas-Lang, Holdridge, Köppen-Geiger, ENA-IDEAM), pruebas Pettitt y ETCCDI.",
+      "Módulo geotécnico SGC (lluvias antecedentes R1–R90 y envolvente R3–R15) y cálculo térmico Shell Carta W (TMAP) + Superpave PG (LTPP 98 %).",
+      "Exportación automatizada en 17 formatos: PDF técnico multipágina, Word (.docx), Excel de 10 hojas con fórmulas vivas (.xlsx), SWMM/HEC-HMS CSV, MEPDG XML/TXT, GeoJSON, KML, .hclim y 7 figuras HD."
+    ],
+    "standards": ["RAS Res. 0330/2017", "Manual de Drenaje INVIAS", "Guías Metodológicas SGC", "Términos de Referencia ANLA", "FAO-56 / OMM ETCCDI", "LTPP Superpave & Shell"],
+    "downloads": [
+      {
+        "label": "Instalador Windows (Setup 1.0.0)",
+        "meta": "HidroClimaStudio-Setup-1.0.0.exe · Asistente clásico por usuario",
+        "url": "https://github.com/pperillav/HidroClima-Studio/releases/latest/download/HidroClimaStudio-Setup-1.0.0.exe"
+      },
+      {
+        "label": "Versión Portable (.zip)",
+        "meta": "HidroClimaStudio-1.0.0-Windows-Portable.zip · Sin instalación",
+        "url": "https://github.com/pperillav/HidroClima-Studio/releases/latest/download/HidroClimaStudio-1.0.0-Windows-Portable.zip"
+      },
+      {
+        "label": "Código Fuente en GitHub",
+        "meta": "github.com/pperillav/HidroClima-Studio · Licencia MIT",
+        "url": "https://github.com/pperillav/HidroClima-Studio"
+      }
+    ],
+    "manuals": [
+      {
+        "code": "HC-DOC-01",
+        "title": "Manual de Información General",
+        "desc": "Arquitectura, fuentes abiertas e instalación en Windows.",
+        "url": "docs/manuals/01_Manual_Informacion_General.pdf"
+      },
+      {
+        "code": "HC-DOC-02",
+        "title": "Manual Tutorial y Casos Prácticos",
+        "desc": "Ejercicio paso a paso sobre Bogotá D.C. (21205791 + 21205580).",
+        "url": "docs/manuals/02_Manual_Tutorial.pdf"
+      },
+      {
+        "code": "HC-DOC-03",
+        "title": "Manual Científico y Formulación",
+        "desc": "Ecuaciones completas FAO-56, INVIAS, SGC, RUSLE, SPEI y TMAP.",
+        "url": "docs/manuals/03_Manual_Cientifico.pdf"
+      },
+      {
+        "code": "HC-DOC-04",
+        "title": "Manual de Referencia y Verificación",
+        "desc": "Referencia de interfaz, 17 exportaciones y pruebas de validación.",
+        "url": "docs/manuals/04_Manual_Referencia_y_Verificacion.pdf"
+      }
+    ]
+  },
+  {
+    "id": "slope",
+    "name": "Slope",
+    "version": "En desarrollo",
+    "domain": "Geotecnia y Estabilidad de Taludes",
+    "category": "geotecnia",
+    "status": "En desarrollo",
+    "status_class": "status-dev",
+    "featured": false,
+    "license": "Código Abierto",
+    "platform": "Windows / Python",
+    "short": "Análisis bidimensional de estabilidad de taludes y laderas por equilibrio límite en suelos residuales, macizos rocosos fracturados y presiones de poro variables.",
+    "tags": ["Bishop / Morgenstern-Price", "Spencer", "Hoek-Brown", "Pseudoestático NSR-10"],
+    "features": [
+      "Superficies de falla circulares y poligonales compuestas mediante métodos de Bishop Simplificado, Janbu, Spencer y Morgenstern-Price.",
+      "Criterios de resistencia Mohr-Coulomb, Hoek-Brown generalizado y Barton-Bandis para macizos rocosos.",
+      "Incorporación de niveles freáticos, coeficientes ru y análisis pseudoestático según espectros sísmicos NSR-10.",
+      "Generación de perfiles vectoriales SVG/PDF con distribución de esfuerzos por dovela."
+    ],
+    "standards": ["NSR-10 Título H", "Manual de Estabilidad de Taludes INVIAS", "Guías SGC Amenaza por Movimientos en Masa"]
+  },
+  {
+    "id": "logs",
+    "name": "Logs",
+    "version": "v1.1.0",
+    "domain": "Geología e Investigación del Subsuelo",
+    "category": "geologia",
+    "status": "Disponible",
+    "status_class": "status-live",
+    "featured": false,
+    "license": "MIT · Código Abierto",
+    "platform": "Windows 10 / 11 (x64)",
+    "short": "Suite de escritorio offline para registro de perforaciones rotatorias y SPT, registro fotográfico, mapa GIS, correcciones N60/(N1)60, columnas litológicas a escala y secciones geológicas con puente AutoCAD/Civil 3D (.DXF, AutoLISP .LSP y .DWG).",
+    "tags": ["Columnas Litológicas", "SPT N60 / RQD", "Puente CAD / LSP / DXF", "AGS 4.1"],
+    "features": [
+      "Captura estructurada de perforaciones offline (estratos USCS/litología, SPT n1/n2/n3 con rechazo R, recobro TCR/RQD, nivel freático y registro fotográfico por muestra).",
+      "Motor geotécnico integrado: validación de intervalos, cálculo automático de N de campo, N60 y (N1)60, estimación preliminar de parámetros y clasificación sísmica de perfil NSR-10 A.2.4.",
+      "Correlación estratigráfica multipozo a lo largo de corredores o ejes viales cortando topografía desde curvas DXF o perfiles altimétricos.",
+      "Entrega CAD editable multi-formato: archivos DXF AC1009 por capas (bloques y líneas DASHED), rutina AutoLISP (.lsp) para insertar con HATCH nativos sobre cualquier .DWG abierto, más PDFs corporativos, Excel formulado y AGS 4.1."
+    ],
+    "standards": ["ASTM D1586", "ASTM D6032 (RQD)", "ASTM D2487 (USCS)", "Esquema AGS", "NSR-10 H.3 / A.2.4"],
+    "downloads": [
+      {
+        "label": "Instalador Windows (Setup 1.1.0)",
+        "meta": "Logs-Setup-1.1.0.exe · Asistente clásico por usuario",
+        "url": "https://github.com/benchlinelabs/Logs/releases/latest/download/Logs-Setup-1.1.0.exe"
+      },
+      {
+        "label": "Versión Portable (.zip)",
+        "meta": "Logs-1.1.0-Windows-Portable.zip · Sin instalación",
+        "url": "https://github.com/benchlinelabs/Logs/releases/latest/download/Logs-1.1.0-Windows-Portable.zip"
+      },
+      {
+        "label": "Código Fuente en GitHub",
+        "meta": "github.com/benchlinelabs/Logs · Licencia MIT",
+        "url": "https://github.com/benchlinelabs/Logs"
+      }
+    ]
+  },
+  {
+    "id": "geophys",
+    "name": "Geophys",
+    "version": "En desarrollo",
+    "domain": "Geofísica Aplicada",
+    "category": "geofisica",
+    "status": "En desarrollo",
+    "status_class": "status-dev",
+    "featured": false,
+    "license": "Código Abierto",
+    "platform": "Windows / Python",
+    "short": "Procesamiento, visualización e interpretación de sondeos eléctricos verticales (SEV), tomografías de resistividad eléctrica (ERT), refracción sísmica y perfiles MASW Vs30.",
+    "tags": ["Refracción Sísmica", "MASW Vs30", "Tomografía ERT", "Curvas SEV"],
+    "features": [
+      "Lectura de arreglos geofísicos estándar (Wenner, Schlumberger, Dipolo-Dipolo y tendidos sísmicos SEG-2/SU).",
+      "Trazado de curvas tiempo-distancia (dromocronas), curvas de dispersión Rayleigh y cálculo ponderado de Vs30.",
+      "Integración conjunta de secciones de resistividad aparente y velocidad de ondas de corte con registros de perforación.",
+      "Clasificación sísmica automática del perfil de suelo para estudios de microzonificación y diseño estructural."
+    ],
+    "standards": ["NSR-10 A.2.4 (Perfil de Suelo Vs30)", "ASTM D5777", "ASTM D6431"]
+  },
+  {
+    "id": "geolab",
+    "name": "GeoLab",
+    "version": "En desarrollo",
+    "domain": "Laboratorio de Suelos, Rocas y Pavimentos",
+    "category": "geotecnia",
+    "status": "En desarrollo",
+    "status_class": "status-dev",
+    "featured": false,
+    "license": "Código Abierto",
+    "platform": "Windows / Web",
+    "short": "Cálculo normativo, control de calidad y emisión de reportes para ensayos de caracterización física, compactación, CBR y resistencia mecánica de suelos y agregados.",
+    "tags": ["SUCS / AASHTO", "Proctor y CBR", "Consolidación", "Triaxial / Corte"],
+    "features": [
+      "Clasificación automática USCS (SUCS) y AASHTO a partir de granulometría por tamizado/hidrómetro y límites de Atterberg.",
+      "Ajuste polinómico de curvas de compactación Proctor Estándar/Modificado y cálculo de relación de soporte CBR.",
+      "Determinación gráfica de presión de preconsolidación (Casagrande) y coeficientes Cc, Cr y Cv en consolidación 1D.",
+      "Ajuste de envolventes de falla Mohr-Coulomb (c', φ') para ensayos de corte directo y compresión triaxial CU/CD/UU."
+    ],
+    "standards": ["Normas de Ensayo INVIAS (INV E)", "ASTM D2487 / D4318 / D1557 / D1883 / D2435"]
+  },
+  {
+    "id": "foundations",
+    "name": "Foundations",
+    "version": "Planificado",
+    "domain": "Cimentaciones Superficiales y Profundas",
+    "category": "geotecnia",
+    "status": "Planificado",
+    "status_class": "status-plan",
+    "featured": false,
+    "license": "MIT · Código Abierto",
+    "platform": "Windows / Python",
+    "short": "Diseño, verificación normativa y optimización multicriterio de zapatas, losas y grupos de pilotes conectados con perfiles estratigráficos reales de sondeos.",
+    "tags": ["Zapatas & Losas", "Pilotes & Grupos", "Asentamientos 1D/3D", "Exportación DXF / PDF"],
+    "features": [
+      "Capacidad portante y asentamientos para cimentaciones superficiales (Terzaghi, Meyerhof, Hansen y Vesic) bajo cargas inclinadas, excéntricas y nivel freático.",
+      "Ábacos L × D y optimización multicriterio para grupos de pilotes (capacidad por fuste y punta, eficiencia Converse-Labarre, volumen de concreto y análisis lateral).",
+      "Asentamiento de balsa equivalente (Steinbrenner, Fox y consolidación Terzaghi) con verificación de distorsiones angulares entre columnas vecinas.",
+      "Lectura directa de perfiles multicapa desde Logs, importación de ejes estructurales en DXF y emisión de memorias PDF, Word (.docx) y Excel formulado."
+    ],
+    "standards": ["NSR-10 Título H / C", "FHWA GEC-12 (Pilotes)", "AASHTO LRFD", "ASTM / INV E"]
+  },
+  {
+    "id": "monitor",
+    "name": "Monitor",
+    "version": "Planificado",
+    "domain": "Instrumentación y Auscultación Geotécnica",
+    "category": "geotecnia",
+    "status": "Planificado",
+    "status_class": "status-plan",
+    "featured": false,
+    "license": "Código Abierto",
+    "platform": "Python / Multiplataforma",
+    "short": "Procesamiento, control de calidad y análisis de series temporales para inclinómetros, piezómetros de cuerda vibrante, celdas de asentamiento y deformación en obras geotécnicas.",
+    "tags": ["Inclinómetros", "Piezómetros VW", "Asentamientos", "Umbrales de Alerta"],
+    "features": [
+      "Lectura y reducción de perfiles inclinómetricos incrementales y acumulados (ejes A/B y vector resultante) frente a profundidad.",
+      "Cálculo calibrado de presiones de poro en piezómetros de cuerda vibrante con corrección barométrica y térmica.",
+      "Seguimiento de series temporales para celdas de asentamiento, extensómetros multipunto, prismas y fisurómetros.",
+      "Correlación automática de deformaciones y presiones de poro frente a avances constructivos, lluvia detonante y umbrales de alerta."
+    ],
+    "standards": ["ASTM D6230 (Inclinómetros)", "NSR-10 / Guías de Auscultación", "SGC / Gestión de Riesgo"]
+  },
+  {
+    "id": "insar",
+    "name": "InSAR & Risk",
+    "version": "Planificado",
+    "domain": "Teledetección y Amenazas Naturales",
+    "category": "teledeteccion",
+    "status": "Planificado",
+    "status_class": "status-plan",
+    "featured": false,
+    "license": "Código Abierto",
+    "platform": "Python / Multiplataforma",
+    "short": "Análisis multitemporal de desplazamientos superficiales mediante interferometría radar (InSAR Sentinel-1) e integración con inventarios de susceptibilidad y riesgo.",
+    "tags": ["Sentinel-1 InSAR", "Series SBAS/PSI", "Velocidad LOS", "Susceptibilidad"],
+    "features": [
+      "Ingesta de series temporales interferométricas (LOS ascendente/descendente y descomposición vertical / Este-Oeste).",
+      "Correlación espacial de tasas de subsidencia y reptación activa con umbrales detonantes de lluvia y litología.",
+      "Generación de cartografía vectorial (GeoPackage / GeoJSON) para estudios de gestión del riesgo y ordenamiento territorial."
+    ],
+    "standards": ["Decreto 1077 de 2015 (Estudios Básicos y Detallados)", "Guías Metodológicas SGC / UNGRD"]
+  }
+]

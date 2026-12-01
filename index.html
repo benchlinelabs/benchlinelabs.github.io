@@ -27,6 +27,7 @@
       <nav class="header-nav" aria-label="Navegación principal">
         <a href="#ecosistema">Ecosistema</a>
         <a href="#hidroclima">HidroClima Studio</a>
+        <a href="#slope">Slope</a>
         <a href="#logs">Logs</a>
         <a href="#flujo">Flujo &amp; CAD</a>
         <a href="#recorrido">Recorrido</a>
@@ -56,6 +57,7 @@
           <li><a href="#inicio" class="sidebar-link active" data-toc-ref="inicio">Inicio</a></li>
           <li><a href="#ecosistema" class="sidebar-link" data-toc-ref="ecosistema">Ecosistema Benchline</a></li>
           <li><a href="#hidroclima" class="sidebar-link" data-toc-ref="hidroclima">HidroClima Studio <span class="mini-pill">v1.0.0</span></a></li>
+          <li><a href="#slope" class="sidebar-link" data-toc-ref="slope">Slope <span class="mini-pill">v1.0.0</span></a></li>
           <li><a href="#logs" class="sidebar-link" data-toc-ref="logs">Logs <span class="mini-pill">v1.1.0</span></a></li>
           <li><a href="#flujo" class="sidebar-link" data-toc-ref="flujo">Flujo Técnico &amp; SPT</a></li>
           <li><a href="#recorrido" class="sidebar-link" data-toc-ref="recorrido">Recorrido Visual</a></li>
@@ -78,6 +80,7 @@
           <li><a href="#recursos" class="sidebar-link" data-toc-ref="recursos">Fuentes Abiertas</a></li>
           <li><a href="#licencia" class="sidebar-link" data-toc-ref="licencia">Licencia MIT &amp; Citación</a></li>
           <li><a href="https://github.com/pperillav/HidroClima-Studio" target="_blank" rel="noopener" class="sidebar-link">HidroClima-Studio ↗</a></li>
+          <li><a href="https://github.com/benchlinelabs/Slope" target="_blank" rel="noopener" class="sidebar-link">Slope (GitHub) ↗</a></li>
           <li><a href="https://github.com/benchlinelabs/Logs" target="_blank" rel="noopener" class="sidebar-link">Logs (GitHub) ↗</a></li>
           <li><a href="https://github.com/benchlinelabs" target="_blank" rel="noopener" class="sidebar-link">benchlinelabs ↗</a></li>
         </ul>
@@ -102,16 +105,16 @@
 
         <div class="cta-row">
           <a href="#hidroclima" class="pill-btn pill-btn-primary">HidroClima Studio v1.0.0</a>
+          <a href="#slope" class="pill-btn pill-btn-primary" style="background:var(--primary-hover);">Slope v1.0.0</a>
           <a href="#logs" class="pill-btn pill-btn-primary" style="background:var(--accent);">Logs v1.1.0</a>
           <a href="#ecosistema" class="pill-btn pill-btn-neutral">Ecosistema</a>
           <a href="#manuales" class="pill-btn pill-btn-neutral">Manuales PDF</a>
         </div>
 
         <div class="spec-strip">
-          <span>Windows 10/11 (x64)</span>
-          <span>2 apps v1.0–1.1 operativas</span>
-          <span>DXF · AutoLISP .LSP · PDF · XLSX · AGS</span>
-          <span>Casos reales Bogotá D.C.</span>
+          <span>Windows (Setup + Portable .ZIP) · macOS · Linux · pip install</span>
+          <span>3 apps v1.0–1.1 operativas</span>
+          <span>LEM · FEM SSRM · DXF / LSP · IDF · AGS</span>
           <span>Licencia MIT</span>
         </div>
 
@@ -120,6 +123,8 @@
           <div class="showcase-switcher" role="tablist" aria-label="Vistas de escritorio Benchline">
             <button type="button" class="showcase-tab active" data-showcase-key="gis">HidroClima · GIS</button>
             <button type="button" class="showcase-tab" data-showcase-key="eng">HidroClima · IDF</button>
+            <button type="button" class="showcase-tab" data-showcase-key="slope_lem">Slope · LEM 2D</button>
+            <button type="button" class="showcase-tab" data-showcase-key="slope_fem">Slope · FEM SSRM</button>
             <button type="button" class="showcase-tab" data-showcase-key="logs_sec">Logs · Sección 2D CAD</button>
             <button type="button" class="showcase-tab" data-showcase-key="logs_col">Logs · Columna 1D</button>
             <button type="button" class="showcase-tab" data-showcase-key="dark">Modo Oscuro</button>
@@ -171,14 +176,28 @@
               <strong>HidroClimaStudio-Setup-1.0.0.exe</strong>
               <small>Instalador clásico Windows x64 · sin privilegios de administrador</small>
             </div>
-            <span class="dl-badge">Descargar EXE</span>
+            <span class="dl-badge">Windows Setup</span>
           </a>
           <a class="download-tile" href="https://github.com/pperillav/HidroClima-Studio/releases/latest/download/HidroClimaStudio-1.0.0-Windows-Portable.zip" target="_blank" rel="noopener">
             <div>
               <strong>HidroClimaStudio-1.0.0-Portable.zip</strong>
-              <small>Distribución autocontenida sin instalación</small>
+              <small>Distribución autocontenida sin instalación (USB / carpeta local)</small>
             </div>
             <span class="dl-badge secondary">Portable .ZIP</span>
+          </a>
+          <a class="download-tile" href="https://github.com/pperillav/HidroClima-Studio/releases" target="_blank" rel="noopener">
+            <div>
+              <strong>macOS (.zip) &amp; Linux (.tar.gz)</strong>
+              <small>Compilados nativos Apple Silicon / Intel y estaciones Linux</small>
+            </div>
+            <span class="dl-badge secondary">macOS / Linux</span>
+          </a>
+          <a class="download-tile" href="https://github.com/pperillav/HidroClima-Studio#instalación-multiplataforma" target="_blank" rel="noopener">
+            <div>
+              <strong><code>pip install git+https://github.com/pperillav/HidroClima-Studio.git</code></strong>
+              <small>Paquete Python multiplataforma · comando <code>hidroclima-studio</code></small>
+            </div>
+            <span class="dl-badge secondary">pip install</span>
           </a>
         </div>
 
@@ -206,6 +225,68 @@
         </div>
       </section>
 
+      <!-- SLOPE DOWNLOADS & GEOTECHNICAL STABILITY -->
+      <section id="slope" class="content-section" data-toc-section>
+        <div class="sec-header">
+          <h2>Slope v1.0.0 — Estabilidad de Taludes 2D, Filtración FEM y SSRM</h2>
+          <p>Modelación acoplada bajo una única definición geométrica: Equilibrio Límite (7 métodos LEM + no circular), filtración Darcy P1, Reducción de Resistencia FEM SSRM, sísmica de Newmark y confiabilidad Monte Carlo.</p>
+        </div>
+
+        <div class="release-grid">
+          <a class="download-tile" href="https://github.com/benchlinelabs/Slope/releases/latest/download/Slope-Setup-1.0.0.exe" target="_blank" rel="noopener">
+            <div>
+              <strong>Slope-Setup-1.0.0.exe</strong>
+              <small>Instalador clásico Windows x64 · incluye visor 2D, FEM y puente AutoLISP</small>
+            </div>
+            <span class="dl-badge">Windows Setup</span>
+          </a>
+          <a class="download-tile" href="https://github.com/benchlinelabs/Slope/releases/latest/download/Slope-1.0.0-Windows-Portable.zip" target="_blank" rel="noopener">
+            <div>
+              <strong>Slope-1.0.0-Windows-Portable.zip</strong>
+              <small>Versión portable autocontenida sin instalación (USB / local)</small>
+            </div>
+            <span class="dl-badge secondary">Portable .ZIP</span>
+          </a>
+          <a class="download-tile" href="https://github.com/benchlinelabs/Slope/releases" target="_blank" rel="noopener">
+            <div>
+              <strong>Slope-1.0.0-macOS (.dmg / .zip) &amp; Linux</strong>
+              <small>Aplicación nativa macOS 11+ y paquete portátil Linux x64</small>
+            </div>
+            <span class="dl-badge secondary">macOS / Linux</span>
+          </a>
+          <a class="download-tile" href="https://github.com/benchlinelabs/Slope/releases/latest/download/geoslope_studio-1.0.0-py3-none-any.whl" target="_blank" rel="noopener">
+            <div>
+              <strong><code>pip install geoslope-studio</code> (Git / .whl)</strong>
+              <small>Paquete Python multiplataforma · comando <code>slope-app</code></small>
+            </div>
+            <span class="dl-badge secondary">pip install</span>
+          </a>
+        </div>
+
+        <div class="highlights-grid">
+          <article class="hl-card">
+            <div class="hl-domain">Equilibrio Límite 2D (7 Métodos)</div>
+            <h3>Bishop · Janbu · Spencer · Morgenstern-Price</h3>
+            <p>Incluye Fellenius, Corps of Engineers y Lowe-Karafiath, falla poligonal no circular sobre estratos débiles, criterio de roca <code>Hoek-Brown (2002)</code> con tangente exacta de Balmer, grieta de tracción y anclajes activos.</p>
+          </article>
+          <article class="hl-card">
+            <div class="hl-domain">Elementos Finitos P1 (FEM)</div>
+            <h3>Filtración Darcy &amp; Reducción SSRM</h3>
+            <p>Malla triangular conforme al perfil del talud para presión de poros <code>u(x, z)</code> e isobara freática, acoplada a plasticidad Mohr-Coulomb (<em>Griffiths &amp; Lane</em>) para obtener el factor <code>SRF</code> y la banda cortante plástica.</p>
+          </article>
+          <article class="hl-card">
+            <div class="hl-domain">Sísmica, Probabilidad &amp; Sensibilidad</div>
+            <h3>Newmark k<sub>y</sub> / D<sub>n</sub>, Monte Carlo &amp; Tornado</h3>
+            <p>Cálculo del coeficiente de fluencia sísmica <code>k<sub>y</sub></code>, desplazamiento permanente (<em>Ambraseys-Menu</em>), índice de confiabilidad <code>&beta;</code> y probabilidad de falla <code>P<sub>f</sub></code> (Taylor + Monte Carlo), Tornado y retroanálisis.</p>
+          </article>
+          <article class="hl-card">
+            <div class="hl-domain">Interoperabilidad Benchline &amp; CAD</div>
+            <h3>Importación .GLOGS + DXF / SLOPEDRAW</h3>
+            <p>Lee directamente campañas <code>.glogs</code> de <strong>Logs</strong> y topografías <code>.dxf</code>, y exporta planos editables <code>.DXF</code>, rutina AutoLISP <code>SLOPEDRAW</code>, memoria PDF 240 DPI y Excel formulado dovela a dovela.</p>
+          </article>
+        </div>
+      </section>
+
       <!-- LOGS DOWNLOADS & CAD CAPABILITIES -->
       <section id="logs" class="content-section" data-toc-section>
         <div class="sec-header">
@@ -219,14 +300,28 @@
               <strong>Logs-Setup-1.1.0.exe</strong>
               <small>Instalador Windows x64 · incluye puente AutoLISP (.LSP) y DXF R12</small>
             </div>
-            <span class="dl-badge">Descargar EXE</span>
+            <span class="dl-badge">Windows Setup</span>
           </a>
           <a class="download-tile" href="https://github.com/benchlinelabs/Logs/releases/latest/download/Logs-1.1.0-Windows-Portable.zip" target="_blank" rel="noopener">
             <div>
               <strong>Logs-1.1.0-Windows-Portable.zip</strong>
-              <small>Versión portable autocontenida · Licencia MIT</small>
+              <small>Versión portable autocontenida sin instalación · Licencia MIT</small>
             </div>
             <span class="dl-badge secondary">Portable .ZIP</span>
+          </a>
+          <a class="download-tile" href="https://github.com/benchlinelabs/Logs/releases" target="_blank" rel="noopener">
+            <div>
+              <strong>macOS (.dmg / .zip) &amp; Linux (.tar.gz)</strong>
+              <small>Compilados multiplataforma para registro de campo y gabinete</small>
+            </div>
+            <span class="dl-badge secondary">macOS / Linux</span>
+          </a>
+          <a class="download-tile" href="https://github.com/benchlinelabs/Logs#instalación-multiplataforma" target="_blank" rel="noopener">
+            <div>
+              <strong><code>pip install git+https://github.com/benchlinelabs/Logs.git</code></strong>
+              <small>Paquete Python multiplataforma · comando <code>logs-app</code></small>
+            </div>
+            <span class="dl-badge secondary">pip install</span>
           </a>
         </div>
 
@@ -542,6 +637,18 @@
             <img src="assets/img/logs/logs_gis_light.png" alt="Logs v1.0.0 — Campaña GIS MAGNA-SIRGAS" loading="lazy" />
             <figcaption class="tour-caption"><strong>Logs · Localización Geodésica EPSG:9377.</strong> Campaña georreferenciada con auditoría automática de datos y traza de sección A–A'.</figcaption>
           </figure>
+          <figure class="tour-card" style="margin:0;">
+            <img src="assets/img/slope/t1_light.png" alt="Slope v1.0.0 — Equilibrio límite 2D con 7 métodos y dovelas" loading="lazy" />
+            <figcaption class="tour-caption"><strong>Slope · Equilibrio Límite 2D.</strong> Círculo crítico, nivel freático, sobrecarga, comparativa de 7 métodos LEM y auditoría sísmica NSR-10 H.2.4.</figcaption>
+          </figure>
+          <figure class="tour-card" style="margin:0;">
+            <img src="assets/img/slope/t3_fem.png" alt="Slope v1.0.0 — Malla FEM filtración Darcy y estabilidad SSRM" loading="lazy" />
+            <figcaption class="tour-caption"><strong>Slope · Filtración FEM y Estabilidad SSRM.</strong> Distribución de presiones de poro Darcy con superficie freática y banda cortante plástica emergente.</figcaption>
+          </figure>
+          <figure class="tour-card" style="margin:0;">
+            <img src="assets/img/slope/t4_adv.png" alt="Slope v1.0.0 — Newmark, Confiabilidad Monte Carlo y Tornado" loading="lazy" />
+            <figcaption class="tour-caption"><strong>Slope · Newmark, Monte Carlo y Tornado.</strong> Coeficiente sísmico k<sub>y</sub>, desplazamiento D<sub>n</sub>, probabilidad P<sub>f</sub> e índice de sensibilidad Tornado.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -632,6 +739,7 @@ Disponible en: https://benchlinelabs.github.io/</pre>
         <li><a href="#inicio" class="toc-link active">Inicio y vista previa</a></li>
         <li><a href="#ecosistema" class="toc-link">Ecosistema de aplicaciones</a></li>
         <li><a href="#hidroclima" class="toc-link">HidroClima Studio v1.0.0</a></li>
+        <li><a href="#slope" class="toc-link">Slope v1.0.0</a></li>
         <li><a href="#logs" class="toc-link">Logs v1.1.0</a></li>
         <li><a href="#flujo" class="toc-link">Flujo CAD &amp; Simulador SPT</a></li>
         <li><a href="#recorrido" class="toc-link">Recorrido visual Bogotá D.C.</a></li>
@@ -649,6 +757,7 @@ Disponible en: https://benchlinelabs.github.io/</pre>
       <div class="footer-links">
         <a href="https://github.com/benchlinelabs" target="_blank" rel="noopener">GitHub Organization</a>
         <a href="https://github.com/pperillav/HidroClima-Studio" target="_blank" rel="noopener">HidroClima Studio</a>
+        <a href="https://github.com/benchlinelabs/Slope" target="_blank" rel="noopener">Slope v1.0.0</a>
         <a href="https://github.com/benchlinelabs/Logs" target="_blank" rel="noopener">Logs v1.1.0</a>
         <a href="https://github.com/pperillav/HidroClima-Studio/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
       </div>

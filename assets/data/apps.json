@@ -9,7 +9,7 @@
     "status_class": "status-live",
     "featured": true,
     "license": "MIT · Código Abierto",
-    "platform": "Windows 10 / 11 (x64)",
+    "platform": "Windows 10/11 · macOS · Linux · Python pip",
     "short": "Suite de escritorio para series climáticas diarias, curvas IDF (RAS / INVIAS), balance hídrico FAO-56, geotecnia de lluvias SGC, erosividad RUSLE y diseño térmico de pavimentos (TMAP / Superpave PG).",
     "tags": ["IDF RAS/INVIAS", "FAO-56", "SGC R3–R15", "TMAP / PG", "RUSLE / SPEI"],
     "features": [
@@ -28,9 +28,19 @@
         "url": "https://github.com/pperillav/HidroClima-Studio/releases/latest/download/HidroClimaStudio-Setup-1.0.0.exe"
       },
       {
-        "label": "Versión Portable (.zip)",
+        "label": "Versión Portable Windows (.zip)",
         "meta": "HidroClimaStudio-1.0.0-Windows-Portable.zip · Sin instalación",
         "url": "https://github.com/pperillav/HidroClima-Studio/releases/latest/download/HidroClimaStudio-1.0.0-Windows-Portable.zip"
+      },
+      {
+        "label": "macOS / Linux (GitHub Releases)",
+        "meta": "Paquetes .zip (macOS) y .tar.gz (Linux)",
+        "url": "https://github.com/pperillav/HidroClima-Studio/releases"
+      },
+      {
+        "label": "Paquete Python (pip install)",
+        "meta": "pip install git+https://github.com/pperillav/HidroClima-Studio.git",
+        "url": "https://github.com/pperillav/HidroClima-Studio#instalación-multiplataforma"
       },
       {
         "label": "Código Fuente en GitHub",
@@ -68,23 +78,51 @@
   {
     "id": "slope",
     "name": "Slope",
-    "version": "En desarrollo",
+    "version": "v1.0.0",
     "domain": "Geotecnia y Estabilidad de Taludes",
     "category": "geotecnia",
-    "status": "En desarrollo",
-    "status_class": "status-dev",
+    "status": "Disponible",
+    "status_class": "status-live",
     "featured": false,
-    "license": "Código Abierto",
-    "platform": "Windows / Python",
-    "short": "Análisis bidimensional de estabilidad de taludes y laderas por equilibrio límite en suelos residuales, macizos rocosos fracturados y presiones de poro variables.",
-    "tags": ["Bishop / Morgenstern-Price", "Spencer", "Hoek-Brown", "Pseudoestático NSR-10"],
+    "license": "MIT · Código Abierto",
+    "platform": "Windows 10/11 · macOS · Linux · Python pip",
+    "short": "Suite de escritorio para análisis 2D de estabilidad de taludes que unifica Equilibrio Límite (7 métodos), Filtración FEM Darcy, Elementos Finitos SSRM, sísmica Newmark (ky/Dn), confiabilidad Monte Carlo e importación directa desde sondeos .glogs y curvas .dxf.",
+    "tags": ["7 Métodos LEM", "FEM Seep + SSRM", "Hoek-Brown / Newmark", "Monte Carlo · .GLOGS"],
     "features": [
-      "Superficies de falla circulares y poligonales compuestas mediante métodos de Bishop Simplificado, Janbu, Spencer y Morgenstern-Price.",
-      "Criterios de resistencia Mohr-Coulomb, Hoek-Brown generalizado y Barton-Bandis para macizos rocosos.",
-      "Incorporación de niveles freáticos, coeficientes ru y análisis pseudoestático según espectros sísmicos NSR-10.",
-      "Generación de perfiles vectoriales SVG/PDF con distribución de esfuerzos por dovela."
+      "Superficies circulares y poligonales no circulares mediante Fellenius, Bishop Simplificado, Janbu Simplificado (f0), Spencer, Corps of Engineers, Lowe & Karafiath y Morgenstern-Price (convergencia en lambda).",
+      "Criterios de resistencia Mohr-Coulomb y Hoek-Brown (2002) con tangente instantánea exacta de Balmer dovela a dovela, sismo pseudoestático kh/kv, grieta de tracción y anclajes activos.",
+      "Malla triangular FEM P1 conforme al talud: filtración Darcy (u, superficie freática) y Reducción de Resistencia SSRM (SRF y banda cortante plástica emergente sin suponer arco previo).",
+      "Módulos avanzados de sísmica Newmark (ky y Dn Ambraseys-Menu), confiabilidad probabilística (Serie de Taylor FOSM + Monte Carlo), sensibilidad Tornado, Modo Diseño y Retroanálisis.",
+      "Puente directo desde campañas .glogs (Logs) y topografía .dxf, con entregables en DXF AC1009, rutina AutoLISP (.lsp SLOPEDRAW), PDF a 240 DPI, Excel formulado y SVG."
     ],
-    "standards": ["NSR-10 Título H", "Manual de Estabilidad de Taludes INVIAS", "Guías SGC Amenaza por Movimientos en Masa"]
+    "standards": ["NSR-10 Título H (H.2.4)", "Manual de Estabilidad de Taludes INVIAS", "Guías SGC Movimientos en Masa", "Griffiths & Lane FEM SSRM"],
+    "downloads": [
+      {
+        "label": "Instalador Windows (Setup 1.0.0)",
+        "meta": "Slope-Setup-1.0.0.exe · Asistente clásico por usuario",
+        "url": "https://github.com/benchlinelabs/Slope/releases/latest/download/Slope-Setup-1.0.0.exe"
+      },
+      {
+        "label": "Versión Portable Windows (.zip)",
+        "meta": "Slope-1.0.0-Windows-Portable.zip · Sin instalación (USB / local)",
+        "url": "https://github.com/benchlinelabs/Slope/releases/latest/download/Slope-1.0.0-Windows-Portable.zip"
+      },
+      {
+        "label": "macOS / Linux (GitHub Releases)",
+        "meta": "Slope-1.0.0-macOS (.dmg/.zip) · Linux (.tar.gz)",
+        "url": "https://github.com/benchlinelabs/Slope/releases"
+      },
+      {
+        "label": "Paquete Python (pip install)",
+        "meta": "geoslope-studio · pip install git+https://github.com/benchlinelabs/Slope.git",
+        "url": "https://github.com/benchlinelabs/Slope/releases/latest"
+      },
+      {
+        "label": "Código Fuente en GitHub",
+        "meta": "github.com/benchlinelabs/Slope · Licencia MIT",
+        "url": "https://github.com/benchlinelabs/Slope"
+      }
+    ]
   },
   {
     "id": "logs",
@@ -96,7 +134,7 @@
     "status_class": "status-live",
     "featured": false,
     "license": "MIT · Código Abierto",
-    "platform": "Windows 10 / 11 (x64)",
+    "platform": "Windows 10/11 · macOS · Linux · Python pip",
     "short": "Suite de escritorio offline para registro de perforaciones rotatorias y SPT, registro fotográfico, mapa GIS, correcciones N60/(N1)60, columnas litológicas a escala y secciones geológicas con puente AutoCAD/Civil 3D (.DXF, AutoLISP .LSP y .DWG).",
     "tags": ["Columnas Litológicas", "SPT N60 / RQD", "Puente CAD / LSP / DXF", "AGS 4.1"],
     "features": [
@@ -113,9 +151,19 @@
         "url": "https://github.com/benchlinelabs/Logs/releases/latest/download/Logs-Setup-1.1.0.exe"
       },
       {
-        "label": "Versión Portable (.zip)",
+        "label": "Versión Portable Windows (.zip)",
         "meta": "Logs-1.1.0-Windows-Portable.zip · Sin instalación",
         "url": "https://github.com/benchlinelabs/Logs/releases/latest/download/Logs-1.1.0-Windows-Portable.zip"
+      },
+      {
+        "label": "macOS / Linux (GitHub Releases)",
+        "meta": "Paquetes .dmg/.zip (macOS) y .tar.gz (Linux)",
+        "url": "https://github.com/benchlinelabs/Logs/releases"
+      },
+      {
+        "label": "Paquete Python (pip install)",
+        "meta": "geologs-studio · pip install git+https://github.com/benchlinelabs/Logs.git",
+        "url": "https://github.com/benchlinelabs/Logs#instalación-multiplataforma"
       },
       {
         "label": "Código Fuente en GitHub",
@@ -134,7 +182,7 @@
     "status_class": "status-dev",
     "featured": false,
     "license": "Código Abierto",
-    "platform": "Windows / Python",
+    "platform": "Windows · macOS · Linux · Python pip",
     "short": "Procesamiento, visualización e interpretación de sondeos eléctricos verticales (SEV), tomografías de resistividad eléctrica (ERT), refracción sísmica y perfiles MASW Vs30.",
     "tags": ["Refracción Sísmica", "MASW Vs30", "Tomografía ERT", "Curvas SEV"],
     "features": [
@@ -155,7 +203,7 @@
     "status_class": "status-dev",
     "featured": false,
     "license": "Código Abierto",
-    "platform": "Windows / Web",
+    "platform": "Windows · macOS · Linux · Python pip",
     "short": "Cálculo normativo, control de calidad y emisión de reportes para ensayos de caracterización física, compactación, CBR y resistencia mecánica de suelos y agregados.",
     "tags": ["SUCS / AASHTO", "Proctor y CBR", "Consolidación", "Triaxial / Corte"],
     "features": [
@@ -176,7 +224,7 @@
     "status_class": "status-plan",
     "featured": false,
     "license": "MIT · Código Abierto",
-    "platform": "Windows / Python",
+    "platform": "Windows · macOS · Linux · Python pip",
     "short": "Diseño, verificación normativa y optimización multicriterio de zapatas, losas y grupos de pilotes conectados con perfiles estratigráficos reales de sondeos.",
     "tags": ["Zapatas & Losas", "Pilotes & Grupos", "Asentamientos 1D/3D", "Exportación DXF / PDF"],
     "features": [

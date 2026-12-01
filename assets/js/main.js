@@ -18,6 +18,16 @@
       title: "Logs v1.1.0 · Sección Geológica 2D CAD DXF y Puente AutoLISP",
       caption: "Logs v1.1.0: perfil topográfico desde curvas DXF, correlación multipozo y exportación editable .DXF / AutoLISP (.LSP)."
     },
+    slope_lem: {
+      src: "assets/img/slope/t1_light.png",
+      title: "Slope v1.0.0 · Equilibrio Límite 2D (7 Métodos LEM)",
+      caption: "Slope v1.0.0: búsqueda automática de superficie crítica, comparativa simultánea entre 7 métodos LEM y chequeo sísmico NSR-10 H.2.4."
+    },
+    slope_fem: {
+      src: "assets/img/slope/t3_fem.png",
+      title: "Slope v1.0.0 · Malla FEM (Filtración Darcy y SSRM)",
+      caption: "Slope v1.0.0: malla triangular P1 para presión de poros Darcy y reducción de resistencia SSRM con banda cortante emergente."
+    },
     logs_col: {
       src: "assets/img/logs/logs_editor_1d.png",
       title: "Logs v1.1.0 · Editor de Perforación, SPT y Columna Litológica 1D",
@@ -181,8 +191,11 @@
         ? `<a class="link-accent" href="${escapeHtml(app.downloads[0].url)}" target="_blank" rel="noopener">Descargar ${escapeHtml(app.version)} →</a>`
         : "";
 
-      const repoLink = Array.isArray(app.downloads) && app.downloads.length > 2
-        ? `<a class="link-accent" href="${escapeHtml(app.downloads[2].url)}" target="_blank" rel="noopener">Código fuente →</a>`
+      const repoItem = Array.isArray(app.downloads)
+        ? app.downloads.find((d) => (d.label || "").toLowerCase().includes("github") && !(d.url || "").includes("/releases")) || app.downloads[app.downloads.length - 1]
+        : null;
+      const repoLink = repoItem
+        ? `<a class="link-accent" href="${escapeHtml(repoItem.url)}" target="_blank" rel="noopener">Código fuente →</a>`
         : "";
 
       return `
@@ -273,8 +286,10 @@
       { type: "Manual PDF", title: "HC-DOC-02 · Manual Tutorial y Casos Prácticos", sub: "Caso guiado Bogotá D.C. (21205791 + 21205580), Thornthwaite y puentes", href: "docs/manuals/02_Manual_Tutorial.pdf" },
       { type: "Manual PDF", title: "HC-DOC-03 · Manual Científico y Formulación", sub: "Ecuaciones FAO-56, INVIAS, RAS 0330, SGC, RUSLE, SPEI y Shell TMAP", href: "docs/manuals/03_Manual_Cientifico.pdf" },
       { type: "Manual PDF", title: "HC-DOC-04 · Manual de Referencia y Verificación", sub: "17 formatos exportables, 10 hojas Excel y pruebas automatizadas", href: "docs/manuals/04_Manual_Referencia_y_Verificacion.pdf" },
-      { type: "Descarga", title: "HidroClimaStudio-Setup-1.0.0.exe", sub: "Instalador Windows 10/11 (x64) sin privilegios administrativos", href: "https://github.com/pperillav/HidroClima-Studio/releases/latest/download/HidroClimaStudio-Setup-1.0.0.exe" },
-      { type: "Descarga", title: "Logs-Setup-1.1.0.exe", sub: "Exploración geotécnica, SPT/RQD, secciones 2D y puente AutoLISP/DXF", href: "https://github.com/benchlinelabs/Logs/releases/latest/download/Logs-Setup-1.1.0.exe" },
+      { type: "Descarga", title: "HidroClimaStudio-Setup-1.0.0.exe", sub: "Instalador Windows / Portable / macOS / pip install", href: "https://github.com/pperillav/HidroClima-Studio/releases/latest" },
+      { type: "Descarga", title: "Slope-Setup-1.0.0.exe", sub: "Estabilidad de taludes 2D (7 LEM, FEM SSRM, Newmark, Monte Carlo) + Portable / macOS / pip", href: "https://github.com/benchlinelabs/Slope/releases/latest" },
+      { type: "Código Fuente", title: "Slope v1.0.0 (GitHub benchlinelabs/Slope)", sub: "Repositorio MIT: 7 LEM, Hoek-Brown, FEM Darcy/SSRM, .glogs y DXF/LSP", href: "https://github.com/benchlinelabs/Slope" },
+      { type: "Descarga", title: "Logs-Setup-1.1.0.exe", sub: "Exploración geotécnica, SPT/RQD, secciones 2D y puente AutoLISP/DXF", href: "https://github.com/benchlinelabs/Logs/releases/latest" },
       { type: "Código Fuente", title: "Logs v1.1.0 (GitHub benchlinelabs/Logs)", sub: "Repositorio MIT: geodesia EPSG:9377, AGS 4.1, PDF y DXF/LSP", href: "https://github.com/benchlinelabs/Logs" }
     ];
 

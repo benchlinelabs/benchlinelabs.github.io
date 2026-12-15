@@ -1,39 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Benchline">
-  <defs>
-    <linearGradient id="bl-cobalt" x1="8" y1="12" x2="54" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0284C7"/>
-      <stop offset="100%" stop-color="#0369A1"/>
-    </linearGradient>
-    <linearGradient id="bl-teal" x1="12" y1="30" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#14B8A6"/>
-      <stop offset="100%" stop-color="#0F766E"/>
-    </linearGradient>
-    <linearGradient id="bl-orange" x1="22" y1="8" x2="42" y2="30" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FB923C"/>
-      <stop offset="100%" stop-color="#EA580C"/>
-    </linearGradient>
-    <linearGradient id="bl-slate" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#1E293B"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Sculpted Octagonal Terrain Shield / Prism Frame -->
-  <path d="M21 5H43L59 21V43L43 59H21L5 43V21L21 5Z" fill="url(#bl-slate)"/>
-  <path d="M21.8 7.5H42.2L56.5 21.8V42.2L42.2 56.5H21.8L7.5 42.2V21.8L21.8 7.5Z" stroke="#334155" stroke-width="1.2"/>
-
-  <!-- Lower Geotechnical Bench / Stratified Subsurface Planes -->
-  <path d="M11 41.5L23.5 34.5L36.5 39.5L53 31.5V41L42 52H22L11 41.5Z" fill="url(#bl-teal)"/>
-  <path d="M11 35.5L23.5 28.5L36.5 33.5L53 25.5V31.5L36.5 39.5L23.5 34.5L11 41.5V35.5Z" fill="url(#bl-cobalt)"/>
-
-  <!-- Precision Datum Benchline Rule -->
-  <path d="M11 35.5H53" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity="0.95"/>
-
-  <!-- Survey Benchmark Prism / Crest Marker -->
-  <path d="M32 13L43.5 32.5H20.5L32 13Z" fill="url(#bl-orange)"/>
-  <path d="M32 13L43.5 32.5H32V13Z" fill="#C2410C" opacity="0.35"/>
-  <circle cx="32" cy="26" r="3" fill="#FFFFFF"/>
-
-  <!-- Fine Geodetic Crosshair Ticks -->
-  <path d="M32 9.5V12M15.5 24H19.5M44.5 24H48.5" stroke="#94A3B8" stroke-width="1.7" stroke-linecap="round"/>
+  <!-- Swiss Editorial Mineral-Stratum & Datum Bench Emblem -->
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <clipPath id="blClip">
+    <rect x="3" y="3" width="58" height="58" rx="11"/>
+  </clipPath>
+  <g clip-path="url(#blClip)">
+    <!-- Subsurface mineral slate stratum -->
+    <path d="M2 37 C18 32, 34 39, 62 29 L62 62 L2 62 Z" fill="#334155"/>
+    <!-- Upper warm clay / laterite overburden horizon -->
+    <path d="M2 23 C20 18, 38 25, 62 15 L62 30 C35 39, 18 33, 2 38 Z" fill="#C26D1F"/>
+    <!-- Subtle sedimentary bedding highlight -->
+    <path d="M2 24 C20 19, 38 26, 62 16" stroke="#F59E0B" stroke-width="1.4" opacity="0.65"/>
+    <!-- Groundwater piezometric hairline & precision datum benchline rule -->
+    <path d="M2 37.5 C18 32.5, 34 39.5, 62 29.5" stroke="#0284C7" stroke-width="2.2"/>
+    <line x1="10" y1="49" x2="54" y2="49" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="square"/>
+    <line x1="16" y1="45" x2="16" y2="53" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="square"/>
+    <line x1="48" y1="46.5" x2="48" y2="51.5" stroke="#CBD5E1" stroke-width="1.8" stroke-linecap="square"/>
+  </g>
 </svg>

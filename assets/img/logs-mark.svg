@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Logs">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <!-- Calibrated depth ruler on left -->
+  <line x1="13" y1="12" x2="13" y2="52" stroke="#64748B" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="10" y1="12" x2="15" y2="12" stroke="#64748B" stroke-width="1.6"/>
+  <line x1="11" y1="25" x2="15" y2="25" stroke="#64748B" stroke-width="1.4"/>
+  <line x1="11" y1="39" x2="15" y2="39" stroke="#64748B" stroke-width="1.4"/>
+  <line x1="10" y1="52" x2="15" y2="52" stroke="#64748B" stroke-width="1.6"/>
+  <!-- Stratigraphic borehole column beds -->
+  <rect x="20" y="12" width="16" height="12" fill="#D97706"/>
+  <rect x="20" y="24" width="16" height="14" fill="#C9A87C"/>
+  <rect x="20" y="38" width="16" height="14" fill="#334155"/>
+  <rect x="20" y="12" width="16" height="40" stroke="#0F172A" stroke-width="1.8"/>
+  <!-- SPT N-value blow bars & groundwater datum marker -->
+  <path d="M40 24 L45 21 L45 27 Z" fill="#0284C7"/>
+  <line x1="41" y1="17" x2="50" y2="17" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="41" y1="31" x2="53" y2="31" stroke="#005F9E" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="41" y1="45" x2="48" y2="45" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

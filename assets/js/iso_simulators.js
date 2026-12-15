@@ -775,11 +775,233 @@
     render(0);
   }
 
+  /* =========================================================
+     6. ESTABILIDAD DE TALUDES 3D ISOMÉTRICO (BISHOP + ANCLAJES)
+     ========================================================= */
+  function initIsoSlope() {
+    const svg = el("portalSlopeSvg");
+    const ancBtn = el("slpAnchorBtn");
+    if (!svg || !ancBtn) return;
+
+    const cam = new IsoCam(112, 134, 11.4);
+    const ruVals = [0.0, 0.25, 0.45];
+    const khVals = [0.0, 0.15, 0.25];
+    let ruIdx = 1;
+    let khIdx = 0;
+    let anchors = false;
+
+    function render() {
+      svg.innerHTML = "";
+      const g = svgEl("g");
+      svg.appendChild(g);
+
+      const ru = ruVals[ruIdx];
+      const kh = khVals[khIdx];
+      // Calibrated Bishop-like response for H=12m, beta=38 deg, c'=22 kPa, phi'=28 deg
+      let fs = 1.88 * (1 - 0.62 * ru) / (1 + 2.15 * kh) + (anchors ? 0.36 : 0.0);
+      fs = Math.max(0.55, Math.round(fs * 100) / 100);
+      const slipShift = fs < 1.05 ? 0.48 : fs < 1.25 ? 0.16 : 0.0;
+
+      // Base rocosa inferior
+      cam.prism(g, -4.6, -2.5, -1.6, 4.6, 2.5, 0.0, { top: "#94a3b8", left: "#64748b", right: "#475569" });
+
+      // Bloque izquierdo (corona alta del talud, x: -4.6..-0.6, z: 0..3.8)
+      // Cara trasera y perfiles del talud en 3D
+      const crestX = -0.7;
+      const toeX = 2.1;
+      const topZ = 3.7;
+      // Polígono perfil talud frontal (y = 2.5) y trasero (y = -2.5)
+      const profFront = [[-4.6, 2.5, 0], [-4.6, 2.5, topZ], [crestX, 2.5, topZ], [toeX, 2.5, 0.45], [4.6, 2.5, 0.45], [4.6, 2.5, 0]];
+      const profRight = [[4.6, -2.5, 0], [4.6, -2.5, 0.45], [4.6, 2.5, 0.45], [4.6, 2.5, 0]];
+      const faceCrest = [[-4.6, -2.5, topZ], [crestX, -2.5, topZ], [crestX, 2.5, topZ], [-4.6, 2.5, topZ]];
+      const faceSlope = [[crestX, -2.5, topZ], [toeX, -2.5, 0.45], [toeX, 2.5, 0.45], [crestX, 2.5, topZ]];
+      const faceToe = [[toeX, -2.5, 0.45], [4.6, -2.5, 0.45], [4.6, 2.5, 0.45], [toeX, 2.5, 0.45]];
+
+      cam.poly(g, profFront, "#c9a374", "rgba(15,23,42,0.45)", 0.75);
+      cam.poly(g, profRight, "#9d7952", "rgba(15,23,42,0.45)", 0.75);
+      cam.poly(g, faceCrest, "#86a873", "rgba(15,23,42,0.35)", 0.65);
+      cam.poly(g, faceSlope, "#a7c492", "rgba(15,23,42,0.35)", 0.65);
+      cam.poly(g, faceToe, "#7c9f69", "rgba(15,23,42,0.35)", 0.65);
+
+      // Nivel freático azul sobre el corte frontal cuando ru > 0
+      if (ru > 0.01) {
+        const wzL = 0.7 + ru * 5.1;
+        const wzM = 0.55 + ru * 3.4;
+        cam.poly(
+          g,
+          [[-4.6, 2.52, 0.05], [-4.6, 2.52, wzL], [0.5, 2.52, wzM], [toeX, 2.52, 0.48], [4.6, 2.52, 0.35], [4.6, 2.52, 0.05]],
+          "rgba(56,189,248,0.28)",
+          "#0284c7",
+          1.15
+        );
+      }
+
+      // Arco de falla circular sobre la cara frontal y proyección en la cara del talud
+      const arcPts = [];
+      for (let i = 0; i <= 14; i++) {
+        const t = i / 14;
+        const ax = -2.35 + t * 4.45;
+        const az = topZ * (1 - t) + 0.45 * t - Math.sin(t * Math.PI) * 1.65;
+        arcPts.push([ax + slipShift * 0.55, 2.55, Math.max(0.08, az - slipShift * 0.35)]);
+      }
+      const wedgePoly = [[-2.35 + slipShift * 0.55, 2.55, topZ - slipShift * 0.35], [crestX + slipShift * 0.55, 2.55, topZ - slipShift * 0.35], [toeX + slipShift * 0.55, 2.55, 0.45 - slipShift * 0.15], ...[...arcPts].reverse()];
+      const wedgeFill = fs < 1.05 ? "rgba(220,38,38,0.28)" : fs < 1.5 ? "rgba(217,119,6,0.20)" : "rgba(15,118,110,0.16)";
+      const arcCol = fs < 1.05 ? "#dc2626" : fs < 1.5 ? "#d97706" : "#0f766e";
+      cam.poly(g, wedgePoly, wedgeFill, "none", 0);
+      for (let i = 0; i < arcPts.length - 1; i++) {
+        cam.line(g, arcPts[i], arcPts[i + 1], arcCol, 2.0, "4,2");
+      }
+      // Grieta en corona en la cara superior
+      cam.line(g, [-2.35, -2.5, topZ + 0.03], [-2.35, 2.5, topZ + 0.03], arcCol, 1.5, "3,2");
+
+      // Anclajes activos postensados si están encendidos
+      if (anchors) {
+        [
+          { sx: 0.15, sz: 2.75, tx: -3.2, tz: 1.55 },
+          { sx: 0.95, sz: 1.80, tx: -2.5, tz: 0.65 },
+        ].forEach((a) => {
+          cam.line(g, [a.sx, 2.58, a.sz], [a.tx, 2.58, a.tz], "#f59e0b", 2.1);
+          cam.line(g, [a.tx + 0.9, 2.58, a.tz + 0.32], [a.tx, 2.58, a.tz], "#b45309", 4.0);
+          const hd = cam.p(a.sx, 2.58, a.sz);
+          g.appendChild(svgEl("rect", { x: (hd[0] - 3).toFixed(1), y: (hd[1] - 3).toFixed(1), width: "6", height: "6", fill: "#fbbf24", stroke: "#78350f", "stroke-width": "0.9" }));
+        });
+      }
+
+      // Vector sísmico kh
+      if (kh > 0) {
+        cam.line(g, [-3.3, 0, topZ + 1.1], [-1.3, 0, topZ + 1.1], "#dc2626", 2.2);
+        const tip = cam.p(-1.3, 0, topZ + 1.1);
+        g.appendChild(svgEl("polygon", { points: `${tip[0].toFixed(1)},${tip[1].toFixed(1)} ${(tip[0] - 7).toFixed(1)},${(tip[1] - 3).toFixed(1)} ${(tip[0] - 5).toFixed(1)},${(tip[1] + 4).toFixed(1)}`, fill: "#dc2626" }));
+        const kl = svgEl("text", { x: "18", y: "20", "font-size": "8.5", "font-weight": "700", fill: "#dc2626" });
+        kl.textContent = `Sismo kh = ${kh.toFixed(2)}g`;
+        g.appendChild(kl);
+      }
+
+      // Etiqueta FS flotante
+      const pillCol = fs >= (kh > 0 ? 1.05 : 1.5) ? "#0f766e" : fs >= 1.05 ? "#d97706" : "#dc2626";
+      g.appendChild(svgEl("rect", { x: "145", y: "10", width: "70", height: "21", rx: "4", fill: pillCol }));
+      const ft = svgEl("text", { x: "180", y: "24", "text-anchor": "middle", "font-size": "9.5", "font-weight": "800", fill: "#ffffff" });
+      ft.textContent = `FS = ${fs.toFixed(2)}`;
+      g.appendChild(ft);
+
+      // Actualizar contadores
+      ancBtn.textContent = anchors ? "Anclajes: ON" : "Anclajes: OFF";
+      el("slpRuBtn").textContent = `ru: ${ru.toFixed(2)}`;
+      el("slpKhBtn").textContent = `kh: ${kh.toFixed(2)}`;
+      el("slpFsTxt").textContent = fs.toFixed(2);
+      el("slpFsTxt").style.color = pillCol;
+      el("slpRuTxt").textContent = `${ru.toFixed(2)} | k=${kh.toFixed(2)}`;
+      el("slpAncTxt").textContent = anchors ? "2×140 kN/m" : "Ninguno";
+      const minReq = kh > 0 ? 1.05 : 1.5;
+      const ok = fs >= minReq;
+      el("slpStatusTxt").textContent = ok
+        ? `CUMPLE NSR-10 (≥ ${minReq.toFixed(2)})`
+        : fs < 1.05
+        ? "INESTABLE — Falla activa"
+        : `MARGINAL (< ${minReq.toFixed(2)})`;
+      el("slpStatusTxt").style.color = pillCol;
+      el("slpMsg").textContent = ok
+        ? `Estabilidad verificada en Slope (Bishop): FS = ${fs.toFixed(2)} ≥ ${minReq.toFixed(2)} (${kh > 0 ? "sismo" : "estático"}).`
+        : `FS = ${fs.toFixed(2)} por debajo del umbral NSR-10 (${minReq.toFixed(2)}): activa anclajes o reduce ru.`;
+    }
+
+    ancBtn.addEventListener("click", () => { anchors = !anchors; render(); });
+    el("slpRuBtn").addEventListener("click", () => { ruIdx = (ruIdx + 1) % ruVals.length; render(); });
+    el("slpKhBtn").addEventListener("click", () => { khIdx = (khIdx + 1) % khVals.length; render(); });
+    el("slpResetBtn").addEventListener("click", () => { ruIdx = 1; khIdx = 0; anchors = false; render(); });
+    render();
+  }
+
+  /* =========================================================
+     7. COMPACTACIÓN PROCTOR & CBR 3D (INV E-141 / E-148)
+     ========================================================= */
+  function initIsoProctor() {
+    const svg = el("portalProctorSvg");
+    const runBtn = el("prcCompactBtn");
+    if (!svg || !runBtn) return;
+
+    const cam = new IsoCam(58, 72, 11.8);
+    const pts = [
+      { w: 9.5, gd: 18.45 },
+      { w: 12.0, gd: 19.62 },
+      { w: 14.5, gd: 20.38 },
+      { w: 17.0, gd: 19.78 },
+      { w: 19.5, gd: 18.65 },
+    ];
+    let count = 2;
+
+    function render(ramDrop) {
+      svg.innerHTML = "";
+      const g = svgEl("g");
+      svg.appendChild(g);
+
+      // Base metálica + molde Proctor cilíndrico + capas compactadas
+      cam.prism(g, -2.0, -2.0, -0.45, 2.0, 2.0, 0.0, { top: "#94a3b8", left: "#64748b", right: "#475569" });
+      const fillH = Math.min(2.3, 0.45 * Math.max(1, count));
+      cam.cyl(g, 0, 0, 0.0, 2.4, 1.38, "rgba(148,163,184,0.36)", "rgba(203,213,225,0.45)", "#475569");
+      cam.cyl(g, 0, 0, 0.02, fillH, 1.24, "#b08968", "#d4a373", "#7c5a3c");
+      // Mazo de compactación animado
+      const ramZ0 = fillH + (ramDrop ? 0.05 : 1.05);
+      cam.cyl(g, 0, 0, ramZ0, ramZ0 + 0.95, 0.46, "#334155", "#94a3b8", "#0f172a");
+      cam.line(g, [0, 0, ramZ0 + 0.95], [0, 0, ramZ0 + 2.05], "#64748b", 2.0);
+
+      // Curva Proctor + ZAV a la derecha
+      const x0 = 114, y0 = 152, pw = 92, ph = 116;
+      g.append(
+        svgEl("line", { x1: x0, y1: y0, x2: x0 + pw, y2: y0, stroke: "#64748b", "stroke-width": "1" }),
+        svgEl("line", { x1: x0, y1: y0 - ph, x2: x0, y2: y0, stroke: "#64748b", "stroke-width": "1" })
+      );
+      const sx = (w) => x0 + ((w - 8) / 13) * pw;
+      const sy = (gd) => y0 - ((gd - 17.8) / 3.4) * ph;
+
+      // Curva ZAV punteada azul (Gs=2.68)
+      const zavD = [10, 12, 14, 16, 18, 20].map((w, i) => {
+        const gdz = (2.68 * 9.81) / (1 + 2.68 * (w / 100));
+        return `${i === 0 ? "M" : "L"} ${sx(w).toFixed(1)} ${Math.max(y0 - ph, sy(gdz)).toFixed(1)}`;
+      }).join(" ");
+      g.appendChild(svgEl("path", { d: zavD, fill: "none", stroke: "#0284c7", "stroke-width": "1.2", "stroke-dasharray": "3,2" }));
+
+      const shown = pts.slice(0, count);
+      if (shown.length >= 2) {
+        const curveD = shown.map((p, i) => `${i === 0 ? "M" : "L"} ${sx(p.w).toFixed(1)} ${sy(p.gd).toFixed(1)}`).join(" ");
+        g.appendChild(svgEl("path", { d: curveD, fill: "none", stroke: "#0f766e", "stroke-width": "2" }));
+      }
+      shown.forEach((p) => {
+        g.appendChild(svgEl("circle", { cx: sx(p.w).toFixed(1), cy: sy(p.gd).toFixed(1), r: "3.4", fill: "#dc2626", stroke: "#ffffff", "stroke-width": "0.9" }));
+      });
+      [["w (%)", x0 + 62, y0 + 13], ["γd", x0 + 4, y0 - ph + 9], ["ZAV", x0 + 66, y0 - ph + 16]].forEach((l) => {
+        const t = svgEl("text", { x: l[1], y: l[2], "font-size": "7.2", fill: l[0] === "ZAV" ? "#0284c7" : "#64748b" });
+        t.textContent = l[0];
+        g.appendChild(t);
+      });
+
+      const best = shown.reduce((a, b) => (b.gd > a.gd ? b : a), shown[0] || { w: 0, gd: 0 });
+      el("prcPtsTxt").textContent = `${count} / 5`;
+      el("prcOptTxt").textContent = count >= 3 ? `${best.gd.toFixed(2)} kN/m³` : "Pendiente";
+      el("prcWoptTxt").textContent = count >= 3 ? `${best.w.toFixed(1)} %` : `${(shown[shown.length - 1]?.w || 0).toFixed(1)} %`;
+      el("prcCbrTxt").textContent = count >= 4 ? "CBR 95% = 42.5 % · Mr = 212 MPa" : "Compacta ≥ 4 puntos";
+      el("prcMsg").textContent = count >= 5
+        ? `Curva Proctor Modificado completa (GeoLab): γd máx = ${best.gd.toFixed(2)} kN/m³ con w ópt = ${best.w.toFixed(1)} %.`
+        : `Pulsa "Compactar" para agregar humedades (punto ${count}/5) y hallar γd máx y CBR.`;
+    }
+
+    runBtn.addEventListener("click", () => {
+      if (count < pts.length) count += 1;
+      render(true);
+      setTimeout(() => render(false), 180);
+    });
+    el("prcAutoBtn").addEventListener("click", () => { count = 5; render(false); });
+    el("prcResetBtn").addEventListener("click", () => { count = 1; render(false); });
+    render(false);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initIsoSpt();
     initIsoApique();
     initIsoRqd();
     initIsoAtterberg();
     initIsoShear();
+    initIsoSlope();
+    initIsoProctor();
   });
 })();

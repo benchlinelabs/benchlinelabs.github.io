@@ -6,37 +6,32 @@
     gis: {
       src: "assets/img/hidroclima/ui_gis_light.png",
       title: "HidroClima Studio · Mapa GIS y red nacional sobre Bogotá D.C.",
-      caption: "HidroClima Studio: catálogo nacional de 8.973 estaciones, corredor KML/KMZ y análisis hidrometeorológico integrado."
+      caption: "HidroClima Studio v1.0.1: catálogo nacional de 8.973 estaciones, corredor KML/KMZ, curvas IDF, balance FAO-56 y TMAP."
     },
-    eng: {
-      src: "assets/img/hidroclima/ui_eng_idf.png",
-      title: "HidroClima Studio · Hidrología IDF, Cuenca INVIAS y Pavimentos",
-      caption: "HidroClima Studio: TMAP Carta W Shell, PMA, frecuencia P24h (LP-III/GEV) y curvas IDF INVIAS."
+    slope_lem: {
+      src: "assets/img/slope/slope_anchored.png",
+      title: "Slope v1.2.0 · Equilibrio Límite 2D, Anclajes Activos y GLE ACADS 1(a)",
+      caption: "Slope v1.2.0: 7 métodos LEM con solver Fredlund-Krahn GLE verificado contra ACADS 1(a), anclajes postensados y auditoría NSR-10 H.2.4."
+    },
+    slope_fem: {
+      src: "assets/img/slope/slope_fem.png",
+      title: "Slope v1.2.0 · Malla FEM P1 (Filtración Darcy acoplada y SSRM)",
+      caption: "Slope v1.2.0: malla triangular FEM P1 para presiones de poro Darcy acoplables a LEM y reducción de resistencia SSRM con escalas y ejes."
     },
     logs_sec: {
       src: "assets/img/logs/logs_section_2d.png",
-      title: "Logs v1.1.0 · Sección Geológica 2D CAD DXF y Puente AutoLISP",
-      caption: "Logs v1.1.0: perfil topográfico desde curvas DXF, correlación multipozo y exportación editable .DXF / AutoLISP (.LSP)."
+      title: "Logs v1.2.0 · Sección Geológica 2D CAD DXF y Puente AutoLISP",
+      caption: "Logs v1.2.0: perfil topográfico desde curvas DXF, corrección SPT/NSR-10 verificada y exportación editable .DXF / AutoLISP (.LSP)."
     },
-    slope_lem: {
-      src: "assets/img/slope/t1_light.png",
-      title: "Slope v1.0.0 · Equilibrio Límite 2D (7 Métodos LEM)",
-      caption: "Slope v1.0.0: búsqueda automática de superficie crítica, comparativa simultánea entre 7 métodos LEM y chequeo sísmico NSR-10 H.2.4."
-    },
-    slope_fem: {
-      src: "assets/img/slope/t3_fem.png",
-      title: "Slope v1.0.0 · Malla FEM (Filtración Darcy y SSRM)",
-      caption: "Slope v1.0.0: malla triangular P1 para presión de poros Darcy y reducción de resistencia SSRM con banda cortante emergente."
-    },
-    logs_col: {
-      src: "assets/img/logs/logs_editor_1d.png",
-      title: "Logs v1.1.0 · Editor de Perforación, SPT y Columna Litológica 1D",
-      caption: "Logs v1.1.0: captura USCS/SPT/RQD, validación automática y columna vectorial SVG en vivo."
+    geolab: {
+      src: "assets/img/geolab/geolab_grad.png",
+      title: "GeoLab v1.1.0 · Laboratorio de Suelos, Pavimentos y Puente a Slope",
+      caption: "GeoLab v1.1.0: granulometría, Atterberg (USCS/AASHTO M 145), Proctor + ZAV + CBR/Mr, Mohr-Coulomb, Consolidación 1D y exportación a Slope."
     },
     dark: {
-      src: "assets/img/hidroclima/ui_dark_eng.png",
-      title: "HidroClima Studio · Modo Oscuro en Pestaña de Ingeniería",
-      caption: "Estética estructural de escritorio en modo claro y oscuro para trabajo prolongado."
+      src: "assets/img/geolab/geolab_dark.png",
+      title: "Suite Benchline · Modo Oscuro Estructural para Trabajo Prolongado",
+      caption: "Interfaz técnica coherente en modo claro y oscuro en HidroClima Studio, Slope, Logs y GeoLab."
     }
   };
 
@@ -198,13 +193,24 @@
         ? `<a class="link-accent" href="${escapeHtml(repoItem.url)}" target="_blank" rel="noopener">Código fuente →</a>`
         : "";
 
+      const iconHtml = app.icon
+        ? `<img src="${escapeHtml(app.icon)}" alt="" class="hl-app-mark" width="26" height="26" />`
+        : "";
+      const verPill = app.version && app.version.startsWith("v")
+        ? `<span class="mini-pill">${escapeHtml(app.version)}</span>`
+        : "";
+
       return `
         <article class="hl-card ${app.featured ? "featured" : ""}">
           <div class="hl-top">
             <span class="hl-domain">${escapeHtml(app.domain)}</span>
             <span class="status-tag ${escapeHtml(app.status_class || "status-plan")}">${escapeHtml(app.status)}</span>
           </div>
-          <h3>${escapeHtml(app.name)}</h3>
+          <div class="hl-title-row">
+            ${iconHtml}
+            <h3>${escapeHtml(app.name)}</h3>
+            ${verPill}
+          </div>
           <p>${escapeHtml(app.short)}</p>
           <div class="token-row">${tagsHtml}</div>
           <div class="hl-links">
@@ -286,11 +292,13 @@
       { type: "Manual PDF", title: "HC-DOC-02 · Manual Tutorial y Casos Prácticos", sub: "Caso guiado Bogotá D.C. (21205791 + 21205580), Thornthwaite y puentes", href: "docs/manuals/02_Manual_Tutorial.pdf" },
       { type: "Manual PDF", title: "HC-DOC-03 · Manual Científico y Formulación", sub: "Ecuaciones FAO-56, INVIAS, RAS 0330, SGC, RUSLE, SPEI y Shell TMAP", href: "docs/manuals/03_Manual_Cientifico.pdf" },
       { type: "Manual PDF", title: "HC-DOC-04 · Manual de Referencia y Verificación", sub: "17 formatos exportables, 10 hojas Excel y pruebas automatizadas", href: "docs/manuals/04_Manual_Referencia_y_Verificacion.pdf" },
-      { type: "Descarga", title: "HidroClimaStudio-Setup-1.0.0.exe", sub: "Instalador Windows / Portable / macOS / pip install", href: "https://github.com/pperillav/HidroClima-Studio/releases/latest" },
-      { type: "Descarga", title: "Slope-Setup-1.0.0.exe", sub: "Estabilidad de taludes 2D (7 LEM, FEM SSRM, Newmark, Monte Carlo) + Portable / macOS / pip", href: "https://github.com/benchlinelabs/Slope/releases/latest" },
-      { type: "Código Fuente", title: "Slope v1.0.0 (GitHub benchlinelabs/Slope)", sub: "Repositorio MIT: 7 LEM, Hoek-Brown, FEM Darcy/SSRM, .glogs y DXF/LSP", href: "https://github.com/benchlinelabs/Slope" },
-      { type: "Descarga", title: "Logs-Setup-1.1.0.exe", sub: "Exploración geotécnica, SPT/RQD, secciones 2D y puente AutoLISP/DXF", href: "https://github.com/benchlinelabs/Logs/releases/latest" },
-      { type: "Código Fuente", title: "Logs v1.1.0 (GitHub benchlinelabs/Logs)", sub: "Repositorio MIT: geodesia EPSG:9377, AGS 4.1, PDF y DXF/LSP", href: "https://github.com/benchlinelabs/Logs" }
+      { type: "Descarga", title: "HidroClimaStudio-Setup-1.0.1.exe", sub: "Instalador Windows / Portable .ZIP / macOS / Linux / pip install", href: "https://github.com/pperillav/HidroClima-Studio/releases/latest" },
+      { type: "Descarga", title: "Slope-Setup-1.2.0.exe", sub: "Estabilidad de taludes 2D (7 LEM GLE ACADS 1(a), FEM Darcy→LEM, SSRM) + Portable .ZIP / macOS / pip", href: "https://github.com/benchlinelabs/Slope/releases/latest" },
+      { type: "Código Fuente", title: "Slope v1.2.0 (GitHub benchlinelabs/Slope)", sub: "Repositorio MIT: Fredlund-Krahn GLE, Hoek-Brown, FEM Darcy/SSRM, .glogs y DXF/LSP", href: "https://github.com/benchlinelabs/Slope" },
+      { type: "Descarga", title: "Logs-Setup-1.2.0.exe", sub: "Exploración geotécnica, SPT/RQD, secciones 2D y puente AutoLISP/DXF + Portable .ZIP", href: "https://github.com/benchlinelabs/Logs/releases/latest" },
+      { type: "Código Fuente", title: "Logs v1.2.0 (GitHub benchlinelabs/Logs)", sub: "Repositorio MIT: geodesia EPSG:9377, AGS 4.1, verificación ASTM D1586 y DXF/LSP", href: "https://github.com/benchlinelabs/Logs" },
+      { type: "Descarga", title: "GeoLab-Setup-1.1.0.exe", sub: "Laboratorio de suelos y pavimentos (USCS/AASHTO, Proctor, CBR, Mohr, Consolidación) + Portable .ZIP", href: "https://github.com/benchlinelabs/GeoLab/releases/latest" },
+      { type: "Código Fuente", title: "GeoLab v1.1.0 (GitHub benchlinelabs/GeoLab)", sub: "Repositorio MIT: INV E / ASTM verificados, PDF 240 DPI, Excel 5 hojas y puente directo a Slope", href: "https://github.com/benchlinelabs/GeoLab" }
     ];
 
     const renderHits = (q) => {
@@ -443,11 +451,52 @@
     }
   }
 
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    fallbackCopy(text);
+    return Promise.resolve();
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+
+  function initCopyPipButtons() {
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-copy-pip]");
+      if (!btn) return;
+      const cmd = btn.getAttribute("data-copy-pip") || "";
+      if (!cmd) return;
+      copyText(cmd).then(() => {
+        const sub = btn.querySelector(".dl-card-sub");
+        const prev = sub ? sub.textContent : "";
+        btn.classList.add("copied");
+        if (sub) sub.textContent = "¡Comando copiado al portapapeles!";
+        clearTimeout(btn._copyTid);
+        btn._copyTid = setTimeout(() => {
+          btn.classList.remove("copied");
+          if (sub) sub.textContent = prev;
+        }, 1800);
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initSidebarAndToc();
     initShowcaseSwitcher();
     initLightbox();
+    initCopyPipButtons();
     initFiltersAndModals();
     initSearchPalette();
     initCadDemoAndSpt();

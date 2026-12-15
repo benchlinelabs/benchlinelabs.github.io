@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Slope">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <clipPath id="slpClip">
+    <rect x="3" y="3" width="58" height="58" rx="11"/>
+  </clipPath>
+  <g clip-path="url(#slpClip)">
+    <!-- Lower competent bedrock horizon -->
+    <path d="M2 47 L62 47 L62 62 L2 62 Z" fill="#334155"/>
+    <!-- Engineered cut bench slope geometry -->
+    <path d="M2 47 L16 47 L33 21 L62 21 L62 47 Z" fill="#D4B483"/>
+    <path d="M16 47 L33 21 L62 21" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Phreatic line -->
+    <path d="M2 47 L16 47 C27 44, 38 35, 62 32" stroke="#0284C7" stroke-width="1.9" stroke-dasharray="4 3"/>
+    <!-- Critical circular slip arc -->
+    <path d="M16 47 C25 49, 39 40, 44 21" stroke="#DC2626" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- Two active tieback anchor strokes & collar plates -->
+    <line x1="25" y1="33.5" x2="46" y2="27.5" stroke="#0F766E" stroke-width="2.3" stroke-linecap="round"/>
+    <line x1="21" y1="39.5" x2="42" y2="33.5" stroke="#0F766E" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="25" cy="33.5" r="2.2" fill="#0F766E"/>
+    <circle cx="21" cy="39.5" r="2.2" fill="#0F766E"/>
+  </g>
+</svg>

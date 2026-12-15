@@ -995,13 +995,91 @@
     render(false);
   }
 
+  function initIsoHydro() {
+    const svg = el("portalHydroSvg");
+    const stormBtn = el("hydStormBtn");
+    if (!svg || !stormBtn) return;
+
+    const cam = new IsoCam(108, 122, 16.5);
+    const r15Options = [30, 65, 115];
+    let r15Idx = 1;
+    let r3 = 22;
+
+    function render(flash = false) {
+      svg.innerHTML = "";
+      const g = svgEl("g");
+      svg.appendChild(g);
+      const r15 = r15Options[r15Idx];
+      const thr = Math.max(5, 70 - 0.47 * r15);
+      const trig = r3 >= thr;
+      const sat = Math.min(1, (r15 + r3) / 175);
+
+      // Bloque basal de cuenca andina en corte isométrico
+      cam.poly(g, [[-3.1, 2.2, -1.7], [3.1, 2.2, -1.7], [3.1, 2.2, -0.35], [-3.1, 2.2, 1.55]], "#78716c", "#44403c", 0.7);
+      cam.poly(g, [[3.1, -2.2, -1.7], [3.1, 2.2, -1.7], [3.1, 2.2, -0.35], [3.1, -2.2, -0.35]], "#57534e", "#44403c", 0.7);
+      // Subsuelo húmedo / infiltración SCS
+      const infZ = -1.1 + sat * 0.95;
+      const infNode = cam.poly(g, [[-3.1, 2.2, -1.7], [3.1, 2.2, -1.7], [3.1, 2.2, Math.min(-0.4, infZ)], [-3.1, 2.2, Math.min(1.15, infZ + 0.95)]], "#0284c7", null, 0);
+      infNode.setAttribute("fill-opacity", "0.35");
+
+      // Ladera alta y valle fluvial
+      cam.poly(g, [[-3.1, -2.2, 1.55], [0.55, -2.2, 0.15], [0.55, 2.2, 0.15], [-3.1, 2.2, 1.55]], trig ? "#b45309" : "#4d7c0f", "#365314", 0.65);
+      cam.poly(g, [[0.55, -2.2, 0.15], [3.1, -2.2, -0.35], [3.1, 2.2, -0.35], [0.55, 2.2, 0.15]], "#65a30d", "#365314", 0.65);
+
+      // Cauce / lámina de escorrentía creciente
+      const chH = -0.32 + sat * 0.48;
+      const chNode = cam.poly(g, [[1.05, -2.2, chH], [2.25, -2.2, chH], [2.25, 2.2, chH], [1.05, 2.2, chH]], "#0284c7", "#0369a1", 0.7);
+      chNode.setAttribute("fill-opacity", "0.9");
+
+      // Estación pluviométrica IDEAM en la cresta
+      cam.cyl(g, -2.1, -0.6, 1.15, 2.05, 0.24, "#cbd5e1", "#f8fafc", "#334155");
+      cam.cyl(g, -2.1, -0.6, 2.05, 2.25, 0.28, "#0369a1", "#38bdf8", "#0f172a");
+
+      // Trazo de precipitación (intensidad proporcional a R3)
+      const nDrops = Math.min(16, Math.max(4, Math.round(r3 / 5)));
+      for (let i = 0; i < nDrops; i++) {
+        const dx = -2.6 + (i % 5) * 1.25;
+        const dy = -1.6 + Math.floor(i / 5) * 1.15;
+        const zTop = flash ? 3.5 : 3.25;
+        cam.line(g, [dx, dy, zTop], [dx + 0.18, dy, zTop - 0.95], trig ? "#dc2626" : "#0ea5e9", flash ? 1.8 : 1.3);
+      }
+
+      const cn = 78;
+      const sVal = 25400 / cn - 254;
+      const qScs = r3 > 0.2 * sVal ? ((r3 - 0.2 * sVal) ** 2) / (r3 + 0.8 * sVal) : 0;
+
+      el("hydR15Btn").textContent = `R15: ${r15} mm`;
+      el("hydR3Txt").textContent = `${r3} mm`;
+      el("hydThrTxt").textContent = `${thr.toFixed(1)} mm`;
+      el("hydScsTxt").textContent = `${qScs.toFixed(1)} mm`;
+      const st = el("hydStatusTxt");
+      st.textContent = trig ? "DETONANTE SGC (R3 ≥ Umbral)" : "Bajo envolvente SGC";
+      st.style.color = trig ? "#dc2626" : "var(--accent)";
+      el("hydMsg").textContent = trig
+        ? `R3 (${r3} mm) supera el umbral SGC (${thr.toFixed(1)} mm) con escorrentía SCS de ${qScs.toFixed(1)} mm.`
+        : `Simula pulsos de tormenta R3 o satura la lluvia antecedente R15 para evaluar la envolvente SGC.`;
+    }
+
+    stormBtn.addEventListener("click", () => {
+      r3 = Math.min(120, r3 + 18);
+      render(true);
+      setTimeout(() => render(false), 180);
+    });
+    el("hydR15Btn").addEventListener("click", () => {
+      r15Idx = (r15Idx + 1) % r15Options.length;
+      render(false);
+    });
+    el("hydResetBtn").addEventListener("click", () => {
+      r3 = 22;
+      r15Idx = 1;
+      render(false);
+    });
+    render(false);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
-    initIsoSpt();
-    initIsoApique();
-    initIsoRqd();
-    initIsoAtterberg();
-    initIsoShear();
-    initIsoSlope();
-    initIsoProctor();
+    [initIsoHydro, initIsoSpt, initIsoApique, initIsoRqd, initIsoAtterberg, initIsoShear, initIsoSlope, initIsoProctor].forEach((fn) => {
+      try { fn(); } catch (err) { console.error("IsoSim init error:", err); }
+    });
   });
 })();

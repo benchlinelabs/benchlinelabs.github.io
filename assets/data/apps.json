@@ -94,7 +94,7 @@
     "tags": ["7 Métodos LEM", "FEM Darcy → LEM", "FEM SSRM", "Anclajes & .GLOGS"],
     "features": [
       "Edición tabular interactiva (terreno, nivel freático, falla no circular, anclajes activos y estratos Mohr-Coulomb / Hoek-Brown 2002) sin JSON crudo, más 4 casos de referencia incluyendo ACADS 1(a).",
-      "7 métodos de Equilibrio Límite 2D con formulación rigurosa Fredlund-Krahn GLE (Morgenstern-Price / Spencer λ), búsqueda circular refinada con Hooke-Jeeves multiescala y chequeo NSR-10 H.2.4 Permanente y Construcción.",
+      "7 métodos de Equilibrio Límite 2D con formulación rigurosa Fredlund-Krahn GLE (ACADS 1(a)), Mapa de Centros FS, diagrama interactivo de cuerpo libre por dovela (W, N', U, τ) y chequeo NSR-10 H.2.4 Permanente y Construcción.",
       "Malla triangular FEM P1 conforme al talud: filtración Darcy u(x, z) acoplable directamente al cálculo LEM y Reducción de Resistencia FEM SSRM (SRF y banda cortante plástica con escalas y ejes).",
       "Módulos avanzados 2×2: sísmica Newmark (ky y Dn Ambraseys-Menu), confiabilidad Monte Carlo + varianza Taylor FOSM, Tornado, curvas duales kh/ru, Modo Diseño y Retroanálisis.",
       "Puente bidireccional con Logs (.glogs), GeoLab (materiales JSON) y AutoCAD (.DXF con capa SLOPE-ANCLAJES, AutoLISP SLOPEDRAW, PDF 240 DPI y Excel formulado)."
@@ -145,7 +145,7 @@
     "tags": ["Columnas Litológicas", "SPT N60 / RQD", "Puente CAD / LSP / DXF", "AGS 4.1"],
     "features": [
       "Captura estructurada de perforaciones offline (estratos USCS/litología, SPT n1/n2/n3 con rechazo R, recobro TCR/RQD, nivel freático y registro fotográfico por muestra).",
-      "Motor geotécnico integrado: validación de intervalos, cálculo automático de N de campo, N60 y (N1)60, estimación preliminar de parámetros y clasificación sísmica de perfil NSR-10 A.2.4.",
+      "Motor geotécnico integrado: validación de intervalos, N60/(N1)60 ASTM D1586, capacidad portante preliminar q_adm (Bowles/Meyerhof), tamizaje de licuación NSR-10 H.7, perfil sísmico A.2.4 y simuladores 3D de campo integrados.",
       "Correlación estratigráfica multipozo a lo largo de corredores o ejes viales cortando topografía desde curvas DXF o perfiles altimétricos.",
       "Entrega CAD editable multi-formato: archivos DXF AC1009 por capas (bloques y líneas DASHED), rutina AutoLISP (.lsp) para insertar con HATCH nativos sobre cualquier .DWG abierto, más PDFs corporativos, Excel formulado y AGS 4.1."
     ],
@@ -197,7 +197,7 @@
       "Clasificación automática USCS (ASTM D2487) y AASHTO M 145 con Índice de Grupo (IG), interpolación logarítmica D10/D30/D60 (Cu, Cc), curva de fluidez LL (N=25) y Carta de Casagrande (Líneas A y U).",
       "Compactación Proctor Estándar/Modificado (INV E-141/142) con ajuste parabólico, curva de Cero Vacíos de Aire (Sr=100 %), relación de soporte CBR al 95 %/98 % y estimación de Módulo Resiliente Mr.",
       "Resistencia al corte: regresión Mohr-Coulomb en Corte Directo (INV E-154) y círculos de Mohr efectivos en Compresión Triaxial CU/CD (ASTM D4767) con envolvente c' y φ'.",
-      "Consolidación unidimensional 1D (INV E-151 / ASTM D2435): índices Cc y Cr, esfuerzo de preconsolidación σ'p (método de Casagrande), razón OCR y coeficiente Cv.",
+      "Consolidación unidimensional 1D (INV E-151 / ASTM D2435): índices Cc y Cr, σ'p (Casagrande), OCR, Cv, calculadora en vivo de asentamiento primario Terzaghi (ΔH y t90) y banco interactivo 3D de laboratorio.",
       "Entregables automáticos: informe PDF a 240 DPI, libro Excel de 5 hojas con fórmulas vivas (.xlsx), archivo nativo .geolab y exportación directa de material JSON para importar en Benchline Slope."
     ],
     "standards": ["INVIAS INV E-123/125/141/142/148/151/154", "ASTM D2487 / D4318 / D1557 / D1883", "AASHTO M 145 / D3080 / D4767 / D2435"],

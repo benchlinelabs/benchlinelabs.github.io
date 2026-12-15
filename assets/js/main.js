@@ -1,4 +1,4 @@
-/* Benchline Portal — Interactividad, Búsqueda Ctrl+K, Galería y Tema Claro/Oscuro */
+/* Benchline Portal — Interactividad, Tabs de Producto, Búsqueda Ctrl+K, Galería y Tema */
 (function () {
   "use strict";
 
@@ -6,27 +6,27 @@
     gis: {
       src: "assets/img/hidroclima/ui_gis_light.png",
       title: "HidroClima Studio · Mapa GIS y red nacional sobre Bogotá D.C.",
-      caption: "HidroClima Studio v1.0.1: catálogo nacional de 8.973 estaciones, corredor KML/KMZ, curvas IDF, balance FAO-56 y TMAP."
+      caption: "HidroClima Studio v1.0.1 — Catálogo nacional de 8.973 estaciones, corredor KML/KMZ, curvas IDF, balance FAO-56 y TMAP."
     },
     slope_lem: {
       src: "assets/img/slope/slope_anchored.png",
-      title: "Slope v1.2.0 · Equilibrio Límite 2D, Anclajes Activos y GLE ACADS 1(a)",
-      caption: "Slope v1.2.0: 7 métodos LEM con solver Fredlund-Krahn GLE verificado contra ACADS 1(a), anclajes postensados y auditoría NSR-10 H.2.4."
+      title: "Slope v1.2.0 · Equilibrio Límite GLE, Mapa de Centros FS y Anclajes",
+      caption: "Slope v1.2.0 — Solver Fredlund-Krahn GLE validado con ACADS 1(a), mapa de centros FS, anclajes postensados y auditoría NSR-10 H.2.4."
     },
     slope_fem: {
       src: "assets/img/slope/slope_fem.png",
       title: "Slope v1.2.0 · Malla FEM P1 (Filtración Darcy acoplada y SSRM)",
-      caption: "Slope v1.2.0: malla triangular FEM P1 para presiones de poro Darcy acoplables a LEM y reducción de resistencia SSRM con escalas y ejes."
+      caption: "Slope v1.2.0 — Malla triangular FEM P1 para presiones de poro Darcy acoplables a LEM y reducción de resistencia SSRM."
     },
     logs_sec: {
       src: "assets/img/logs/logs_section_2d.png",
       title: "Logs v1.2.0 · Sección Geológica 2D CAD DXF y Puente AutoLISP",
-      caption: "Logs v1.2.0: perfil topográfico desde curvas DXF, corrección SPT/NSR-10 verificada y exportación editable .DXF / AutoLISP (.LSP)."
+      caption: "Logs v1.2.0 — Perfil topográfico desde curvas DXF, corrección SPT/q_adm/NSR-10 y exportación editable .DXF / AutoLISP (.LSP)."
     },
     geolab: {
       src: "assets/img/geolab/geolab_grad.png",
       title: "GeoLab v1.1.0 · Laboratorio de Suelos, Pavimentos y Puente a Slope",
-      caption: "GeoLab v1.1.0: granulometría, Atterberg (USCS/AASHTO M 145), Proctor + ZAV + CBR/Mr, Mohr-Coulomb, Consolidación 1D y exportación a Slope."
+      caption: "GeoLab v1.1.0 — Granulometría, Atterberg (USCS/AASHTO M 145), Proctor + ZAV + CBR/Mr, Mohr-Coulomb y Consolidación 1D Terzaghi."
     },
     dark: {
       src: "assets/img/geolab/geolab_dark.png",
@@ -48,19 +48,30 @@
       .replace(/"/g, "&quot;");
   }
 
+  function syncThemeMarks() {
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    document.querySelectorAll("img[data-light-src][data-dark-src]").forEach((img) => {
+      const target = dark ? img.getAttribute("data-dark-src") : img.getAttribute("data-light-src");
+      if (target && img.getAttribute("src") !== target) img.setAttribute("src", target);
+    });
+  }
+
   function initTheme() {
     const saved = localStorage.getItem("benchline_theme");
     if (saved === "dark") {
       document.documentElement.setAttribute("data-theme", "dark");
     }
     const btn = el("themeToggleBtn");
-    if (!btn) return;
     const syncLabel = () => {
       const dark = document.documentElement.getAttribute("data-theme") === "dark";
-      btn.textContent = dark ? "☀" : "◐";
-      btn.title = dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
+      if (btn) {
+        btn.textContent = dark ? "☀" : "◐";
+        btn.title = dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
+      }
+      syncThemeMarks();
     };
     syncLabel();
+    if (!btn) return;
     btn.addEventListener("click", () => {
       const dark = document.documentElement.getAttribute("data-theme") === "dark";
       if (dark) {
@@ -74,39 +85,19 @@
     });
   }
 
-  function initSidebarAndToc() {
+  function initMobileNav() {
     const mobileBtn = el("mobileMenuBtn");
-    const sidebar = el("leftSidebar");
-    if (mobileBtn && sidebar) {
-      mobileBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
-      sidebar.querySelectorAll("a").forEach((a) => {
-        a.addEventListener("click", () => sidebar.classList.remove("open"));
-      });
-    }
-
-    const sections = document.querySelectorAll("[data-toc-section]");
-    const tocLinks = document.querySelectorAll(".toc-link");
-    const sideLinks = document.querySelectorAll(".sidebar-link[data-toc-ref]");
-    if (!sections.length) return;
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.getAttribute("id");
-          tocLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === `#${id}`));
-          sideLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("data-toc-ref") === id));
-        });
-      },
-      { rootMargin: "-20% 0px -68% 0px" }
-    );
-    sections.forEach((sec) => obs.observe(sec));
+    const navDrawer = el("mobileNavDrawer");
+    if (!mobileBtn || !navDrawer) return;
+    mobileBtn.addEventListener("click", () => navDrawer.classList.toggle("open"));
+    navDrawer.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => navDrawer.classList.remove("open"));
+    });
   }
 
   function initShowcaseSwitcher() {
     const btns = document.querySelectorAll("[data-showcase-key]");
     const img = el("heroShowcaseImg");
-    const barTitle = el("heroShowcaseTitle");
     const cap = el("heroShowcaseCaption");
     const stage = el("heroShowcaseStage");
     if (!btns.length || !img || !cap) return;
@@ -120,7 +111,6 @@
         btn.classList.add("active");
         img.src = view.src;
         img.alt = view.title;
-        if (barTitle) barTitle.textContent = view.title;
         cap.textContent = view.caption;
       });
     });
@@ -130,8 +120,30 @@
     }
   }
 
+  function initProductPanelTabs() {
+    document.querySelectorAll("[data-panel-group]").forEach((group) => {
+      const tabs = group.querySelectorAll("[data-panel-tab]");
+      const panes = group.querySelectorAll("[data-panel-pane]");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const key = tab.getAttribute("data-panel-tab");
+          tabs.forEach((t) => t.classList.toggle("active", t === tab));
+          panes.forEach((p) => p.classList.toggle("active", p.getAttribute("data-panel-pane") === key));
+          if (key === "logs-cad") {
+            const cadSvg = el("portalCadSvg");
+            if (cadSvg) {
+              cadSvg.classList.remove("play");
+              void cadSvg.getBoundingClientRect();
+              cadSvg.classList.add("play");
+            }
+          }
+        });
+      });
+    });
+  }
+
   function initLightbox() {
-    document.querySelectorAll(".tour-card").forEach((card) => {
+    document.querySelectorAll(".tour-card, .media-shot-box").forEach((card) => {
       card.addEventListener("click", () => {
         const img = card.querySelector("img");
         const cap = card.querySelector(".tour-caption");
@@ -177,6 +189,8 @@
       return;
     }
 
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+
     grid.innerHTML = filtered.map((app) => {
       const tagsHtml = (app.tags || [])
         .map((tag) => `<span class="token">${escapeHtml(tag)}</span>`)
@@ -190,18 +204,20 @@
         ? app.downloads.find((d) => (d.label || "").toLowerCase().includes("github") && !(d.url || "").includes("/releases")) || app.downloads[app.downloads.length - 1]
         : null;
       const repoLink = repoItem
-        ? `<a class="link-accent" href="${escapeHtml(repoItem.url)}" target="_blank" rel="noopener">Código fuente →</a>`
+        ? `<a class="link-accent" href="${escapeHtml(repoItem.url)}" target="_blank" rel="noopener">GitHub ↗</a>`
         : "";
 
-      const iconHtml = app.icon
-        ? `<img src="${escapeHtml(app.icon)}" alt="" class="hl-app-mark" width="26" height="26" />`
+      const lightIcon = app.icon || "";
+      const darkIcon = lightIcon ? lightIcon.replace(".svg", "-dark.svg") : "";
+      const iconHtml = lightIcon
+        ? `<img src="${escapeHtml(dark ? darkIcon : lightIcon)}" data-light-src="${escapeHtml(lightIcon)}" data-dark-src="${escapeHtml(darkIcon)}" alt="" class="hl-app-mark" width="24" height="24" />`
         : "";
       const verPill = app.version && app.version.startsWith("v")
         ? `<span class="mini-pill">${escapeHtml(app.version)}</span>`
         : "";
 
       return `
-        <article class="hl-card ${app.featured ? "featured" : ""}">
+        <article class="hl-card">
           <div class="hl-top">
             <span class="hl-domain">${escapeHtml(app.domain)}</span>
             <span class="status-tag ${escapeHtml(app.status_class || "status-plan")}">${escapeHtml(app.status)}</span>
@@ -215,7 +231,7 @@
           <div class="token-row">${tagsHtml}</div>
           <div class="hl-links">
             ${dlLink}
-            <button type="button" class="link-accent" data-app-detail="${escapeHtml(app.id)}">Especificación técnica →</button>
+            <button type="button" class="link-accent" data-app-detail="${escapeHtml(app.id)}">Especificación →</button>
             ${repoLink}
           </div>
         </article>
@@ -293,12 +309,9 @@
       { type: "Manual PDF", title: "HC-DOC-03 · Manual Científico y Formulación", sub: "Ecuaciones FAO-56, INVIAS, RAS 0330, SGC, RUSLE, SPEI y Shell TMAP", href: "docs/manuals/03_Manual_Cientifico.pdf" },
       { type: "Manual PDF", title: "HC-DOC-04 · Manual de Referencia y Verificación", sub: "17 formatos exportables, 10 hojas Excel y pruebas automatizadas", href: "docs/manuals/04_Manual_Referencia_y_Verificacion.pdf" },
       { type: "Descarga", title: "HidroClimaStudio-Setup-1.0.1.exe", sub: "Instalador Windows / Portable .ZIP / macOS / Linux / pip install", href: "https://github.com/pperillav/HidroClima-Studio/releases/latest" },
-      { type: "Descarga", title: "Slope-Setup-1.2.0.exe", sub: "Estabilidad de taludes 2D (7 LEM GLE ACADS 1(a), FEM Darcy→LEM, SSRM) + Portable .ZIP / macOS / pip", href: "https://github.com/benchlinelabs/Slope/releases/latest" },
-      { type: "Código Fuente", title: "Slope v1.2.0 (GitHub benchlinelabs/Slope)", sub: "Repositorio MIT: Fredlund-Krahn GLE, Hoek-Brown, FEM Darcy/SSRM, .glogs y DXF/LSP", href: "https://github.com/benchlinelabs/Slope" },
-      { type: "Descarga", title: "Logs-Setup-1.2.0.exe", sub: "Exploración geotécnica, SPT/RQD, secciones 2D y puente AutoLISP/DXF + Portable .ZIP", href: "https://github.com/benchlinelabs/Logs/releases/latest" },
-      { type: "Código Fuente", title: "Logs v1.2.0 (GitHub benchlinelabs/Logs)", sub: "Repositorio MIT: geodesia EPSG:9377, AGS 4.1, verificación ASTM D1586 y DXF/LSP", href: "https://github.com/benchlinelabs/Logs" },
-      { type: "Descarga", title: "GeoLab-Setup-1.1.0.exe", sub: "Laboratorio de suelos y pavimentos (USCS/AASHTO, Proctor, CBR, Mohr, Consolidación) + Portable .ZIP", href: "https://github.com/benchlinelabs/GeoLab/releases/latest" },
-      { type: "Código Fuente", title: "GeoLab v1.1.0 (GitHub benchlinelabs/GeoLab)", sub: "Repositorio MIT: INV E / ASTM verificados, PDF 240 DPI, Excel 5 hojas y puente directo a Slope", href: "https://github.com/benchlinelabs/GeoLab" }
+      { type: "Descarga", title: "Slope-Setup-1.2.0.exe", sub: "Estabilidad de taludes 2D (Fredlund-Krahn GLE ACADS 1(a), FEM Darcy→LEM, SSRM) + Portable .ZIP", href: "https://github.com/benchlinelabs/Slope/releases/latest" },
+      { type: "Descarga", title: "Logs-Setup-1.2.0.exe", sub: "Exploración SPT/RQD, q_adm, licuación NSR-10 H.7 y puente AutoLISP/DXF + Portable .ZIP", href: "https://github.com/benchlinelabs/Logs/releases/latest" },
+      { type: "Descarga", title: "GeoLab-Setup-1.1.0.exe", sub: "Laboratorio suelos y pavimentos (USCS/AASHTO, Proctor, CBR, Mohr, Consolidación 1D) + Portable .ZIP", href: "https://github.com/benchlinelabs/GeoLab/releases/latest" }
     ];
 
     const renderHits = (q) => {
@@ -371,9 +384,7 @@
         openSearch();
       } else if (e.key === "Escape") {
         closeSearch();
-        const am = el("appModal");
-        const lm = el("lightboxModal");
-        [am, lm].forEach((m) => {
+        [el("appModal"), el("lightboxModal")].forEach((m) => {
           if (m && m.classList.contains("open")) {
             m.classList.remove("open");
             m.setAttribute("aria-hidden", "true");
@@ -422,33 +433,32 @@
     }
   }
 
-  function initCadDemoAndSpt() {
+  function initCadDemo() {
     const cadSvg = el("portalCadSvg");
     const replayBtn = el("replayCadBtn");
-    if (cadSvg) {
-      const triggerCad = () => {
-        cadSvg.classList.remove("play");
-        void cadSvg.getBoundingClientRect();
-        cadSvg.classList.add("play");
-      };
-      if ("IntersectionObserver" in window) {
-        const obs = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e) => {
-              if (e.isIntersecting) {
-                cadSvg.classList.add("play");
-                obs.disconnect();
-              }
-            });
-          },
-          { threshold: 0.2 }
-        );
-        obs.observe(cadSvg);
-      } else {
-        cadSvg.classList.add("play");
-      }
-      if (replayBtn) replayBtn.addEventListener("click", triggerCad);
+    if (!cadSvg) return;
+    const triggerCad = () => {
+      cadSvg.classList.remove("play");
+      void cadSvg.getBoundingClientRect();
+      cadSvg.classList.add("play");
+    };
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              cadSvg.classList.add("play");
+              obs.disconnect();
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      obs.observe(cadSvg);
+    } else {
+      cadSvg.classList.add("play");
     }
+    if (replayBtn) replayBtn.addEventListener("click", triggerCad);
   }
 
   function copyText(text) {
@@ -481,7 +491,7 @@
         const sub = btn.querySelector(".dl-card-sub");
         const prev = sub ? sub.textContent : "";
         btn.classList.add("copied");
-        if (sub) sub.textContent = "¡Comando copiado al portapapeles!";
+        if (sub) sub.textContent = "¡Copiado al portapapeles!";
         clearTimeout(btn._copyTid);
         btn._copyTid = setTimeout(() => {
           btn.classList.remove("copied");
@@ -493,13 +503,14 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
-    initSidebarAndToc();
+    initMobileNav();
     initShowcaseSwitcher();
+    initProductPanelTabs();
     initLightbox();
     initCopyPipButtons();
     initFiltersAndModals();
     initSearchPalette();
-    initCadDemoAndSpt();
+    initCadDemo();
     loadCatalog();
   });
 })();

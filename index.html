@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Benchline — Civil, Hydrology &amp; Geosciences Software</title>
-  <meta name="description" content="Benchline: software científico gratuito y de código abierto para hidrología, pavimentos, estabilidad de taludes, registros de perforación, geofísica, laboratorio e InSAR." />
+  <title>Benchline — Software Abierto de Ingeniería Civil, Hidrología y Geotecnia</title>
+  <meta name="description" content="Benchline: suites de escritorio de código abierto (MIT) para hidrología IDF, exploración SPT y CAD, laboratorio de suelos INV E/ASTM y estabilidad de taludes GLE/FEM." />
   <link rel="icon" type="image/svg+xml" href="assets/img/benchline-mark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,170 +12,188 @@
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
-  <!-- TOP HEADER (Material / Zensical style) -->
-  <header class="top-header">
-    <div class="top-header-inner">
+  <!-- ARCHITECTURAL HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
       <div class="header-left">
-        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menú lateral">☰</button>
-        <a href="#inicio" class="brand-link">
-          <img src="assets/img/benchline-mark.svg" alt="Benchline" class="brand-logo" />
-          <span class="brand-name">Benchline</span>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir navegación">☰</button>
+        <a href="#inicio" class="brand-lockup">
+          <img src="assets/img/benchline-mark.svg" data-light-src="assets/img/benchline-mark.svg" data-dark-src="assets/img/benchline-mark-dark.svg" alt="Benchline" class="brand-mark" width="26" height="26" />
+          <span class="brand-wordmark"><strong>Bench</strong><span>line</span></span>
         </a>
-        <span class="brand-subpill">Open Engineering &amp; Earth Computing</span>
       </div>
 
       <nav class="header-nav" aria-label="Navegación principal">
-        <a href="#ecosistema">Ecosistema</a>
         <a href="#hidroclima">HidroClima</a>
         <a href="#slope">Slope</a>
         <a href="#logs">Logs</a>
         <a href="#geolab">GeoLab</a>
-        <a href="#flujo">Flujo 3D</a>
+        <a href="#ecosistema">Ecosistema</a>
         <a href="#validacion">Validación</a>
         <a href="#manuales">Manuales</a>
       </nav>
 
       <div class="header-right">
         <button type="button" class="search-trigger" id="openSearchBtn" aria-label="Buscar módulos y manuales">
-          <span>Buscar módulo, norma…</span>
+          <span>Buscar…</span>
           <span class="kbd-chip">Ctrl K</span>
         </button>
         <button type="button" class="icon-btn" id="themeToggleBtn" title="Cambiar tema">◐</button>
-        <a href="https://github.com/benchlinelabs" target="_blank" rel="noopener" class="icon-btn" title="Organización GitHub">
-          <span>GitHub</span>
-        </a>
+        <a href="https://github.com/benchlinelabs" target="_blank" rel="noopener" class="nav-cta-pill">GitHub ↗</a>
       </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileNavDrawer">
+      <a href="#hidroclima">HidroClima Studio v1.0.1</a>
+      <a href="#slope">Slope v1.2.0</a>
+      <a href="#logs">Logs v1.2.0</a>
+      <a href="#geolab">GeoLab v1.1.0</a>
+      <a href="#ecosistema">Ecosistema y Roadmap</a>
+      <a href="#validacion">Validación Numérica</a>
+      <a href="#manuales">Manuales PDF</a>
+      <a href="https://github.com/benchlinelabs" target="_blank" rel="noopener">Organización GitHub ↗</a>
     </div>
   </header>
 
-  <!-- 3-COLUMN PORTAL SHELL -->
-  <div class="portal-shell">
-    <!-- LEFT NAVIGATION SIDEBAR -->
-    <aside class="sidebar-left" id="leftSidebar" aria-label="Índice del portal">
-      <div class="sidebar-group">
-        <div class="sidebar-heading">Plataforma</div>
-        <ul class="sidebar-list">
-          <li><a href="#inicio" class="sidebar-link active" data-toc-ref="inicio">Inicio</a></li>
-          <li><a href="#ecosistema" class="sidebar-link" data-toc-ref="ecosistema">Ecosistema Benchline</a></li>
-          <li><a href="#hidroclima" class="sidebar-link" data-toc-ref="hidroclima">HidroClima Studio <span class="mini-pill">v1.0.1</span></a></li>
-          <li><a href="#slope" class="sidebar-link" data-toc-ref="slope">Slope <span class="mini-pill">v1.2.0</span></a></li>
-          <li><a href="#logs" class="sidebar-link" data-toc-ref="logs">Logs <span class="mini-pill">v1.2.0</span></a></li>
-          <li><a href="#geolab" class="sidebar-link" data-toc-ref="geolab">GeoLab <span class="mini-pill">v1.1.0</span></a></li>
-          <li><a href="#flujo" class="sidebar-link" data-toc-ref="flujo">Flujo CAD &amp; Simuladores 3D</a></li>
-          <li><a href="#recorrido" class="sidebar-link" data-toc-ref="recorrido">Recorrido Visual</a></li>
-          <li><a href="#validacion" class="sidebar-link" data-toc-ref="validacion">Validación Numérica</a></li>
-        </ul>
-      </div>
-
-      <div class="sidebar-group">
-        <div class="sidebar-heading">Documentación PDF</div>
-        <ul class="sidebar-list">
-          <li><a href="docs/manuals/01_Manual_Informacion_General.pdf" target="_blank" rel="noopener" class="sidebar-link">01 · Información General</a></li>
-          <li><a href="docs/manuals/02_Manual_Tutorial.pdf" target="_blank" rel="noopener" class="sidebar-link">02 · Tutorial Bogotá D.C.</a></li>
-          <li><a href="docs/manuals/03_Manual_Cientifico.pdf" target="_blank" rel="noopener" class="sidebar-link">03 · Manual Científico</a></li>
-          <li><a href="docs/manuals/04_Manual_Referencia_y_Verificacion.pdf" target="_blank" rel="noopener" class="sidebar-link">04 · Referencia &amp; QA</a></li>
-        </ul>
-      </div>
-
-      <div class="sidebar-group">
-        <div class="sidebar-heading">Repositorios &amp; Fuentes</div>
-        <ul class="sidebar-list">
-          <li><a href="#recursos" class="sidebar-link" data-toc-ref="recursos">Fuentes Abiertas</a></li>
-          <li><a href="#licencia" class="sidebar-link" data-toc-ref="licencia">Licencia MIT &amp; Citación</a></li>
-          <li><a href="https://github.com/pperillav/HidroClima-Studio" target="_blank" rel="noopener" class="sidebar-link">HidroClima-Studio ↗</a></li>
-          <li><a href="https://github.com/benchlinelabs/Slope" target="_blank" rel="noopener" class="sidebar-link">Slope (GitHub) ↗</a></li>
-          <li><a href="https://github.com/benchlinelabs/Logs" target="_blank" rel="noopener" class="sidebar-link">Logs (GitHub) ↗</a></li>
-          <li><a href="https://github.com/benchlinelabs/GeoLab" target="_blank" rel="noopener" class="sidebar-link">GeoLab (GitHub) ↗</a></li>
-          <li><a href="https://github.com/benchlinelabs" target="_blank" rel="noopener" class="sidebar-link">benchlinelabs ↗</a></li>
-        </ul>
-      </div>
-    </aside>
-
-    <!-- CENTER ARTICLE CONTENT -->
-    <main class="main-content">
-      <!-- HERO -->
-      <section id="inicio" class="content-section" data-toc-section>
-        <div class="hero-kicker">Software Científico de Código Abierto · Colombia &amp; Región Andina</div>
-        <div class="hero-brand-lockup">
-          <img src="assets/img/benchline-mark.svg" alt="Emblema Benchline" class="hero-brand-mark" />
-          <div>
-            <h1 class="hero-title" style="margin:0;">Benchline</h1>
-            <div class="hero-brand-sub">Civil, Hydrology &amp; Geosciences Software</div>
+  <main>
+    <!-- HERO SECTION (TerrioLabs editorial discipline) -->
+    <section id="inicio" class="band band-stone hero-band">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="kicker">Software de Ingeniería de Código Abierto · Colombia &amp; Región Andina</div>
+          <h1 class="hero-headline">
+            Del dato de campo al diseño verificado. <span class="headline-accent">Sin cajas negras.</span>
+          </h1>
+          <p class="hero-lead">
+            Cuatro aplicaciones de escritorio gratuitas bajo licencia <strong>MIT</strong> para <strong>hidrología IDF y pavimentos</strong>, <strong>estabilidad de taludes GLE/FEM</strong>, <strong>exploración SPT/CAD</strong> y <strong>laboratorio INV E/ASTM</strong> — reproducibles y listas para Windows, macOS, Linux y Python.
+          </p>
+          <div class="hero-actions">
+            <a href="#hidroclima" class="btn-solid-ink">Explorar las 4 suites →</a>
+            <a href="#validacion" class="btn-editorial-link">Ver matriz de validación ACADS · ASTM · INVIAS</a>
+          </div>
+          <div class="hero-meta-strip">
+            <span>Windows (Setup + Portable .ZIP)</span>
+            <span>macOS &amp; Linux nativos</span>
+            <span>Paquetes Python pip</span>
+            <span>Validación /api/benchmarks/verify</span>
+            <span>Licencia MIT</span>
           </div>
         </div>
-        <p class="hero-lead">
-          Herramientas de escritorio de código abierto para <strong>hidrología, pavimentos, perforaciones SPT/RQD, laboratorio geotécnico y estabilidad de taludes</strong>. Del dato de campo al plano DXF y la memoria verificada, bajo formulaciones auditables y binarios multiplataforma.
-        </p>
 
-        <div class="cta-row">
-          <a href="#hidroclima" class="pill-btn pill-btn-primary">HidroClima Studio v1.0.1</a>
-          <a href="#slope" class="pill-btn pill-btn-primary" style="background:var(--primary-hover);">Slope v1.2.0</a>
-          <a href="#logs" class="pill-btn pill-btn-primary" style="background:var(--accent);">Logs v1.2.0</a>
-          <a href="#geolab" class="pill-btn pill-btn-primary" style="background:#1e40af;">GeoLab v1.1.0</a>
-          <a href="#validacion" class="pill-btn pill-btn-neutral">Validación QA</a>
-          <a href="#manuales" class="pill-btn pill-btn-neutral">Manuales PDF</a>
-        </div>
-
-        <div class="spec-strip">
-          <span>Windows (Setup + Portable .ZIP)</span>
-          <span>macOS · Linux · pip install</span>
-          <span>4 suites operativas v1.0–1.2</span>
-          <span>Validación ACADS 1(a) · ASTM · INVIAS</span>
-          <span>Licencia MIT</span>
-        </div>
-
-        <!-- DESKTOP WORKBENCH SHOWCASE -->
-        <div class="app-showcase">
-          <div class="showcase-switcher" role="tablist" aria-label="Vistas de escritorio Benchline">
-            <button type="button" class="showcase-tab active" data-showcase-key="gis">HidroClima · GIS</button>
-            <button type="button" class="showcase-tab" data-showcase-key="slope_lem">Slope · LEM &amp; Anclajes</button>
-            <button type="button" class="showcase-tab" data-showcase-key="slope_fem">Slope · FEM SSRM</button>
-            <button type="button" class="showcase-tab" data-showcase-key="logs_sec">Logs · Sección CAD</button>
-            <button type="button" class="showcase-tab" data-showcase-key="geolab">GeoLab · Suelos &amp; CBR</button>
-            <button type="button" class="showcase-tab" data-showcase-key="dark">Modo Oscuro</button>
+        <!-- WIDE DESKTOP WORKBENCH SHOWCASE -->
+        <div class="workbench-frame">
+          <div class="workbench-tabs" role="tablist" aria-label="Capturas reales de las suites Benchline">
+            <button type="button" class="wb-tab active" data-showcase-key="gis">HidroClima · GIS</button>
+            <button type="button" class="wb-tab" data-showcase-key="slope_lem">Slope · GLE &amp; Anclajes</button>
+            <button type="button" class="wb-tab" data-showcase-key="slope_fem">Slope · FEM SSRM</button>
+            <button type="button" class="wb-tab" data-showcase-key="logs_sec">Logs · Sección CAD</button>
+            <button type="button" class="wb-tab" data-showcase-key="geolab">GeoLab · Suelos &amp; CBR</button>
+            <button type="button" class="wb-tab" data-showcase-key="dark">Modo Oscuro</button>
           </div>
-          <div class="app-showcase-stage" id="heroShowcaseStage">
+          <div class="workbench-stage" id="heroShowcaseStage">
             <img id="heroShowcaseImg" src="assets/img/hidroclima/ui_gis_light.png" alt="HidroClima Studio · Mapa GIS y red nacional sobre Bogotá D.C." />
           </div>
-          <div class="app-showcase-caption">
-            <span id="heroShowcaseCaption">Estudio Bogotá D.C. (El Dorado – Cerros Orientales): catálogo nacional de 8.973 estaciones, trazado de corredor KML/KMZ y análisis hidrometeorológico integrado.</span>
+          <div class="workbench-caption">
+            <span id="heroShowcaseCaption">HidroClima Studio v1.0.1 — Catálogo nacional de 8.973 estaciones, corredor KML/KMZ, curvas IDF, balance FAO-56 y TMAP.</span>
           </div>
         </div>
 
-        <div class="intro-callout">
-          <strong>Filosofía abierta y reproducible:</strong> Cada aplicación publicada bajo <strong>Benchline</strong> integra bases de datos locales optimizadas, cálculo verificable frente a guías vigentes (RAS Res. 0330/2017, INVIAS, SGC, NSR-10, ANLA y normas ASTM) y conexión directa con repositorios científicos públicos.
+        <!-- CONNECTED DATA FLOW RAIL -->
+        <div class="workflow-rail">
+          <a href="#hidroclima" class="wf-step">
+            <div class="wf-num">01 · CLIMA Y LLUVIAS</div>
+            <h3>HidroClima Studio</h3>
+            <p>Series IDEAM/ERA5, curvas IDF, umbrales detonantes SGC <code>R3–R15</code> y TMAP para pavimentos.</p>
+          </a>
+          <a href="#logs" class="wf-step">
+            <div class="wf-num">02 · EXPLORACIÓN</div>
+            <h3>Logs</h3>
+            <p>Sondeos SPT/RQD, <code>q_adm</code>, secciones sobre curvas DXF y rutina AutoLISP <code>LOGSDRAW</code>.</p>
+          </a>
+          <a href="#geolab" class="wf-step">
+            <div class="wf-num">03 · LABORATORIO</div>
+            <h3>GeoLab</h3>
+            <p>USCS/AASHTO, Proctor/CBR, Mohr-Coulomb, consolidación 1D Terzaghi y puente JSON hacia Slope.</p>
+          </a>
+          <a href="#slope" class="wf-step">
+            <div class="wf-num">04 · ESTABILIDAD</div>
+            <h3>Slope</h3>
+            <p>Importa <code>.glogs</code> y materiales de GeoLab para 7 métodos GLE, filtración FEM Darcy y SSRM.</p>
+          </a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ECOSYSTEM GRID -->
-      <section id="ecosistema" class="content-section" data-toc-section>
-        <div class="sec-header">
-          <h2>Ecosistema de Aplicaciones</h2>
-          <p>Herramientas especializadas construidas sobre arquitectura modular para ingeniería civil, recursos hídricos y ciencias de la Tierra.</p>
-        </div>
-
-        <div class="filter-strip" role="group" aria-label="Filtrar módulos por disciplina">
-          <button type="button" class="filter-pill active" data-filter="all">Todas las disciplinas</button>
-          <button type="button" class="filter-pill" data-filter="hidrologia">Hidrología, Clima y Pavimentos</button>
-          <button type="button" class="filter-pill" data-filter="geotecnia">Geotecnia, Lab e Instrumentación</button>
-          <button type="button" class="filter-pill" data-filter="geologia">Geología y Perforación</button>
-          <button type="button" class="filter-pill" data-filter="geofisica">Geofísica</button>
-          <button type="button" class="filter-pill" data-filter="teledeteccion">InSAR y Riesgo</button>
-        </div>
-
-        <div class="highlights-grid" id="appsGrid">
-          <p>Cargando módulos desde <code>assets/data/apps.json</code>…</p>
-        </div>
-      </section>
-
-      <!-- HIDROCLIMA STUDIO DOWNLOADS & HIGHLIGHTS -->
-      <section id="hidroclima" class="content-section" data-toc-section>
-        <div class="sec-header">
-          <div class="sec-brand-row">
-            <img src="assets/img/hidroclima-mark.svg" alt="HidroClima Studio" class="sec-brand-mark" width="28" height="28" />
-            <h2>HidroClima Studio v1.0.1 — Descargas y Capacidades</h2>
+    <!-- PRODUCT 01: HIDROCLIMA STUDIO -->
+    <section id="hidroclima" class="band band-white product-band">
+      <div class="container">
+        <div class="product-split">
+          <div class="product-copy">
+            <div class="product-head">
+              <img src="assets/img/hidroclima-mark.svg" data-light-src="assets/img/hidroclima-mark.svg" data-dark-src="assets/img/hidroclima-mark-dark.svg" alt="HidroClima Studio" class="product-mark" width="32" height="32" />
+              <div>
+                <div class="kicker-sm">Hidrología, Clima, Geotecnia SGC y Pavimentos</div>
+                <h2>HidroClima Studio <span class="ver-chip">v1.0.1</span></h2>
+              </div>
+            </div>
+            <p class="product-lead">
+              Caracterización climática, curvas IDF, balance hídrico FAO-56, lluvias detonantes SGC y diseño térmico de pavimentos sobre el catálogo completo de <strong>8.973 estaciones</strong> de Colombia.
+            </p>
+            <ul class="product-specs">
+              <li><strong>Geoespacial y Puentes Abiertos:</strong> corredores <code>KML/KMZ/GeoJSON</code>, ponderación <code>IDW</code> / Thiessen y sincronización con <code>datos.gov.co</code>, ERA5 y NASA POWER.</li>
+              <li><strong>Hidrología y Drenaje Vial:</strong> P24h (Gumbel, Log-Normal, LP-III, GEV), 4 métodos IDF (INVIAS, Silva, Sherman, Bell), Bloques Alternos y cuenca <code>SCS-CN / Kirpich</code>.</li>
+              <li><strong>Geotecnia SGC y EIA ANLA:</strong> envolvente <code>R3–R15</code>, balance <code>FAO-56</code>, Caldas-Lang, Holdridge, Köppen, RUSLE Factor R y <code>SPEI-3/12</code>.</li>
+              <li><strong>Pavimentos y 17 Entregables:</strong> Carta W Shell (<code>TMAP</code>), Superpave PG, PDF, Word, Excel formulado de 10 hojas y <code>AASHTOWare MEPDG</code>.</li>
+            </ul>
           </div>
-          <p>Aplicación insignia operativa para caracterización climática, curvas IDF, balance hídrico, geotecnia SGC y diseño térmico de pavimentos sobre el ejemplo real Bogotá D.C. (2005–2025).</p>
+
+          <div class="product-media" data-panel-group="hidroclima">
+            <div class="media-tabs">
+              <button type="button" class="media-tab active" data-panel-tab="hc-sim">Simulador 3D Cuenca &amp; SGC</button>
+              <button type="button" class="media-tab" data-panel-tab="hc-idf">Curvas IDF 240 DPI</button>
+              <button type="button" class="media-tab" data-panel-tab="hc-sgc">Umbral SGC Bogotá</button>
+            </div>
+
+            <div class="media-pane active" data-panel-pane="hc-sim">
+              <div class="sim-panel">
+                <div class="sim-bar">
+                  <span>Cuenca Hidro-Geotécnica · Umbral SGC R3–R15</span>
+                  <div class="sim-btn-row">
+                    <button type="button" class="sim-btn primary" id="hydStormBtn">+ Tormenta R3</button>
+                    <button type="button" class="sim-btn" id="hydR15Btn">R15: 65 mm</button>
+                    <button type="button" class="sim-btn" id="hydResetBtn">Reiniciar</button>
+                  </div>
+                </div>
+                <div class="sim-flex">
+                  <svg id="portalHydroSvg" viewBox="0 0 218 188" width="100%" class="sim-svg"></svg>
+                  <div class="sim-metrics">
+                    <div class="metric-row active"><span>Lluvia 3 días (R3)</span><strong id="hydR3Txt">22 mm</strong></div>
+                    <div class="metric-row"><span>Umbral SGC crit.</span><strong id="hydThrTxt">39.5 mm</strong></div>
+                    <div class="metric-row"><span>Escorrentía SCS</span><strong id="hydScsTxt">0.0 mm</strong></div>
+                    <div class="metric-total">
+                      <div class="metric-kicker">Evaluación SGC (CN=78)</div>
+                      <div id="hydStatusTxt" class="metric-big">Bajo envolvente SGC</div>
+                    </div>
+                  </div>
+                </div>
+                <div id="hydMsg" class="sim-note">Simula pulsos de tormenta R3 o satura la lluvia antecedente R15 para evaluar la envolvente SGC.</div>
+              </div>
+            </div>
+
+            <div class="media-pane" data-panel-pane="hc-idf">
+              <div class="media-shot-box">
+                <img src="assets/img/hidroclima/idf_bogota.png" alt="Curvas IDF Bogotá D.C. generadas a 240 DPI en HidroClima Studio" loading="lazy" />
+                <div class="tour-caption">Curvas IDF INVIAS/RAS (Tr = 2 a 100 años) y ajuste de extremos P24h — Caso Bogotá D.C.</div>
+              </div>
+            </div>
+
+            <div class="media-pane" data-panel-pane="hc-sgc">
+              <div class="media-shot-box">
+                <img src="assets/img/hidroclima/sgc_bogota.png" alt="Envolvente geotécnica SGC R3 vs R15 en HidroClima Studio" loading="lazy" />
+                <div class="tour-caption">Detección histórica de episodios detonantes SGC (R3 ≥ máx(5, a − b·R15)) sobre Cerros Orientales.</div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="dl-action-panel">
@@ -198,47 +216,88 @@
             </button>
           </div>
           <div class="dl-meta-line">
-            <span>Sin cuotas de licencia · Sin límite de equipos · Windows 10/11 (Setup y Portable .ZIP), macOS 11+, Linux y Python · MIT</span>
+            <span>Sin licencias comerciales · Windows 10/11 (Setup y Portable .ZIP), macOS 11+, Linux y Python · Licencia MIT</span>
             <span class="dl-meta-links">
               <a href="https://github.com/pperillav/HidroClima-Studio/releases/latest/download/hidroclima_studio-1.0.1-py3-none-any.whl" target="_blank" rel="noopener">Wheel .whl</a>
               <a href="#manuales">4 Manuales PDF</a>
-              <a href="https://github.com/pperillav/HidroClima-Studio" target="_blank" rel="noopener">Código en GitHub ↗</a>
+              <a href="https://github.com/pperillav/HidroClima-Studio" target="_blank" rel="noopener">GitHub ↗</a>
             </span>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="highlights-grid">
-          <article class="hl-card">
-            <div class="hl-domain">Geoespacial &amp; Datos Abiertos</div>
-            <h3>Red de 8.973 estaciones + Puentes en Vivo</h3>
-            <p>Filtra el catálogo IDEAM completo en mapa interactivo Leaflet, traza o carga corredores <code>.kml</code>/<code>.kmz</code>, pondera por <code>IDW</code> o <code>Thiessen</code> y sincroniza series contra <code>datos.gov.co</code>, Open-Meteo ERA5, NASA POWER y archivos DHIME/SHC.</p>
-          </article>
-          <article class="hl-card">
-            <div class="hl-domain">Hidrología &amp; Drenaje Vial</div>
-            <h3>Frecuencia P24h, 4 IDF y Cuenca INVIAS</h3>
-            <p>Ajusta Gumbel, Log-Normal, Log-Pearson III y GEV (K-S y R²), construye curvas IDF (INVIAS, Silva, Sherman, Bell), hietogramas de Bloques Alternos para <code>EPA SWMM</code>/<code>HEC-HMS</code> y calcula hidrogramas por Kirpich, Método Racional y SCS-CN.</p>
-          </article>
-          <article class="hl-card">
-            <div class="hl-domain">Geotecnia SGC &amp; EIA ANLA</div>
-            <h3>Umbrales R3–R15, RUSLE y Sequías SPEI</h3>
-            <p>Calcula lluvias móviles antecedentes (<code>R1</code>–<code>R90</code>), identifica días y episodios críticos SGC, balance hídrico <code>FAO-56</code>, clasificaciones climáticas (Caldas-Lang, Holdridge, Köppen-Geiger, ENA), erosividad RUSLE Factor R y anomalías <code>SPEI-3/12</code>.</p>
-          </article>
-          <article class="hl-card">
-            <div class="hl-domain">Pavimentos &amp; 17 Entregables</div>
-            <h3>TMAP Shell, Superpave PG y Memorias</h3>
-            <p>Calcula <code>1. TMAP</code> (Carta W), <code>2. PMA</code>, región climática INVIAS <code>R1–R6</code> y grado asfáltico <code>Superpave PG</code> (98 % LTPP). Exporta a PDF técnico, Word <code>.docx</code>, Excel de 10 hojas con fórmulas vivas y <code>AASHTOWare MEPDG</code>.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- SLOPE DOWNLOADS & GEOTECHNICAL STABILITY -->
-      <section id="slope" class="content-section" data-toc-section>
-        <div class="sec-header">
-          <div class="sec-brand-row">
-            <img src="assets/img/slope-mark.svg" alt="Slope" class="sec-brand-mark" width="28" height="28" />
-            <h2>Slope v1.2.0 — Estabilidad de Taludes 2D, Filtración FEM y SSRM</h2>
+    <!-- PRODUCT 02: SLOPE -->
+    <section id="slope" class="band band-stone product-band">
+      <div class="container">
+        <div class="product-split reverse-desktop">
+          <div class="product-copy">
+            <div class="product-head">
+              <img src="assets/img/slope-mark.svg" data-light-src="assets/img/slope-mark.svg" data-dark-src="assets/img/slope-mark-dark.svg" alt="Slope" class="product-mark" width="32" height="32" />
+              <div>
+                <div class="kicker-sm">Estabilidad de Taludes 2D · Equilibrio Límite y FEM</div>
+                <h2>Slope <span class="ver-chip">v1.2.0</span></h2>
+              </div>
+            </div>
+            <p class="product-lead">
+              Equilibrio Límite (7 métodos con solver riguroso <strong>Fredlund-Krahn GLE</strong> validado con <strong>ACADS 1(a)</strong>), mapa de centros FS, diagrama de cuerpo libre por dovela, filtración Darcy FEM y SSRM bajo un único modelo geométrico.
+            </p>
+            <ul class="product-specs">
+              <li><strong>Equilibrio Límite Riguroso:</strong> Bishop, Janbu <code>f₀</code>, Spencer, Morgenstern-Price, Corps of Engineers, Lowe-Karafiath y Fellenius + búsqueda circular con Mapa de Centros FS y fallas no circulares.</li>
+              <li><strong>Inspector de Cuerpo Libre &amp; Materiales:</strong> inspección vectorial <code>W / N' / U / τ</code> por dovela, Mohr-Coulomb, <code>Hoek-Brown (2002)</code> tangente exacta de Balmer y anclajes activos.</li>
+              <li><strong>Malla FEM P1 (SciPy Sparse):</strong> filtración Darcy <code>u(x,z)</code> acoplable a LEM y reducción de resistencia <code>SSRM</code> (<em>Griffiths &amp; Lane</em>) con banda plástica.</li>
+              <li><strong>Sísmica, Confiabilidad &amp; CAD:</strong> Newmark <code>k_y / D_n</code>, Monte Carlo, Tornado, puente desde <code>.glogs</code>/GeoLab y exportación <code>.DXF</code> / AutoLISP <code>SLOPEDRAW</code>.</li>
+            </ul>
           </div>
-          <p>Modelación acoplada bajo una única definición geométrica con tablas interactivas (sin JSON crudo), solver riguroso Fredlund-Krahn GLE validado con ACADS 1(a), filtración Darcy FEM acoplada a LEM, SSRM, anclajes activos, sísmica de Newmark y Monte Carlo.</p>
+
+          <div class="product-media" data-panel-group="slope">
+            <div class="media-tabs">
+              <button type="button" class="media-tab active" data-panel-tab="slp-sim">Simulador 3D LEM &amp; Anclajes</button>
+              <button type="button" class="media-tab" data-panel-tab="slp-lem">Visor LEM &amp; Anclajes</button>
+              <button type="button" class="media-tab" data-panel-tab="slp-fem">Malla FEM Darcy / SSRM</button>
+            </div>
+
+            <div class="media-pane active" data-panel-pane="slp-sim">
+              <div class="sim-panel">
+                <div class="sim-bar">
+                  <span>Estabilidad de Taludes 3D · LEM &amp; Anclajes</span>
+                  <div class="sim-btn-row">
+                    <button type="button" class="sim-btn primary" id="slpAnchorBtn">Anclajes: OFF</button>
+                    <button type="button" class="sim-btn" id="slpRuBtn">ru: 0.25</button>
+                    <button type="button" class="sim-btn" id="slpKhBtn">kh: 0.00</button>
+                    <button type="button" class="sim-btn" id="slpResetBtn">Reiniciar</button>
+                  </div>
+                </div>
+                <div class="sim-flex">
+                  <svg id="portalSlopeSvg" viewBox="0 0 225 188" width="100%" class="sim-svg"></svg>
+                  <div class="sim-metrics">
+                    <div class="metric-row active"><span>FS (Bishop)</span><strong id="slpFsTxt">1.59</strong></div>
+                    <div class="metric-row"><span>Poros / Sismo</span><strong id="slpRuTxt">0.25 · kh=0.00</strong></div>
+                    <div class="metric-row"><span>Refuerzo</span><strong id="slpAncTxt">Sin refuerzo</strong></div>
+                    <div class="metric-total">
+                      <div class="metric-kicker">Auditoría NSR-10 H.2.4</div>
+                      <div id="slpStatusTxt" class="metric-big">CUMPLE NSR-10 (≥ 1.50)</div>
+                    </div>
+                  </div>
+                </div>
+                <div id="slpMsg" class="sim-note">Varía poros ru, activa sismo kh o instala anclajes activos para observar el arco y la cuña 3D.</div>
+              </div>
+            </div>
+
+            <div class="media-pane" data-panel-pane="slp-lem">
+              <div class="media-shot-box">
+                <img src="assets/img/slope/slope_anchored.png" alt="Slope v1.2.0 — Talud anclado y comparativa de 7 métodos LEM" loading="lazy" />
+                <div class="tour-caption">Slope v1.2.0 — Talud con anclajes activos postensados, comparativa simultánea de 7 métodos LEM y auditoría NSR-10.</div>
+              </div>
+            </div>
+
+            <div class="media-pane" data-panel-pane="slp-fem">
+              <div class="media-shot-box">
+                <img src="assets/img/slope/slope_fem.png" alt="Slope v1.2.0 — Malla FEM Darcy y reducción de resistencia SSRM" loading="lazy" />
+                <div class="tour-caption">Slope v1.2.0 — Filtración FEM Darcy acoplable a LEM y banda cortante plástica SSRM con escalas y ejes.</div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="dl-action-panel">
@@ -261,46 +320,180 @@
             </button>
           </div>
           <div class="dl-meta-line">
-            <span>Sin cuotas de licencia · Sin límite de equipos · Windows 10/11 (Setup y Portable .ZIP), macOS 11+, Linux y Python · MIT</span>
+            <span>Verificado con ACADS 1(a) GLE · Windows 10/11 (Setup y Portable .ZIP), macOS 11+, Linux y Python · Licencia MIT</span>
             <span class="dl-meta-links">
               <a href="https://github.com/benchlinelabs/Slope/releases/latest/download/geoslope_studio-1.2.0-py3-none-any.whl" target="_blank" rel="noopener">Wheel .whl</a>
-              <a href="https://github.com/benchlinelabs/Slope" target="_blank" rel="noopener">Código en GitHub ↗</a>
+              <a href="https://github.com/benchlinelabs/Slope" target="_blank" rel="noopener">GitHub ↗</a>
             </span>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="highlights-grid">
-          <article class="hl-card">
-            <div class="hl-domain">Equilibrio Límite 2D (7 Métodos)</div>
-            <h3>Bishop · Janbu · Spencer · Morgenstern-Price</h3>
-            <p>Edición 100 % tabular (terreno, freático, no circular y anclajes activos), criterio <code>Hoek-Brown (2002)</code> con tangente exacta de Balmer, inspector en vivo dovela a dovela y auditoría <code>NSR-10 H.2.4</code> Permanente y Construcción.</p>
-          </article>
-          <article class="hl-card">
-            <div class="hl-domain">Elementos Finitos P1 (FEM)</div>
-            <h3>Filtración Darcy → LEM &amp; Reducción SSRM</h3>
-            <p>Malla triangular conforme al perfil del talud para presión de poros <code>u(x, z)</code> acoplable directamente a LEM, y plasticidad Mohr-Coulomb (<em>Griffiths &amp; Lane</em>) con escalas de color para obtener <code>SRF</code> y banda cortante plástica.</p>
-          </article>
-          <article class="hl-card">
-            <div class="hl-domain">Sísmica, Probabilidad &amp; Sensibilidad</div>
-            <h3>Newmark k<sub>y</sub> / D<sub>n</sub>, Monte Carlo &amp; Tornado</h3>
-            <p>Panel 2×2 interactivo: coeficiente de fluencia <code>k<sub>y</sub></code>, desplazamiento <code>D<sub>n</sub></code> (<em>Ambraseys-Menu</em>), Monte Carlo + varianza Taylor FOSM, curvas duales <code>k<sub>h</sub>/r<sub>u</sub></code>, Tornado, Modo Diseño y Retroanálisis.</p>
-          </article>
-          <article class="hl-card">
-            <div class="hl-domain">Interoperabilidad Benchline &amp; CAD</div>
-            <h3>Puentes .GLOGS, GeoLab &amp; DXF / SLOPEDRAW</h3>
-            <p>Importa campañas <code>.glogs</code> de <strong>Logs</strong>, parámetros desde <strong>GeoLab</strong> y curvas <code>.dxf</code>; exporta <code>.DXF</code> (capa <code>SLOPE-ANCLAJES</code>), rutina AutoLISP <code>SLOPEDRAW</code>, memoria PDF 240 DPI y Excel formulado.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- LOGS DOWNLOADS & CAD CAPABILITIES -->
-      <section id="logs" class="content-section" data-toc-section>
-        <div class="sec-header">
-          <div class="sec-brand-row">
-            <img src="assets/img/logs-mark.svg" alt="Logs" class="sec-brand-mark" width="28" height="28" />
-            <h2>Logs v1.2.0 — Exploración Geotécnica, SPT/RQD y Puente CAD</h2>
+    <!-- PRODUCT 03: LOGS -->
+    <section id="logs" class="band band-white product-band">
+      <div class="container">
+        <div class="product-split">
+          <div class="product-copy">
+            <div class="product-head">
+              <img src="assets/img/logs-mark.svg" data-light-src="assets/img/logs-mark.svg" data-dark-src="assets/img/logs-mark-dark.svg" alt="Logs" class="product-mark" width="32" height="32" />
+              <div>
+                <div class="kicker-sm">Exploración Geotécnica, SPT/RQD y Puente AutoCAD</div>
+                <h2>Logs <span class="ver-chip">v1.2.0</span></h2>
+              </div>
+            </div>
+            <p class="product-lead">
+              Digitaliza perforaciones rotatorias y SPT offline, calcula <strong>N<sub>60</sub>/(N<sub>1</sub>)<sub>60</sub></strong>, capacidad portante preliminar <strong>q<sub>adm</sub></strong>, tamizaje de licuación <strong>NSR-10 H.7</strong> y entrega planos editables en AutoCAD y Civil 3D.
+            </p>
+            <ul class="product-specs">
+              <li><strong>Geodesia y Auditoría de Campo:</strong> reproyección bidireccional <code>WGS84 ↔ MAGNA-SIRGAS EPSG:9377</code>, registro fotográfico de testigos y alertas de solapes o <code>RQD &gt; TCR</code>.</li>
+              <li><strong>Motor SPT / Roca / NSR-10:</strong> esfuerzos efectivos por estrato, correcciones <code>ASTM D1586</code> (Liao-Whitman, Peck, Skempton, González), <code>q_adm</code> Bowles/Meyerhof y perfil sísmico <code>A.2.4</code>.</li>
+              <li><strong>Secciones 2D sobre Curvas DXF:</strong> extrae elevaciones <code>Z</code> de topografías <code>.dxf</code>, corta el terreno y correlaciona unidades USCS entre perforaciones.</li>
+              <li><strong>Puente AutoCAD &amp; Intercambio:</strong> archivos <code>.DXF</code> por capas, rutina AutoLISP <code>LOGSDRAW</code> con <code>HATCH</code> nativos, PDF corporativo, Excel formulado y estándar <code>AGS 4.1</code>.</li>
+            </ul>
           </div>
-          <p>Aplicación de escritorio offline para estandarizar perforaciones rotatorias/SPT, calcular N<sub>60</sub>/(N<sub>1</sub>)<sub>60</sub> y perfil sísmico NSR-10 verificados contra ASTM D1586, y entregar planos editables en AutoCAD y Civil 3D.</p>
+
+          <div class="product-media" data-panel-group="logs">
+            <div class="media-tabs">
+              <button type="button" class="media-tab active" data-panel-tab="logs-cad">Trazo CAD 2D</button>
+              <button type="button" class="media-tab" data-panel-tab="logs-spt">SPT 3D</button>
+              <button type="button" class="media-tab" data-panel-tab="logs-apq">Apique 3D</button>
+              <button type="button" class="media-tab" data-panel-tab="logs-rqd">Rotatoria RQD</button>
+            </div>
+
+            <!-- Logs Pane 1: Vector CAD Section Animation -->
+            <div class="media-pane active" data-panel-pane="logs-cad">
+              <div class="sim-panel">
+                <div class="sim-bar">
+                  <span>Trazo Vectorial CAD · Sección Estratigráfica A–A'</span>
+                  <button type="button" class="sim-btn" id="replayCadBtn">Repetir trazo</button>
+                </div>
+                <div class="cad-svg-wrap">
+                  <svg id="portalCadSvg" class="portal-cad-svg" viewBox="0 0 560 285" width="100%" aria-label="Simulación vectorial de sección estratigráfica A-A' en Logs">
+                    <defs>
+                      <pattern id="pCadGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="0.6"/>
+                      </pattern>
+                    </defs>
+                    <rect width="560" height="285" fill="#13171e"/>
+                    <rect width="560" height="285" fill="url(#pCadGrid)"/>
+                    <text x="14" y="20" font-family="Consolas,monospace" font-size="10" fill="#94a3b8">COMANDO: LOGSDRAW_  |  SECCIÓN A–A' (ESCALA 1H:2V)  |  CAPAS GEOL-*</text>
+                    <rect x="418" y="10" width="130" height="62" fill="#0d1117" stroke="#334155" stroke-width="1"/>
+                    <text x="424" y="21" font-family="Consolas,monospace" font-size="8.5" fill="#cbd5e1">PLANTA EPSG:9377</text>
+                    <path class="draw-path" style="--d:0.05s" d="M 425 34 Q 465 28 540 38" fill="none" stroke="#475569" stroke-width="0.9"/>
+                    <path class="draw-path" style="--d:0.15s" d="M 424 48 Q 470 42 542 52" fill="none" stroke="#475569" stroke-width="0.9"/>
+                    <path class="draw-path" style="--d:0.25s" d="M 427 62 Q 485 57 540 65" fill="none" stroke="#475569" stroke-width="0.9"/>
+                    <line class="fade-el" style="--d:0.35s" x1="432" y1="60" x2="534" y2="31" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="4,3"/>
+                    <circle class="fade-el" style="--d:0.45s" cx="447" cy="56" r="3" fill="#38bdf8"/>
+                    <circle class="fade-el" style="--d:0.55s" cx="483" cy="46" r="3" fill="#38bdf8"/>
+                    <circle class="fade-el" style="--d:0.65s" cx="519" cy="35" r="3" fill="#38bdf8"/>
+                    <path class="draw-path" style="--d:0.5s" d="M 35 154 L 155 138 L 305 120 L 460 105 L 530 98" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+                    <text class="fade-el" style="--d:0.9s" x="156" y="128" font-family="Consolas,monospace" font-size="9" fill="#22c55e">Terreno DXF</text>
+                    <text class="fade-el" style="--d:0.7s" x="88" y="137" font-family="Consolas,monospace" font-size="10" font-weight="700" fill="#f8fafc">P-01</text>
+                    <rect class="col-bar" style="--d:0.75s" x="90" y="146" width="18" height="26" fill="#c9a87c" fill-opacity="0.78" stroke="#e2e8f0" stroke-width="0.9"/>
+                    <rect class="col-bar" style="--d:0.9s" x="90" y="172" width="18" height="40" fill="#b08968" fill-opacity="0.78" stroke="#e2e8f0" stroke-width="0.9"/>
+                    <rect class="col-bar" style="--d:1.05s" x="90" y="212" width="18" height="36" fill="#e9c46a" fill-opacity="0.78" stroke="#e2e8f0" stroke-width="0.9"/>
+                    <rect class="col-bar" style="--d:1.2s" x="90" y="248" width="18" height="16" fill="#d4a373" fill-opacity="0.82" stroke="#e2e8f0" stroke-width="0.9"/>
+                    <text class="fade-el" style="--d:0.85s" x="268" y="114" font-family="Consolas,monospace" font-size="10" font-weight="700" fill="#f8fafc">P-02</text>
+                    <rect class="col-bar" style="--d:0.9s" x="270" y="124" width="18" height="24" fill="#c9a87c" fill-opacity="0.78" stroke="#e2e8f0" stroke-width="0.9"/>
+                    <rect class="col-bar" style="--d:1.05s" x="270" y="148" width="18" height="40" fill="#b08968" fill-opacity="0.78" stroke="#e2e8f0" stroke-width="0.9"/>
+                    <rect class="col-bar" style="--d:1.2s" x="270" y="188" width="18" height="40" fill="#e9c46a" fill-opacity="0.78" stroke="#e2e8f0" stroke-width="0.9"/>
+                    <rect class="col-bar" style="--d:1.35s" x="270" y="228" width="18" height="28" fill="#d4a373" fill-opacity="0.82" stroke="#e2e8f0" stroke-width="0.9"/>
+                    <text class="fade-el" style="--d:1.0s" x="458" y="95" font-family="Consolas,monospace" font-size="10" font-weight="700" fill="#f8fafc">P-03</text>
+                    <rect class="col-bar" style="--d:1.05s" x="460" y="105" width="18" height="28" fill="#c9a87c" fill-opacity="0.78" stroke="#e2e8f0" stroke-width="0.9"/>
+                    <rect class="col-bar" style="--d:1.2s" x="460" y="133" width="18" height="38" fill="#e9c46a" fill-opacity="0.78" stroke="#e2e8f0" stroke-width="0.9"/>
+                    <rect class="col-bar" style="--d:1.35s" x="460" y="171" width="18" height="45" fill="#d4a373" fill-opacity="0.82" stroke="#e2e8f0" stroke-width="0.9"/>
+                    <path class="fade-el" style="--d:1.4s" d="M 108 172 L 270 148 M 108 212 L 270 188 L 460 133 M 108 248 L 270 228 L 460 171" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5,3"/>
+                    <path class="fade-el" style="--d:1.6s" d="M 76 164 Q 250 145 486 124" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="7,4"/>
+                    <text class="fade-el" style="--d:1.8s" x="14" y="276" font-family="Consolas,monospace" font-size="9" fill="#94a3b8">Capas: GEOL-1D-COLUMNAS · GEOL-SEC-TERRENO · GEOL-SEC-CORREL · GEOL-SEC-FREATICO</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logs Pane 2: 3D SPT -->
+            <div class="media-pane" data-panel-pane="logs-spt">
+              <div class="sim-panel">
+                <div class="sim-bar">
+                  <span>Simulador Isométrico SPT (ASTM D1586)</span>
+                  <div class="sim-btn-row">
+                    <button type="button" class="sim-btn primary" id="portalSptBlow">Dar Golpe</button>
+                    <button type="button" class="sim-btn" id="portalSptAuto5">+5</button>
+                    <button type="button" class="sim-btn" id="portalSptSoilBtn">Arena media</button>
+                    <button type="button" class="sim-btn" id="portalSptReset">Reiniciar</button>
+                  </div>
+                </div>
+                <div class="sim-flex">
+                  <svg id="portalSptSimSvg" viewBox="0 0 245 245" width="100%" class="sim-svg"></svg>
+                  <div class="sim-metrics">
+                    <div class="metric-row active" id="pRow1"><span>Tramo 1 (asent.)</span><strong id="pSimN1">0</strong></div>
+                    <div class="metric-row" id="pRow2"><span>Tramo 2 (N2)</span><strong id="pSimN2">0</strong></div>
+                    <div class="metric-row" id="pRow3"><span>Tramo 3 (N3)</span><strong id="pSimN3">0</strong></div>
+                    <div class="metric-total">
+                      <div class="metric-kicker">N campo = N2 + N3</div>
+                      <div id="pSimNTotal" class="metric-big">0</div>
+                    </div>
+                  </div>
+                </div>
+                <div id="pSimMsg" class="sim-note">Toca el esquema o mantén pulsado "Dar Golpe" para hincar tramos y detectar rechazo R.</div>
+              </div>
+            </div>
+
+            <!-- Logs Pane 3: 3D Apique -->
+            <div class="media-pane" data-panel-pane="logs-apq">
+              <div class="sim-panel">
+                <div class="sim-bar">
+                  <span>Apique a Cielo Abierto (INV E-101)</span>
+                  <div class="sim-btn-row">
+                    <button type="button" class="sim-btn primary" id="apqDigBtn">Excavar +0.5 m</button>
+                    <button type="button" class="sim-btn" id="apqBlockBtn">Bloque</button>
+                    <button type="button" class="sim-btn" id="apqWaterBtn">NF</button>
+                    <button type="button" class="sim-btn" id="apqResetBtn">Reiniciar</button>
+                  </div>
+                </div>
+                <div class="sim-flex">
+                  <svg id="portalApiqueSvg" viewBox="0 0 225 195" width="100%" class="sim-svg"></svg>
+                  <div class="sim-metrics">
+                    <div class="metric-row active"><span>Excavación</span><strong id="apqDepthTxt">0.0 / 2.5 m</strong></div>
+                    <div class="metric-row"><span>Entibado</span><strong id="apqShoringTxt">No req.</strong></div>
+                    <div class="metric-row"><span>Muestras</span><strong id="apqSamplesTxt">0</strong></div>
+                    <div class="metric-total">
+                      <div class="metric-kicker">Horizonte expuesto</div>
+                      <div id="apqStratumTxt" class="metric-big">Superficie (0.0 m)</div>
+                    </div>
+                  </div>
+                </div>
+                <div id="apqMsg" class="sim-note">Pulsa "Excavar +0.5 m" para descender el apique, observar el entibado y tallar bloque inalterado.</div>
+              </div>
+            </div>
+
+            <!-- Logs Pane 4: 3D Rotatoria TCR/RQD -->
+            <div class="media-pane" data-panel-pane="logs-rqd">
+              <div class="sim-panel">
+                <div class="sim-bar">
+                  <span>Perforación Rotatoria · TCR y RQD</span>
+                  <div class="sim-btn-row">
+                    <button type="button" class="sim-btn primary" id="rqdRunBtn">Correr 1.5 m</button>
+                    <button type="button" class="sim-btn" id="rqdFractBtn">Fracturada</button>
+                    <button type="button" class="sim-btn" id="rqdSoundBtn">Sana</button>
+                  </div>
+                </div>
+                <div class="sim-flex">
+                  <svg id="portalRqdSvg" viewBox="0 0 225 188" width="100%" class="sim-svg"></svg>
+                  <div class="sim-metrics">
+                    <div class="metric-row"><span>Corrida</span><strong>150 cm</strong></div>
+                    <div class="metric-row active"><span>TCR (%)</span><strong id="rqdTcrTxt">0 %</strong></div>
+                    <div class="metric-row active"><span>RQD ≥10cm</span><strong id="rqdValTxt">0 %</strong></div>
+                    <div class="metric-total">
+                      <div class="metric-kicker">Calidad de roca (Deere)</div>
+                      <div id="rqdClassTxt" class="metric-big">Listo para corrida</div>
+                    </div>
+                  </div>
+                </div>
+                <div id="rqdMsg" class="sim-note">Ejecuta una corrida de 1.50 m para clasificar fragmentos ≥ 10 cm según ASTM D6032.</div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="dl-action-panel">
@@ -323,46 +516,124 @@
             </button>
           </div>
           <div class="dl-meta-line">
-            <span>Sin cuotas de licencia · Sin límite de equipos · Windows 10/11 (Setup y Portable .ZIP), macOS 11+, Linux y Python · MIT</span>
+            <span>Incluye simuladores 3D de campo dentro del software · Windows Setup + Portable .ZIP, macOS, Linux y Python · MIT</span>
             <span class="dl-meta-links">
               <a href="https://github.com/benchlinelabs/Logs/releases/latest/download/geologs_studio-1.2.0-py3-none-any.whl" target="_blank" rel="noopener">Wheel .whl</a>
-              <a href="https://github.com/benchlinelabs/Logs" target="_blank" rel="noopener">Código en GitHub ↗</a>
+              <a href="https://github.com/benchlinelabs/Logs" target="_blank" rel="noopener">GitHub ↗</a>
             </span>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="highlights-grid">
-          <article class="hl-card">
-            <div class="hl-domain">Geodesia &amp; Registro Fotográfico</div>
-            <h3>WGS84 ↔ MAGNA Origen Nacional (EPSG:9377)</h3>
-            <p>Georreferencia la campaña sobre mapa Leaflet, valida profundidades invertidas, solapes o errores <code>RQD &gt; TCR</code>, y genera registro corporativo PDF, registro fotográfico de testigos y plano de localización.</p>
-          </article>
-          <article class="hl-card">
-            <div class="hl-domain">Motor Normativo ASTM / NSR-10</div>
-            <h3>SPT N<sub>60</sub>, (N<sub>1</sub>)<sub>60</sub>, RQD y Perfil Sísmico</h3>
-            <p>Integra esfuerzos efectivos &sigma;'<sub>v</sub> por estrato y nivel freático, calcula <code>N60</code> y <code>(N1)60</code> (Liao-Whitman, Peck, Skempton, González), estima parámetros y clasifica perfil <code>NSR-10 A.2.4</code>.</p>
-          </article>
-          <article class="hl-card">
-            <div class="hl-domain">Secciones 2D Vectoriales</div>
-            <h3>Curvas Topográficas DXF y Correlación</h3>
-            <p>Lee elevaciones Z desde entidades <code>LWPOLYLINE</code>, <code>POLYLINE</code> o <code>LINE</code> de planos topográficos <code>.dxf</code>, corta automáticamente el perfil del terreno y correlaciona unidades USCS entre sondeos.</p>
-          </article>
-          <article class="hl-card">
-            <div class="hl-domain">Puente AutoCAD &amp; Civil 3D</div>
-            <h3>.DXF por Capas, AutoLISP (.LSP) y AGS 4.1</h3>
-            <p>Arrastra el archivo <code>.lsp</code> sobre cualquier plano <code>.DWG</code> abierto y ejecuta <code>LOGSDRAW</code> para insertar planta, corte y columnas con <code>HATCH</code> nativos, además de exportar Excel formulado y estándar internacional <code>AGS 4.1</code>.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- GEOLAB DOWNLOADS & LABORATORY CAPABILITIES -->
-      <section id="geolab" class="content-section" data-toc-section>
-        <div class="sec-header">
-          <div class="sec-brand-row">
-            <img src="assets/img/geolab-mark.svg" alt="GeoLab" class="sec-brand-mark" width="28" height="28" />
-            <h2>GeoLab v1.1.0 — Laboratorio de Suelos, Rocas y Pavimentos</h2>
+    <!-- PRODUCT 04: GEOLAB -->
+    <section id="geolab" class="band band-stone product-band">
+      <div class="container">
+        <div class="product-split reverse-desktop">
+          <div class="product-copy">
+            <div class="product-head">
+              <img src="assets/img/geolab-mark.svg" data-light-src="assets/img/geolab-mark.svg" data-dark-src="assets/img/geolab-mark-dark.svg" alt="GeoLab" class="product-mark" width="32" height="32" />
+              <div>
+                <div class="kicker-sm">Laboratorio de Suelos, Rocas y Pavimentos · INV E / ASTM</div>
+                <h2>GeoLab <span class="ver-chip">v1.1.0</span></h2>
+              </div>
+            </div>
+            <p class="product-lead">
+              Procesamiento normativo de ensayos de laboratorio y subrasante con <strong>calculadora de asentamiento 1D Terzaghi (ΔH y t<sub>90</sub>)</strong>, informes a 240 DPI, Excel formulado de 5 hojas y puente directo a <strong>Slope</strong>.
+            </p>
+            <ul class="product-specs">
+              <li><strong>Caracterización Física (INV E-123 / 125):</strong> <code>D10/D30/D60</code>, curva de fluidez <code>LL (N=25)</code>, Carta de Casagrande y clasificación dual <code>USCS + AASHTO M 145 (IG)</code>.</li>
+              <li><strong>Compactación &amp; Pavimentos (INV E-141 / 148):</strong> Proctor Estándar/Modificado, curva Cero Vacíos (<code>ZAV</code>), <code>CBR 95%/98%</code> y Módulo Resiliente <code>Mr</code>.</li>
+              <li><strong>Resistencia al Corte (INV E-154 / ASTM D4767):</strong> regresión Mohr-Coulomb (<code>c'</code>, <code>φ'</code>, <code>R²</code>) en Corte Directo y Círculos de Mohr efectivos Triaxiales <code>CU/CD</code>.</li>
+              <li><strong>Consolidación 1D &amp; Terzaghi (INV E-151):</strong> <code>Cc</code>, <code>Cr</code>, <code>σ'p</code> Casagrande, <code>OCR</code>, <code>Cv</code> y cálculo en vivo de asentamiento primario <code>ΔH</code> y <code>t90</code>.</li>
+            </ul>
           </div>
-          <p>Procesamiento normativo (INVIAS INV E / ASTM) de ensayos geotécnicos y de subrasante con autodiagnóstico numérico QA, emisión de informes a 240 DPI, Excel formulado de 5 hojas y puente directo hacia <strong>Benchline Slope</strong>.</p>
+
+          <div class="product-media" data-panel-group="geolab">
+            <div class="media-tabs">
+              <button type="button" class="media-tab active" data-panel-tab="gl-att">Casagrande 3D</button>
+              <button type="button" class="media-tab" data-panel-tab="gl-shr">Corte Directo 3D</button>
+              <button type="button" class="media-tab" data-panel-tab="gl-prc">Proctor &amp; CBR 3D</button>
+            </div>
+
+            <div class="media-pane active" data-panel-pane="gl-att">
+              <div class="sim-panel">
+                <div class="sim-bar">
+                  <span>Atterberg · Copa de Casagrande (D4318)</span>
+                  <div class="sim-btn-row">
+                    <button type="button" class="sim-btn primary" id="attDropBtn">Dar Golpe</button>
+                    <button type="button" class="sim-btn" id="attAutoBtn">Auto N=25</button>
+                    <button type="button" class="sim-btn" id="attSoilBtn">Suelo: CH</button>
+                  </div>
+                </div>
+                <div class="sim-flex">
+                  <svg id="portalAtterbergSvg" viewBox="0 0 215 185" width="100%" class="sim-svg"></svg>
+                  <div class="sim-metrics">
+                    <div class="metric-row active"><span>Golpes (N)</span><strong id="attBlowsTxt">0 / 25</strong></div>
+                    <div class="metric-row"><span>LL / LP (%)</span><strong id="attLimitsTxt">68 / 27</strong></div>
+                    <div class="metric-row"><span>Índice IP (%)</span><strong id="attIpTxt">41 %</strong></div>
+                    <div class="metric-total">
+                      <div class="metric-kicker">Carta de Plasticidad</div>
+                      <div id="attUscsTxt" class="metric-big">CH · Arcilla alta plasticidad</div>
+                    </div>
+                  </div>
+                </div>
+                <div id="attMsg" class="sim-note">Pulsa o mantén para girar la manivela hasta cerrar 13 mm en N = 25.</div>
+              </div>
+            </div>
+
+            <div class="media-pane" data-panel-pane="gl-shr">
+              <div class="sim-panel">
+                <div class="sim-bar">
+                  <span>Corte Directo · Mohr-Coulomb (D3080)</span>
+                  <div class="sim-btn-row">
+                    <button type="button" class="sim-btn primary" id="shrRunBtn">Cizallar</button>
+                    <button type="button" class="sim-btn" id="shrSigmaBtn">σₙ: 100 kPa</button>
+                    <button type="button" class="sim-btn" id="shrResetBtn">Reiniciar</button>
+                  </div>
+                </div>
+                <div class="sim-flex">
+                  <svg id="portalShearSvg" viewBox="0 0 215 185" width="100%" class="sim-svg"></svg>
+                  <div class="sim-metrics">
+                    <div class="metric-row active"><span>Carga normal</span><strong id="shrSigmaTxt">100 kPa</strong></div>
+                    <div class="metric-row"><span>Pico τ</span><strong id="shrTauTxt">—</strong></div>
+                    <div class="metric-row"><span>Ensayos σₙ</span><strong id="shrCountTxt">0 / 3</strong></div>
+                    <div class="metric-total">
+                      <div class="metric-kicker">Parámetros efectivos</div>
+                      <div id="shrPhiTxt" class="metric-big">Cizalla ≥ 2 cargas σₙ</div>
+                    </div>
+                  </div>
+                </div>
+                <div id="shrMsg" class="sim-note">Alterna σₙ (50 / 100 / 200 kPa) y pulsa "Cizallar" para ajustar la envolvente c' y φ'.</div>
+              </div>
+            </div>
+
+            <div class="media-pane" data-panel-pane="gl-prc">
+              <div class="sim-panel">
+                <div class="sim-bar">
+                  <span>Compactación Proctor &amp; CBR (INV E-141 / 148)</span>
+                  <div class="sim-btn-row">
+                    <button type="button" class="sim-btn primary" id="prcCompactBtn">Compactar</button>
+                    <button type="button" class="sim-btn" id="prcAutoBtn">Curva 5 pts</button>
+                    <button type="button" class="sim-btn" id="prcResetBtn">Reiniciar</button>
+                  </div>
+                </div>
+                <div class="sim-flex">
+                  <svg id="portalProctorSvg" viewBox="0 0 215 185" width="100%" class="sim-svg"></svg>
+                  <div class="sim-metrics">
+                    <div class="metric-row active"><span>Puntos ensayo</span><strong id="prcPtsTxt">2 / 5</strong></div>
+                    <div class="metric-row"><span>γd máx</span><strong id="prcOptTxt">Compactando…</strong></div>
+                    <div class="metric-row"><span>Humedad w</span><strong id="prcWoptTxt">12.0 %</strong></div>
+                    <div class="metric-total">
+                      <div class="metric-kicker">Soporte subrasante</div>
+                      <div id="prcCbrTxt" class="metric-big">Compacta ≥ 4 puntos</div>
+                    </div>
+                  </div>
+                </div>
+                <div id="prcMsg" class="sim-note">Pulsa "Compactar" para agregar humedades y ajustar γd máx, w óptima y CBR al 95 %.</div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="dl-action-panel">
@@ -385,423 +656,23 @@
             </button>
           </div>
           <div class="dl-meta-line">
-            <span>Sin cuotas de licencia · Sin límite de equipos · Windows 10/11 (Setup y Portable .ZIP), macOS 11+, Linux y Python · MIT</span>
+            <span>Incluye simuladores 3D de laboratorio dentro del software · Windows Setup + Portable .ZIP, macOS, Linux y Python · MIT</span>
             <span class="dl-meta-links">
               <a href="https://github.com/benchlinelabs/GeoLab/releases/latest/download/geolab_studio-1.1.0-py3-none-any.whl" target="_blank" rel="noopener">Wheel .whl</a>
-              <a href="https://github.com/benchlinelabs/GeoLab" target="_blank" rel="noopener">Código en GitHub ↗</a>
+              <a href="https://github.com/benchlinelabs/GeoLab" target="_blank" rel="noopener">GitHub ↗</a>
             </span>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="highlights-grid">
-          <article class="hl-card">
-            <div class="hl-domain">Caracterización Física (INV E-123 / 125)</div>
-            <h3>Granulometría, Atterberg &amp; USCS / AASHTO M 145</h3>
-            <p>Calcula <code>D10</code>, <code>D30</code>, <code>D60</code>, <code>Cu</code>, <code>Cc</code>, curva semilogarítmica de fluidez a <code>N = 25</code> golpes, Carta de Casagrande (Líneas A y U) y clasificación dual <code>USCS (ASTM D2487)</code> y <code>AASHTO M 145</code> con Índice de Grupo.</p>
-          </article>
-          <article class="hl-card">
-            <div class="hl-domain">Compactación &amp; Pavimentos (INV E-141 / 148)</div>
-            <h3>Proctor, Cero Vacíos (ZAV) &amp; CBR / M<sub>r</sub></h3>
-            <p>Ajusta curvas Proctor Estándar y Modificado con línea de Cero Vacíos de Aire (<code>S<sub>r</sub> = 100 %</code>), interpola <code>CBR</code> al 95 % y 98 % de <code>&gamma;<sub>d máx</sub></code> y estima el Módulo Resiliente <code>M<sub>r</sub></code> para diseño de pavimentos.</p>
-          </article>
-          <article class="hl-card">
-            <div class="hl-domain">Resistencia al Corte (INV E-154 / ASTM D4767)</div>
-            <h3>Corte Directo &amp; Círculos de Mohr Triaxial</h3>
-            <p>Ajuste lineal de envolvente <code>Mohr-Coulomb</code> (<code>c'</code>, <code>&phi;'</code>, <code>R²</code>) para corte directo y representación vectorial interactiva de círculos de Mohr efectivos en compresión triaxial <code>CU / CD</code>.</p>
-          </article>
-          <article class="hl-card">
-            <div class="hl-domain">Consolidación 1D &amp; Interoperabilidad</div>
-            <h3>Casagrande C<sub>c</sub> / OCR, PDF 240 DPI y Puente Slope</h3>
-            <p>Determina <code>C<sub>c</sub></code>, <code>C<sub>r</sub></code>, esfuerzo de preconsolidación <code>&sigma;'<sub>p</sub></code>, <code>OCR</code> y <code>C<sub>v</sub></code>; entrega PDF técnico a 240 DPI, Excel formulado de 5 hojas y archivo JSON listo para importar en <strong>Slope</strong>.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- CONNECTED ENGINEERING WORKFLOW & INTERACTIVE CAD / SPT WIDGETS -->
-      <section id="flujo" class="content-section" data-toc-section>
-        <div class="sec-header">
-          <h2>Del Dato de Campo al Plano DWG y Diseño Geotécnico</h2>
-          <p>Arquitectura modular de ingreso único: captura en campo una vez y reutiliza el dato trazable en planos CAD, memoria de cálculo y modelos posteriores.</p>
-        </div>
-
-        <div class="pipeline-rail">
-          <div class="pipeline-step">
-            <div class="pipeline-num">01 · CAMPO / EXCEL / AGS</div>
-            <h4>Registro sin retranscripción</h4>
-            <p>Captura tabular offline, plantilla Excel multihoja o intercambio estándar <code>AGS 4.1</code> con fotos de sitio y testigos.</p>
-          </div>
-          <div class="pipeline-step">
-            <div class="pipeline-num">02 · MOTOR GEOTÉCNICO</div>
-            <h4>Auditoría, N<sub>60</sub> y NSR-10</h4>
-            <p>Detección de rechazos <code>R</code>, esfuerzos efectivos por estrato, RQD (ASTM D6032) y perfil sísmico <code>NSR-10</code>.</p>
-          </div>
-          <div class="pipeline-step">
-            <div class="pipeline-num">03 · SECCIÓN 2D Y CAD</div>
-            <h4>Curvas DXF + AutoLISP (.LSP)</h4>
-            <p>Corte de terreno sobre topografía DXF, correlación multipozo y dibujo con sombreados <code>HATCH</code> dentro de tu <code>.DWG</code>.</p>
-          </div>
-          <div class="pipeline-step">
-            <div class="pipeline-num">04 · ECOSISTEMA BENCHLINE</div>
-            <h4>Puente hacia GeoLab, Slope &amp; Foundations</h4>
-            <p>Combina sondeos <code>.glogs</code>, parámetros efectivos de <strong>GeoLab</strong> y lluvia detonante SGC de <em>HidroClima Studio</em> en <strong>Slope</strong>.</p>
-          </div>
-        </div>
-
-        <div class="lab-grid">
-          <div class="cad-sim-card">
-            <div class="sim-card-head">
-              <span>Trazo Vectorial CAD · Sección Estratigráfica A–A'</span>
-              <button type="button" class="sim-btn-mini" id="replayCadBtn">Repetir trazo</button>
-            </div>
-            <div class="cad-svg-wrap">
-              <svg id="portalCadSvg" class="portal-cad-svg" viewBox="0 0 560 285" width="100%" aria-label="Simulación vectorial de sección estratigráfica A-A' en Logs">
-                <defs>
-                  <pattern id="pCadGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="0.6"/>
-                  </pattern>
-                </defs>
-                <rect width="560" height="285" fill="#13171e"/>
-                <rect width="560" height="285" fill="url(#pCadGrid)"/>
-                <text x="14" y="20" font-family="Consolas,monospace" font-size="10" fill="#94a3b8">COMANDO: LOGSDRAW_  |  SECCIÓN A–A' (ESCALA 1H:2V)  |  CAPAS GEOL-*</text>
-
-                <!-- Inset planta arriba derecha -->
-                <rect x="418" y="10" width="130" height="62" fill="#0d1117" stroke="#334155" stroke-width="1"/>
-                <text x="424" y="21" font-family="Consolas,monospace" font-size="8.5" fill="#cbd5e1">PLANTA EPSG:9377</text>
-                <path class="draw-path" style="--d:0.05s" d="M 425 34 Q 465 28 540 38" fill="none" stroke="#475569" stroke-width="0.9"/>
-                <path class="draw-path" style="--d:0.15s" d="M 424 48 Q 470 42 542 52" fill="none" stroke="#475569" stroke-width="0.9"/>
-                <path class="draw-path" style="--d:0.25s" d="M 427 62 Q 485 57 540 65" fill="none" stroke="#475569" stroke-width="0.9"/>
-                <line class="fade-el" style="--d:0.35s" x1="432" y1="60" x2="534" y2="31" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="4,3"/>
-                <circle class="fade-el" style="--d:0.45s" cx="447" cy="56" r="3" fill="#38bdf8"/>
-                <circle class="fade-el" style="--d:0.55s" cx="483" cy="46" r="3" fill="#38bdf8"/>
-                <circle class="fade-el" style="--d:0.65s" cx="519" cy="35" r="3" fill="#38bdf8"/>
-
-                <!-- Terreno natural verde -->
-                <path class="draw-path" style="--d:0.5s" d="M 35 154 L 155 138 L 305 120 L 460 105 L 530 98" fill="none" stroke="#22c55e" stroke-width="2.2"/>
-                <text class="fade-el" style="--d:0.9s" x="156" y="128" font-family="Consolas,monospace" font-size="9" fill="#22c55e">Terreno DXF</text>
-
-                <!-- Columna P-01 -->
-                <text class="fade-el" style="--d:0.7s" x="88" y="137" font-family="Consolas,monospace" font-size="10" font-weight="700" fill="#f8fafc">P-01</text>
-                <rect class="col-bar" style="--d:0.75s" x="90" y="146" width="18" height="26" fill="#c9a87c" fill-opacity="0.75" stroke="#e2e8f0" stroke-width="0.9"/>
-                <rect class="col-bar" style="--d:0.9s" x="90" y="172" width="18" height="40" fill="#b08968" fill-opacity="0.75" stroke="#e2e8f0" stroke-width="0.9"/>
-                <rect class="col-bar" style="--d:1.05s" x="90" y="212" width="18" height="36" fill="#e9c46a" fill-opacity="0.75" stroke="#e2e8f0" stroke-width="0.9"/>
-                <rect class="col-bar" style="--d:1.2s" x="90" y="248" width="18" height="16" fill="#d4a373" fill-opacity="0.78" stroke="#e2e8f0" stroke-width="0.9"/>
-
-                <!-- Columna P-02 -->
-                <text class="fade-el" style="--d:0.85s" x="268" y="114" font-family="Consolas,monospace" font-size="10" font-weight="700" fill="#f8fafc">P-02</text>
-                <rect class="col-bar" style="--d:0.9s" x="270" y="124" width="18" height="24" fill="#c9a87c" fill-opacity="0.75" stroke="#e2e8f0" stroke-width="0.9"/>
-                <rect class="col-bar" style="--d:1.05s" x="270" y="148" width="18" height="40" fill="#b08968" fill-opacity="0.75" stroke="#e2e8f0" stroke-width="0.9"/>
-                <rect class="col-bar" style="--d:1.2s" x="270" y="188" width="18" height="40" fill="#e9c46a" fill-opacity="0.75" stroke="#e2e8f0" stroke-width="0.9"/>
-                <rect class="col-bar" style="--d:1.35s" x="270" y="228" width="18" height="28" fill="#d4a373" fill-opacity="0.78" stroke="#e2e8f0" stroke-width="0.9"/>
-
-                <!-- Columna P-03 -->
-                <text class="fade-el" style="--d:1.0s" x="458" y="95" font-family="Consolas,monospace" font-size="10" font-weight="700" fill="#f8fafc">P-03</text>
-                <rect class="col-bar" style="--d:1.05s" x="460" y="105" width="18" height="28" fill="#c9a87c" fill-opacity="0.75" stroke="#e2e8f0" stroke-width="0.9"/>
-                <rect class="col-bar" style="--d:1.2s" x="460" y="133" width="18" height="38" fill="#e9c46a" fill-opacity="0.75" stroke="#e2e8f0" stroke-width="0.9"/>
-                <rect class="col-bar" style="--d:1.35s" x="460" y="171" width="18" height="45" fill="#d4a373" fill-opacity="0.78" stroke="#e2e8f0" stroke-width="0.9"/>
-
-                <!-- Correlaciones y nivel freático -->
-                <path class="fade-el" style="--d:1.4s" d="M 108 172 L 270 148 M 108 212 L 270 188 L 460 133 M 108 248 L 270 228 L 460 171" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5,3"/>
-                <path class="fade-el" style="--d:1.6s" d="M 76 164 Q 250 145 486 124" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="7,4"/>
-                <text class="fade-el" style="--d:1.8s" x="14" y="276" font-family="Consolas,monospace" font-size="9" fill="#94a3b8">Capas: GEOL-1D-COLUMNAS · GEOL-SEC-TERRENO · GEOL-SEC-CORREL · GEOL-SEC-FREATICO (NF azul)</text>
-              </svg>
-            </div>
-          </div>
-
-          <div class="spt-sim-card">
-            <div class="sim-card-head">
-              <span>Simulador Isométrico SPT (ASTM D1586)</span>
-              <div class="sim-btn-row">
-                <button type="button" class="sim-btn-mini primary" id="portalSptBlow">Dar Golpe (o mantener)</button>
-                <button type="button" class="sim-btn-mini" id="portalSptAuto5">+5</button>
-                <button type="button" class="sim-btn-mini" id="portalSptSoilBtn">Perfil: Arena media</button>
-                <button type="button" class="sim-btn-mini" id="portalSptReset">Reiniciar</button>
-              </div>
-            </div>
-            <div class="spt-sim-body">
-              <div class="spt-sim-flex">
-                <svg id="portalSptSimSvg" viewBox="0 0 245 245" width="100%" style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:4px;"></svg>
-
-                <div class="spt-counters">
-                  <div class="spt-counter-row active" id="pRow1"><span>Tramo 1 (asent.)</span><strong id="pSimN1">0</strong></div>
-                  <div class="spt-counter-row" id="pRow2"><span>Tramo 2 (N2)</span><strong id="pSimN2">0</strong></div>
-                  <div class="spt-counter-row" id="pRow3"><span>Tramo 3 (N3)</span><strong id="pSimN3">0</strong></div>
-                  <div class="spt-total-box">
-                    <div style="font-size:0.72rem;color:var(--muted);">N campo = N2 + N3</div>
-                    <div id="pSimNTotal" style="font-size:1.1rem;font-weight:800;color:var(--primary);">0</div>
-                  </div>
-                </div>
-              </div>
-              <div id="pSimMsg" style="font-size:0.78rem;color:var(--muted);">Toca el esquema o mantén pulsado "Dar Golpe" para hincar tramos y detectar rechazo R.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="process-suite-head">
-          <h3>Simuladores Isométricos 3D de Campo, Laboratorio y Taludes</h3>
-          <p>Seis modelos 3D en corte isométrico para apiques, recuperación rotatoria <code>TCR/RQD</code>, Casagrande, corte directo <code>Mohr-Coulomb</code>, estabilidad de taludes <code>LEM + Anclajes</code> y compactación <code>Proctor / CBR</code>.</p>
-        </div>
-
-        <div class="process-sim-grid">
-          <!-- 1. Apique a Cielo Abierto (INV E-101) -->
-          <div class="spt-sim-card">
-            <div class="sim-card-head">
-              <span>Apique a Cielo Abierto (INV E-101)</span>
-              <div class="sim-btn-row">
-                <button type="button" class="sim-btn-mini primary" id="apqDigBtn">Excavar +0.5 m</button>
-                <button type="button" class="sim-btn-mini" id="apqBlockBtn">Tallar Bloque</button>
-                <button type="button" class="sim-btn-mini" id="apqWaterBtn">NF</button>
-                <button type="button" class="sim-btn-mini" id="apqResetBtn">Reiniciar</button>
-              </div>
-            </div>
-            <div class="spt-sim-body">
-              <div class="spt-sim-flex">
-                <svg id="portalApiqueSvg" viewBox="0 0 225 195" width="100%" style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:4px;"></svg>
-
-                <div class="spt-counters">
-                  <div class="spt-counter-row active"><span>Excavación</span><strong id="apqDepthTxt">0.0 / 2.5 m</strong></div>
-                  <div class="spt-counter-row"><span>Entibado</span><strong id="apqShoringTxt">No req.</strong></div>
-                  <div class="spt-counter-row"><span>Muestras</span><strong id="apqSamplesTxt">0</strong></div>
-                  <div class="spt-total-box">
-                    <div style="font-size:0.72rem;color:var(--muted);">Horizonte expuesto</div>
-                    <div id="apqStratumTxt" style="font-size:0.9rem;font-weight:700;color:var(--primary);">Superficie (0.0 m)</div>
-                  </div>
-                </div>
-              </div>
-              <div id="apqMsg" style="font-size:0.78rem;color:var(--muted);">Pulsa "Excavar +0.5 m" para descender el apique, observar el entibado y tallar bloque inalterado.</div>
-            </div>
-          </div>
-
-          <!-- 2. Perforación Rotatoria TCR y RQD (ASTM D2113 / D6032) -->
-          <div class="spt-sim-card">
-            <div class="sim-card-head">
-              <span>Perforación Rotatoria · TCR y RQD</span>
-              <div class="sim-btn-row">
-                <button type="button" class="sim-btn-mini primary" id="rqdRunBtn">Correr 1.5 m</button>
-                <button type="button" class="sim-btn-mini" id="rqdFractBtn">Fracturada</button>
-                <button type="button" class="sim-btn-mini" id="rqdSoundBtn">Sana</button>
-              </div>
-            </div>
-            <div class="spt-sim-body">
-              <div class="spt-sim-flex">
-                <svg id="portalRqdSvg" viewBox="0 0 225 188" width="100%" style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:4px;"></svg>
-
-                <div class="spt-counters">
-                  <div class="spt-counter-row"><span>Corrida</span><strong>150 cm</strong></div>
-                  <div class="spt-counter-row active"><span>TCR (%)</span><strong id="rqdTcrTxt">0 %</strong></div>
-                  <div class="spt-counter-row active"><span>RQD ≥10cm</span><strong id="rqdValTxt">0 %</strong></div>
-                  <div class="spt-total-box">
-                    <div style="font-size:0.72rem;color:var(--muted);">Índice de calidad (Deere)</div>
-                    <div id="rqdClassTxt" style="font-size:0.9rem;font-weight:700;color:var(--primary);">Listo para corrida</div>
-                  </div>
-                </div>
-              </div>
-              <div id="rqdMsg" style="font-size:0.78rem;color:var(--muted);">Ejecuta una corrida de 1.50 m para clasificar fragmentos ≥ 10 cm según ASTM D6032.</div>
-            </div>
-          </div>
-
-          <!-- 3. Límites de Atterberg & USCS (ASTM D4318) -->
-          <div class="spt-sim-card">
-            <div class="sim-card-head">
-              <span>Atterberg · Casagrande (D4318)</span>
-              <div class="sim-btn-row">
-                <button type="button" class="sim-btn-mini primary" id="attDropBtn">Dar Golpe</button>
-                <button type="button" class="sim-btn-mini" id="attAutoBtn">Auto N=25</button>
-                <button type="button" class="sim-btn-mini" id="attSoilBtn">Suelo: CH</button>
-              </div>
-            </div>
-            <div class="spt-sim-body">
-              <div class="spt-sim-flex">
-                <svg id="portalAtterbergSvg" viewBox="0 0 215 185" width="100%" style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:4px;"></svg>
-
-                <div class="spt-counters">
-                  <div class="spt-counter-row active"><span>Golpes (N)</span><strong id="attBlowsTxt">0 / 25</strong></div>
-                  <div class="spt-counter-row"><span>LL / LP (%)</span><strong id="attLimitsTxt">68 / 27</strong></div>
-                  <div class="spt-counter-row"><span>Índice IP (%)</span><strong id="attIpTxt">41 %</strong></div>
-                  <div class="spt-total-box">
-                    <div style="font-size:0.72rem;color:var(--muted);">Carta de Plasticidad</div>
-                    <div id="attUscsTxt" style="font-size:0.9rem;font-weight:700;color:var(--primary);">CH · Arcilla alta plasticidad</div>
-                  </div>
-                </div>
-              </div>
-              <div id="attMsg" style="font-size:0.78rem;color:var(--muted);">Pulsa o mantén para girar la manivela hasta cerrar 13 mm en N = 25.</div>
-            </div>
-          </div>
-
-          <!-- 4. Corte Directo Mohr-Coulomb (ASTM D3080) -->
-          <div class="spt-sim-card">
-            <div class="sim-card-head">
-              <span>Corte Directo · Mohr-Coulomb (D3080)</span>
-              <div class="sim-btn-row">
-                <button type="button" class="sim-btn-mini primary" id="shrRunBtn">Cizallar</button>
-                <button type="button" class="sim-btn-mini" id="shrSigmaBtn">σₙ: 100 kPa</button>
-                <button type="button" class="sim-btn-mini" id="shrResetBtn">Reiniciar</button>
-              </div>
-            </div>
-            <div class="spt-sim-body">
-              <div class="spt-sim-flex">
-                <svg id="portalShearSvg" viewBox="0 0 215 185" width="100%" style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:4px;"></svg>
-
-                <div class="spt-counters">
-                  <div class="spt-counter-row active"><span>Carga normal</span><strong id="shrSigmaTxt">100 kPa</strong></div>
-                  <div class="spt-counter-row"><span>Pico τ</span><strong id="shrTauTxt">—</strong></div>
-                  <div class="spt-counter-row"><span>Ensayos σₙ</span><strong id="shrCountTxt">0 / 3</strong></div>
-                  <div class="spt-total-box">
-                    <div style="font-size:0.72rem;color:var(--muted);">Parámetros efectivos</div>
-                    <div id="shrPhiTxt" style="font-size:0.88rem;font-weight:700;color:var(--primary);">Cizalla ≥ 2 cargas σₙ</div>
-                  </div>
-                </div>
-              </div>
-              <div id="shrMsg" style="font-size:0.78rem;color:var(--muted);">Alterna σₙ (50 / 100 / 200 kPa) y pulsa "Cizallar" para ajustar la envolvente c' y φ'.</div>
-            </div>
-          </div>
-
-          <!-- 5. Estabilidad de Taludes 3D · LEM & Anclajes (Slope) -->
-          <div class="spt-sim-card">
-            <div class="sim-card-head">
-              <span>Estabilidad de Taludes 3D · LEM &amp; Anclajes</span>
-              <div class="sim-btn-row">
-                <button type="button" class="sim-btn-mini primary" id="slpAnchorBtn">Anclajes: OFF</button>
-                <button type="button" class="sim-btn-mini" id="slpRuBtn">ru: 0.25</button>
-                <button type="button" class="sim-btn-mini" id="slpKhBtn">kh: 0.00</button>
-                <button type="button" class="sim-btn-mini" id="slpResetBtn">Reiniciar</button>
-              </div>
-            </div>
-            <div class="spt-sim-body">
-              <div class="spt-sim-flex">
-                <svg id="portalSlopeSvg" viewBox="0 0 225 188" width="100%" style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:4px;"></svg>
-
-                <div class="spt-counters">
-                  <div class="spt-counter-row active"><span>FS (Bishop)</span><strong id="slpFsTxt">1.59</strong></div>
-                  <div class="spt-counter-row"><span>Poros / Sismo</span><strong id="slpRuTxt">0.25 · kh=0.00</strong></div>
-                  <div class="spt-counter-row"><span>Refuerzo</span><strong id="slpAncTxt">Sin refuerzo</strong></div>
-                  <div class="spt-total-box">
-                    <div style="font-size:0.72rem;color:var(--muted);">Auditoría NSR-10 H.2.4</div>
-                    <div id="slpStatusTxt" style="font-size:0.86rem;font-weight:700;color:var(--accent);">CUMPLE NSR-10 (≥ 1.50)</div>
-                  </div>
-                </div>
-              </div>
-              <div id="slpMsg" style="font-size:0.78rem;color:var(--muted);">Varía poros ru, activa sismo kh o instala anclajes activos para observar el arco y la cuña 3D.</div>
-            </div>
-          </div>
-
-          <!-- 6. Compactación Proctor & CBR 3D (GeoLab) -->
-          <div class="spt-sim-card">
-            <div class="sim-card-head">
-              <span>Proctor &amp; CBR 3D (INV E-141 / E-148)</span>
-              <div class="sim-btn-row">
-                <button type="button" class="sim-btn-mini primary" id="prcCompactBtn">Compactar</button>
-                <button type="button" class="sim-btn-mini" id="prcAutoBtn">Curva 5 pts</button>
-                <button type="button" class="sim-btn-mini" id="prcResetBtn">Reiniciar</button>
-              </div>
-            </div>
-            <div class="spt-sim-body">
-              <div class="spt-sim-flex">
-                <svg id="portalProctorSvg" viewBox="0 0 215 185" width="100%" style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:4px;"></svg>
-
-                <div class="spt-counters">
-                  <div class="spt-counter-row active"><span>Puntos ensayo</span><strong id="prcPtsTxt">2 / 5</strong></div>
-                  <div class="spt-counter-row"><span>γd máx</span><strong id="prcOptTxt">Compactando…</strong></div>
-                  <div class="spt-counter-row"><span>Humedad w</span><strong id="prcWoptTxt">12.0 %</strong></div>
-                  <div class="spt-total-box">
-                    <div style="font-size:0.72rem;color:var(--muted);">Soporte subrasante</div>
-                    <div id="prcCbrTxt" style="font-size:0.86rem;font-weight:700;color:var(--primary);">Compacta ≥ 4 puntos</div>
-                  </div>
-                </div>
-              </div>
-              <div id="prcMsg" style="font-size:0.78rem;color:var(--muted);">Pulsa "Compactar" para agregar humedades y ajustar γd máx, w óptima y CBR al 95 %.</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- VISUAL TOUR (RustGIS "A tour" inspired) -->
-      <section id="recorrido" class="content-section" data-toc-section>
-        <div class="sec-header">
-          <h2>Recorrido Visual — Caso de Referencia Bogotá D.C.</h2>
-          <p>Capturas reales de la interfaz de escritorio y figuras científicas generadas a 240 DPI con las estaciones <code>21205791</code> (El Dorado) y <code>21205580</code> (Venado de Oro).</p>
-        </div>
-
-        <div class="tour-grid">
-          <figure class="tour-card" style="margin:0;">
-            <img src="assets/img/hidroclima/ui_gis_light.png" alt="Corredor GIS Bogotá D.C. modo claro" loading="lazy" />
-            <figcaption class="tour-caption"><strong>Mapa GIS y Corredor Vial.</strong> Selección espacial sobre Bogotá D.C. con clusters de estaciones e inspección de series locales.</figcaption>
-          </figure>
-          <figure class="tour-card" style="margin:0;">
-            <img src="assets/img/hidroclima/ui_climate_results.png" alt="Climatología y Balance ECharts" loading="lazy" />
-            <figcaption class="tour-caption"><strong>Climatología y Clasificaciones ANLA.</strong> Resumen TMAP, PMA, Holdridge, Caldas-Lang, RUSLE y gráficas interactivas ECharts.</figcaption>
-          </figure>
-          <figure class="tour-card chart-shot" style="margin:0;">
-            <img src="assets/img/hidroclima/idf_bogota.png" alt="Curvas IDF Bogotá D.C." loading="lazy" />
-            <figcaption class="tour-caption"><strong>Curvas IDF y Frecuencia P24h.</strong> Familia normativa Tr = 2 a 100 años comparada con puntos empíricos de Gringorten.</figcaption>
-          </figure>
-          <figure class="tour-card chart-shot" style="margin:0;">
-            <img src="assets/img/hidroclima/sgc_bogota.png" alt="Umbral SGC Bogotá D.C." loading="lazy" />
-            <figcaption class="tour-caption"><strong>Envolvente Geotécnica SGC.</strong> Detección de días detonantes (<code>R3 ≥ máx(5, a - b·R15)</code>) y conteo crítico anual.</figcaption>
-          </figure>
-          <figure class="tour-card chart-shot" style="margin:0;">
-            <img src="assets/img/hidroclima/balance_bogota.png" alt="Balance Hídrico Bogotá D.C." loading="lazy" />
-            <figcaption class="tour-caption"><strong>Balance Hídrico Cíclico FAO-56.</strong> Evolución mensual de almacenamiento en suelo, evapotranspiración real y excesos.</figcaption>
-          </figure>
-          <figure class="tour-card chart-shot" style="margin:0;">
-            <img src="assets/img/hidroclima/spei_rusle_bogota.png" alt="SPEI y Erosividad RUSLE Bogotá D.C." loading="lazy" />
-            <figcaption class="tour-caption"><strong>Sequías SPEI y Erosividad RUSLE.</strong> Índices estandarizados multi-escala (3 y 12 meses) y aporte intraanual del Factor R.</figcaption>
-          </figure>
-          <figure class="tour-card" style="margin:0;">
-            <img src="assets/img/logs/logs_editor_1d.png" alt="Logs v1.2.0 — Editor de sondeo y columna 1D" loading="lazy" />
-            <figcaption class="tour-caption"><strong>Logs v1.2 · Editor de Perforación y Columna 1D.</strong> Captura tabular USCS/SPT/RQD con trazado litológico SVG en vivo.</figcaption>
-          </figure>
-          <figure class="tour-card" style="margin:0;">
-            <img src="assets/img/logs/logs_section_2d.png" alt="Logs v1.2.0 — Sección geológica 2D DXF" loading="lazy" />
-            <figcaption class="tour-caption"><strong>Logs v1.2 · Sección Geológica 2D CAD DXF.</strong> Terreno cortado desde curvas de nivel DXF, correlación multipozo y exportación R12 editable.</figcaption>
-          </figure>
-          <figure class="tour-card" style="margin:0;">
-            <img src="assets/img/logs/logs_engine_spt.png" alt="Logs v1.2.0 — Motor SPT N60 y NSR-10" loading="lazy" />
-            <figcaption class="tour-caption"><strong>Logs v1.2 · Motor SPT, Esfuerzos y NSR-10.</strong> Correcciones <code>N60</code> / <code>(N1)60</code> verificadas contra ASTM D1586 y clasificación sísmica.</figcaption>
-          </figure>
-          <figure class="tour-card" style="margin:0;">
-            <img src="assets/img/logs/logs_gis_light.png" alt="Logs v1.2.0 — Campaña GIS MAGNA-SIRGAS" loading="lazy" />
-            <figcaption class="tour-caption"><strong>Logs v1.2 · Localización Geodésica EPSG:9377.</strong> Campaña georreferenciada con auditoría automática de datos y traza de sección A–A'.</figcaption>
-          </figure>
-          <figure class="tour-card" style="margin:0;">
-            <img src="assets/img/slope/slope_anchored.png" alt="Slope v1.2.0 — Equilibrio límite 2D con anclajes activos e inspector de dovelas" loading="lazy" />
-            <figcaption class="tour-caption"><strong>Slope v1.2 · Talud Anclado &amp; Solver GLE ACADS 1(a).</strong> Anclajes activos postensados, comparativa de 7 métodos LEM y auditoría NSR-10 H.2.4.</figcaption>
-          </figure>
-          <figure class="tour-card" style="margin:0;">
-            <img src="assets/img/slope/slope_tables.png" alt="Slope v1.2.0 — Edición tabular interactiva de geometría, freático, anclajes y materiales" loading="lazy" />
-            <figcaption class="tour-caption"><strong>Slope v1.2 · Editor Tabular Interactivo.</strong> Captura directa de terreno, nivel freático, anclajes y horizontes Mohr-Coulomb / Hoek-Brown sin JSON crudo.</figcaption>
-          </figure>
-          <figure class="tour-card" style="margin:0;">
-            <img src="assets/img/slope/slope_fem.png" alt="Slope v1.2.0 — Malla FEM filtración Darcy y estabilidad SSRM" loading="lazy" />
-            <figcaption class="tour-caption"><strong>Slope v1.2 · Filtración FEM Darcy y SSRM.</strong> Distribución de presiones de poro acoplable a LEM y banda cortante plástica SSRM con escalas y ejes.</figcaption>
-          </figure>
-          <figure class="tour-card" style="margin:0;">
-            <img src="assets/img/slope/slope_adv.png" alt="Slope v1.2.0 — Newmark, Confiabilidad Monte Carlo, Tornado y Taylor FOSM" loading="lazy" />
-            <figcaption class="tour-caption"><strong>Slope v1.2 · Newmark, Monte Carlo &amp; Tornado.</strong> Panel 2×2 de confiabilidad probabilística, sensibilidad Tornado, curvas duales k<sub>h</sub>/r<sub>u</sub> y varianza Taylor.</figcaption>
-          </figure>
-          <figure class="tour-card" style="margin:0;">
-            <img src="assets/img/geolab/geolab_grad.png" alt="GeoLab v1.1.0 — Granulometría, Carta de Casagrande y Curva de Fluidez" loading="lazy" />
-            <figcaption class="tour-caption"><strong>GeoLab v1.1 · Granulometría &amp; Atterberg.</strong> Clasificación automática USCS y AASHTO M 145, Carta de Casagrande (Líneas A/U) y curva de fluidez N=25.</figcaption>
-          </figure>
-          <figure class="tour-card" style="margin:0;">
-            <img src="assets/img/geolab/geolab_proctor.png" alt="GeoLab v1.1.0 — Compactación Proctor, Cero Vacíos y CBR" loading="lazy" />
-            <figcaption class="tour-caption"><strong>GeoLab v1.1 · Proctor, Cero Vacíos &amp; CBR.</strong> Ajuste parabólico, curva ZAV (S<sub>r</sub>=100 %), interpolación CBR 95 %/98 % y Módulo Resiliente M<sub>r</sub>.</figcaption>
-          </figure>
-          <figure class="tour-card" style="margin:0;">
-            <img src="assets/img/geolab/geolab_shear.png" alt="GeoLab v1.1.0 — Corte Directo y Círculos de Mohr Triaxial" loading="lazy" />
-            <figcaption class="tour-caption"><strong>GeoLab v1.1 · Corte Directo &amp; Triaxial Mohr.</strong> Envolvente efectiva c', φ' con círculos de Mohr vectoriales exportables directamente a Slope.</figcaption>
-          </figure>
-          <figure class="tour-card" style="margin:0;">
-            <img src="assets/img/geolab/geolab_cons.png" alt="GeoLab v1.1.0 — Consolidación 1D e vs log sigma Casagrande" loading="lazy" />
-            <figcaption class="tour-caption"><strong>GeoLab v1.1 · Consolidación 1D (Casagrande).</strong> Determinación de C<sub>c</sub>, C<sub>r</sub>, esfuerzo de preconsolidación σ'<sub>p</sub>, OCR y C<sub>v</sub>.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- VERIFIED BENCHMARKS -->
-      <section id="validacion" class="content-section" data-toc-section>
-        <div class="sec-header">
+    <!-- REPRODUCIBLE NUMERICAL VALIDATION -->
+    <section id="validacion" class="band band-white">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker-sm">Control de Calidad y Trazabilidad</div>
           <h2>Validación Numérica Reproducible (ACADS · ASTM · INVIAS)</h2>
-          <p>Cada suite incorpora un endpoint de autodiagnóstico (<code>/api/benchmarks/verify</code>) y matriz de pruebas unitarias <code>pytest</code> verificada antes de empaquetar cada versión.</p>
+          <p>Cada suite integra un endpoint de verificación en vivo (<code>/api/benchmarks/verify</code>) y batería automatizada <code>pytest</code> auditada antes de compilar cada entrega.</p>
         </div>
 
         <div class="qa-table-wrap">
@@ -861,47 +732,104 @@
             </tbody>
           </table>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- OFFICIAL MANUALS -->
-      <section id="manuales" class="content-section" data-toc-section>
-        <div class="sec-header">
-          <h2>Documentación Técnica Oficial (PDF)</h2>
-          <p>Suite de 4 manuales técnicos incluidos dentro del instalador de HidroClima Studio y accesibles en línea desde el menú Ayuda (<code>F1</code>).</p>
+    <!-- FULL ECOSYSTEM & ROADMAP -->
+    <section id="ecosistema" class="band band-stone">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker-sm">Arquitectura Modular</div>
+          <h2>Ecosistema de Aplicaciones y Hoja de Ruta</h2>
+          <p>Cuatro suites operativas en producción y cuatro módulos especializados en desarrollo activo bajo los mismos estándares abiertos.</p>
+        </div>
+
+        <div class="filter-strip" role="group" aria-label="Filtrar módulos por disciplina">
+          <button type="button" class="filter-pill active" data-filter="all">Todas</button>
+          <button type="button" class="filter-pill" data-filter="hidrologia">Hidrología y Pavimentos</button>
+          <button type="button" class="filter-pill" data-filter="geotecnia">Geotecnia y Lab</button>
+          <button type="button" class="filter-pill" data-filter="geologia">Perforación</button>
+          <button type="button" class="filter-pill" data-filter="geofisica">Geofísica</button>
+          <button type="button" class="filter-pill" data-filter="teledeteccion">InSAR</button>
+        </div>
+
+        <div class="apps-grid" id="appsGrid">
+          <p>Cargando módulos desde <code>assets/data/apps.json</code>…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESKTOP VISUAL GALLERY -->
+    <section id="recorrido" class="band band-white">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker-sm">Capturas Reales de Escritorio y Figuras 240 DPI</div>
+          <h2>Recorrido Visual por las 4 Suites</h2>
+          <p>Haz clic sobre cualquier vista o gráfica científica para ampliarla a resolución completa.</p>
+        </div>
+
+        <div class="tour-grid">
+          <figure class="tour-card">
+            <img src="assets/img/hidroclima/ui_climate_results.png" alt="HidroClima Studio — Climatología, TMAP y Balance Hídrico" loading="lazy" />
+            <figcaption class="tour-caption"><strong>HidroClima v1.0.1 · Climatología y Balance.</strong> Resumen TMAP, Holdridge, Caldas-Lang, RUSLE y gráficas interactivas ECharts.</figcaption>
+          </figure>
+          <figure class="tour-card">
+            <img src="assets/img/slope/slope_adv.png" alt="Slope v1.2.0 — Newmark, Confiabilidad Monte Carlo y Tornado" loading="lazy" />
+            <figcaption class="tour-caption"><strong>Slope v1.2.0 · Newmark, Monte Carlo &amp; Tornado.</strong> Panel 2×2 de confiabilidad probabilística, sensibilidad y varianza Taylor.</figcaption>
+          </figure>
+          <figure class="tour-card">
+            <img src="assets/img/logs/logs_section_2d.png" alt="Logs v1.2.0 — Sección geológica 2D DXF" loading="lazy" />
+            <figcaption class="tour-caption"><strong>Logs v1.2.0 · Sección Geológica 2D DXF.</strong> Terreno cortado desde curvas DXF, correlación multipozo y exportación R12 editable.</figcaption>
+          </figure>
+          <figure class="tour-card">
+            <img src="assets/img/geolab/geolab_proctor.png" alt="GeoLab v1.1.0 — Proctor, Cero Vacíos y CBR" loading="lazy" />
+            <figcaption class="tour-caption"><strong>GeoLab v1.1.0 · Proctor, ZAV &amp; CBR.</strong> Ajuste parabólico, Cero Vacíos (S<sub>r</sub>=100 %), CBR 95%/98% y Módulo Resiliente.</figcaption>
+          </figure>
+          <figure class="tour-card">
+            <img src="assets/img/geolab/geolab_shear.png" alt="GeoLab v1.1.0 — Corte Directo y Círculos de Mohr Triaxial" loading="lazy" />
+            <figcaption class="tour-caption"><strong>GeoLab v1.1.0 · Mohr-Coulomb &amp; Triaxial.</strong> Envolvente efectiva c', φ' con círculos de Mohr vectoriales exportables a Slope.</figcaption>
+          </figure>
+          <figure class="tour-card">
+            <img src="assets/img/geolab/geolab_cons.png" alt="GeoLab v1.1.0 — Consolidación 1D Casagrande" loading="lazy" />
+            <figcaption class="tour-caption"><strong>GeoLab v1.1.0 · Consolidación 1D.</strong> Curva e vs log(σ'v), Casagrande σ'<sub>p</sub>, OCR y calculadora de asentamiento Terzaghi.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANUALS, RESOURCES & LICENSE -->
+    <section id="manuales" class="band band-stone">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker-sm">Documentación Abierta</div>
+          <h2>Manuales PDF Oficiales y Fuentes de Datos</h2>
+          <p>Suite de 4 manuales técnicos incluidos en el instalador de HidroClima Studio y disponibles directamente en línea.</p>
         </div>
 
         <div class="manuals-grid">
           <a class="manual-tile" href="docs/manuals/01_Manual_Informacion_General.pdf" target="_blank" rel="noopener">
             <div class="manual-code">HC-DOC-01 · PDF</div>
             <h4>01 · Manual de Información General</h4>
-            <p>Arquitectura del software, fuentes de datos públicas, requisitos del sistema y guía de instalación en Windows.</p>
+            <p>Arquitectura del software, fuentes de datos públicas, requisitos del sistema y guía de instalación.</p>
           </a>
           <a class="manual-tile" href="docs/manuals/02_Manual_Tutorial.pdf" target="_blank" rel="noopener">
             <div class="manual-code">HC-DOC-02 · PDF</div>
             <h4>02 · Manual Tutorial y Casos Prácticos</h4>
-            <p>Ejercicio integral paso a paso sobre Bogotá D.C. (<code>21205791 + 21205580</code>), Thornthwaite mensual y puentes IDEAM.</p>
+            <p>Ejercicio integral paso a paso sobre Bogotá D.C. (<code>21205791 + 21205580</code>), Thornthwaite y puentes IDEAM.</p>
           </a>
           <a class="manual-tile" href="docs/manuals/03_Manual_Cientifico.pdf" target="_blank" rel="noopener">
             <div class="manual-code">HC-DOC-03 · PDF</div>
             <h4>03 · Manual Científico y Formulación</h4>
-            <p>Ecuaciones completas de IDW/Thiessen, Penman-Monteith FAO-56, Thornthwaite, INVIAS, SGC, RUSLE, SPEI y Shell TMAP.</p>
+            <p>Ecuaciones completas de IDW/Thiessen, Penman-Monteith FAO-56, INVIAS, SGC, RUSLE, SPEI y Shell TMAP.</p>
           </a>
           <a class="manual-tile" href="docs/manuals/04_Manual_Referencia_y_Verificacion.pdf" target="_blank" rel="noopener">
             <div class="manual-code">HC-DOC-04 · PDF</div>
             <h4>04 · Manual de Referencia y Verificación</h4>
-            <p>Guía de funciones de la interfaz, 17 salidas exportables, 10 hojas Excel formuladas y matriz de 19 pruebas unitarias.</p>
+            <p>Referencia de interfaz, 17 salidas exportables, 10 hojas Excel formuladas y matriz de pruebas unitarias.</p>
           </a>
         </div>
-      </section>
 
-      <!-- DIRECTORY / RESOURCES -->
-      <section id="recursos" class="content-section" data-toc-section>
-        <div class="sec-header">
-          <h2>Catálogo de Fuentes Abiertas y Recursos</h2>
-          <p>Portales geocientíficos e insumos de referencia interoperables con los aplicativos de Benchline.</p>
-        </div>
-
-        <div class="dir-grid">
+        <div class="dir-grid" id="recursos">
           <div class="dir-card">
             <h3>Hidrología &amp; Clima</h3>
             <ul>
@@ -918,62 +846,29 @@
               <li><a href="https://browser.dataspace.copernicus.eu/" target="_blank" rel="noopener">Copernicus Data Space</a> — Escenas Sentinel-1.</li>
             </ul>
           </div>
-          <div class="dir-card">
-            <h3>Archivos de Prueba</h3>
-            <ul>
-              <li><a href="https://github.com/pperillav/HidroClima-Studio/blob/main/data/sample_projects/Ejemplo_Bogota.hclim" target="_blank" rel="noopener">Ejemplo_Bogota.hclim</a> — Proyecto nativo.</li>
-              <li><a href="https://github.com/pperillav/HidroClima-Studio/blob/main/data/sample_projects/Ruta_Bogota_Cerros.kml" target="_blank" rel="noopener">Ruta_Bogota_Cerros.kml</a> — Corredor SIG.</li>
-              <li><a href="https://github.com/pperillav/HidroClima-Studio/blob/main/docs/METODOLOGIA_TECNICA.md" target="_blank" rel="noopener">Metodología Técnica</a> — Nota de referencia.</li>
-            </ul>
+          <div class="dir-card" id="licencia">
+            <h3>Licencia MIT &amp; Citación</h3>
+            <pre class="citation-box">Benchline — Civil, Hydrology &amp; Geosciences Software (2026).
+HidroClima Studio v1.0.1 · Slope v1.2.0 · Logs v1.2.0 · GeoLab v1.1.0.
+Licencia MIT · https://benchlinelabs.github.io/</pre>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  </main>
 
-      <!-- LICENSING & CITATION -->
-      <section id="licencia" class="content-section" data-toc-section>
-        <div class="sec-header">
-          <h2>Licencia Abierta y Citación Técnica</h2>
-          <p>Software de código abierto distribuido bajo licencia MIT para consultoría profesional, academia e investigación.</p>
-        </div>
-
-        <pre class="citation-box">Benchline — Civil, Hydrology &amp; Geosciences Software (2026).
-HidroClima Studio v1.0.1 · Slope v1.2.0 · Logs v1.2.0 · GeoLab v1.1.0.
-Software científico de código abierto bajo Licencia MIT.
-Disponible en: https://benchlinelabs.github.io/</pre>
-      </section>
-    </main>
-
-    <!-- RIGHT STICKY TOC (rustgis.app pattern) -->
-    <aside class="sidebar-right" aria-label="Tabla de contenido de esta página">
-      <div class="toc-title">En esta página</div>
-      <ul class="toc-list">
-        <li><a href="#inicio" class="toc-link active">Inicio y vista previa</a></li>
-        <li><a href="#ecosistema" class="toc-link">Ecosistema de aplicaciones</a></li>
-        <li><a href="#hidroclima" class="toc-link">HidroClima Studio v1.0.1</a></li>
-        <li><a href="#slope" class="toc-link">Slope v1.2.0</a></li>
-        <li><a href="#logs" class="toc-link">Logs v1.2.0</a></li>
-        <li><a href="#geolab" class="toc-link">GeoLab v1.1.0</a></li>
-        <li><a href="#flujo" class="toc-link">Flujo CAD &amp; Simuladores 3D</a></li>
-        <li><a href="#recorrido" class="toc-link">Recorrido visual de la suite</a></li>
-        <li><a href="#validacion" class="toc-link">Validación numérica</a></li>
-        <li><a href="#manuales" class="toc-link">Manuales PDF oficiales</a></li>
-        <li><a href="#recursos" class="toc-link">Fuentes abiertas</a></li>
-        <li><a href="#licencia" class="toc-link">Licencia MIT y citación</a></li>
-      </ul>
-    </aside>
-  </div>
-
-  <!-- FOOTER -->
   <footer class="site-footer">
-    <div class="footer-inner">
-      <div><strong>Benchline</strong> · Civil, Hydrology &amp; Geosciences Software · Bogotá D.C., Colombia · Licencia MIT</div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/img/benchline-mark.svg" data-light-src="assets/img/benchline-mark.svg" data-dark-src="assets/img/benchline-mark-dark.svg" alt="" width="20" height="20" />
+        <span><strong>Benchline</strong> · Bogotá D.C., Colombia · Software Libre bajo Licencia MIT</span>
+      </div>
       <div class="footer-links">
-        <a href="https://github.com/benchlinelabs" target="_blank" rel="noopener">GitHub Organization</a>
-        <a href="https://github.com/pperillav/HidroClima-Studio" target="_blank" rel="noopener">HidroClima Studio v1.0.1</a>
+        <a href="https://github.com/benchlinelabs" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/pperillav/HidroClima-Studio" target="_blank" rel="noopener">HidroClima v1.0.1</a>
         <a href="https://github.com/benchlinelabs/Slope" target="_blank" rel="noopener">Slope v1.2.0</a>
         <a href="https://github.com/benchlinelabs/Logs" target="_blank" rel="noopener">Logs v1.2.0</a>
         <a href="https://github.com/benchlinelabs/GeoLab" target="_blank" rel="noopener">GeoLab v1.1.0</a>
-        <a href="https://github.com/pperillav/HidroClima-Studio/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
       </div>
     </div>
   </footer>
@@ -1003,7 +898,7 @@ Disponible en: https://benchlinelabs.github.io/</pre>
         <button type="button" class="modal-close" id="searchCloseBtn" aria-label="Cerrar búsqueda">×</button>
       </div>
       <div class="modal-body">
-        <input type="text" class="search-input-box" id="searchInput" placeholder="Ej: IDF, SGC, TMAP, Taludes, Pilotes, Sondeos, DXF, MASW, InSAR, PDF…" />
+        <input type="text" class="search-input-box" id="searchInput" placeholder="Ej: IDF, SGC, TMAP, Taludes, ACADS, SPT, DXF, CBR, Consolidación…" />
         <div class="search-results" id="searchResults"></div>
       </div>
     </div>

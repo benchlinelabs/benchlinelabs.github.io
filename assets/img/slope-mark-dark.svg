@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Stable rock/soil mass below outer arc (r=10.8 centered at 20.6, 6.5) -->
+  <path d="M4 6.5 H9.8 A10.8 10.8 0 0 0 22.8 17.1 L24.6 19.5 H28 V26 H4 Z" fill="#F5F4F0"/>
+  <!-- Active slip wedge above inner arc (r=8.4 centered at 20.6, 6.5) -->
+  <path d="M12.2 6.5 H16.8 L23.5 14.8 A8.4 8.4 0 0 1 12.2 6.5 Z" fill="#EA6D28"/>
+</svg>

@@ -1,20 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Benchline">
-  <!-- Swiss Editorial Mineral-Stratum & Datum Bench Emblem -->
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
-  <clipPath id="blClip">
-    <rect x="3" y="3" width="58" height="58" rx="11"/>
-  </clipPath>
-  <g clip-path="url(#blClip)">
-    <!-- Subsurface mineral slate stratum -->
-    <path d="M2 37 C18 32, 34 39, 62 29 L62 62 L2 62 Z" fill="#334155"/>
-    <!-- Upper warm clay / laterite overburden horizon -->
-    <path d="M2 23 C20 18, 38 25, 62 15 L62 30 C35 39, 18 33, 2 38 Z" fill="#C26D1F"/>
-    <!-- Subtle sedimentary bedding highlight -->
-    <path d="M2 24 C20 19, 38 26, 62 16" stroke="#F59E0B" stroke-width="1.4" opacity="0.65"/>
-    <!-- Groundwater piezometric hairline & precision datum benchline rule -->
-    <path d="M2 37.5 C18 32.5, 34 39.5, 62 29.5" stroke="#0284C7" stroke-width="2.2"/>
-    <line x1="10" y1="49" x2="54" y2="49" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="square"/>
-    <line x1="16" y1="45" x2="16" y2="53" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="square"/>
-    <line x1="48" y1="46.5" x2="48" y2="51.5" stroke="#CBD5E1" stroke-width="1.8" stroke-linecap="square"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect x="4" y="5.5" width="24" height="4.5" fill="#141413"/>
+  <polygon points="9.5,10 22.5,10 16,20.2" fill="#C85A17"/>
+  <rect x="4" y="22.5" width="24" height="4.2" fill="#141413"/>
 </svg>

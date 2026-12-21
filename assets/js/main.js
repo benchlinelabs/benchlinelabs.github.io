@@ -5,39 +5,39 @@
   const SHOWCASE_VIEWS = {
     gis: {
       src: "assets/img/hidroclima/ui_gis_light.png",
-      chrome: "LÁMINA 01 // HIDROCLIMA STUDIO v1.0.1 — GIS Y RED NACIONAL",
+      chrome: "HidroClima Studio v1.0.1 — GIS y Red Nacional",
       title: "HidroClima Studio · Mapa GIS y red nacional sobre Bogotá D.C.",
       caption: "HidroClima Studio v1.0.1 — Catálogo nacional de 8.973 estaciones, corredor KML/KMZ, curvas IDF, balance FAO-56 y TMAP."
     },
     slope_lem: {
       src: "assets/img/slope/slope_lem.png",
-      chrome: "LÁMINA 02 // SLOPE v1.2.0 — FREDLUND-KRAHN GLE Y MAPA FS",
+      chrome: "Slope v1.2.0 — Equilibrio Límite GLE y Mapa FS",
       title: "Slope v1.2.0 · Equilibrio Límite GLE, Mapa de Centros FS y Cuerpo Libre",
       caption: "Slope v1.2.0 — Solver Fredlund-Krahn GLE validado con ACADS 1(a), mapa de centros FS y diagrama de cuerpo libre por dovela."
     },
     slope_fem: {
       src: "assets/img/slope/slope_fem.png",
-      chrome: "LÁMINA 03 // SLOPE v1.2.0 — MALLA FEM DARCY Y SSRM",
+      chrome: "Slope v1.2.0 — Malla FEM Darcy y SSRM",
       title: "Slope v1.2.0 · Malla FEM P1 (Filtración Darcy acoplada y SSRM)",
       caption: "Slope v1.2.0 — Malla triangular FEM P1 para presiones de poro Darcy acoplables a LEM y reducción de resistencia SSRM."
     },
     logs_sec: {
       src: "assets/img/logs/logs_section_2d.png",
-      chrome: "LÁMINA 04 // LOGS v1.3.0 — SECCIÓN 2D, PLANTILLAS gINT Y ÓRDENES",
-      title: "Logs v1.3.0 · Plantillas gINT/Campo/Apique, Órdenes de Ensayo y CAD DXF",
-      caption: "Logs v1.3.0 — Registros gINT Tabloide 17×11, Campo y Apique en PDF/Excel, Órdenes de Ensayo (.georder) y secciones CAD DXF."
+      chrome: "Logs v1.3.0 — Sección 2D, Registros y Órdenes",
+      title: "Logs v1.3.0 · Sondeos Suelo/Roca, Plantillas PDF/Excel, Órdenes y CAD DXF",
+      caption: "Logs v1.3.0 — Registros de perforación y apiques en PDF/Excel, Órdenes de Ensayo (.georder) y secciones CAD DXF."
     },
     geolab: {
       src: "assets/img/geolab/geolab_cons.png",
-      chrome: "LÁMINA 05 // GEOLAB v1.2.0 — FORMATOS ISO 17025 / SGI Y TERZAGHI",
+      chrome: "GeoLab v1.2.0 — Informes ISO 17025 y Consolidación 1D",
       title: "GeoLab v1.2.0 · Formatos ISO 17025 / SGI INVIAS 2022 y Consolidación 1D",
       caption: "GeoLab v1.2.0 — Informes ISO/IEC 17025 y SGI INVIAS 2022 en PDF/Excel con fotos, firmas, órdenes .georder y puente a Slope."
     },
     dark: {
       src: "assets/img/geolab/geolab_dark.png",
-      chrome: "LÁMINA 06 // BENCHLINE — MODO OSCURO TÉCNICO",
-      title: "Suite Benchline · Modo Oscuro Estructural para Trabajo Prolongado",
-      caption: "Interfaz técnica coherente en modo claro y oscuro en HidroClima Studio, Slope, Logs y GeoLab."
+      chrome: "Benchline — Tema Oscuro de Escritorio",
+      title: "Suite Benchline · Modo Oscuro para Trabajo Prolongado",
+      caption: "Interfaz coherente en tema claro y oscuro en HidroClima Studio, Slope, Logs y GeoLab."
     }
   };
 

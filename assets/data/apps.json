@@ -141,8 +141,8 @@
     "license": "MIT · Código Abierto",
     "platform": "Windows 10/11 · macOS · Linux · Python pip",
     "pip_cmd": "pip install git+https://github.com/benchlinelabs/Logs.git",
-    "short": "Suite de escritorio offline para exploración geotécnica con 3 plantillas seleccionables de registro de perforación (gINT Tabloide 17×11, Campo Vertical y Apique INV E-101-22) en PDF y Excel, logos/firmas, Órdenes de Ensayo (.georder) y puente AutoCAD/Civil 3D.",
-    "tags": ["Plantillas gINT / Campo / Apique", "Órdenes de Ensayo", "SPT N60 / RQD", "Puente CAD DXF / LSP"],
+    "short": "Software de escritorio offline para exploración geotécnica integral — sondeos en suelo y roca (TCR/RQD), ensayos in-situ (SPT), apiques y calicatas — con 3 plantillas seleccionables en PDF y Excel, logos/firmas, Órdenes de Ensayo (.georder) y secciones CAD en AutoCAD/Civil 3D.",
+    "tags": ["Sondeos Suelo/Roca", "Plantillas PDF / Excel", "Apiques & Ensayos In-Situ", "Órdenes & CAD DXF"],
     "features": [
       "Tres plantillas corporativas seleccionables en PDF y Excel (.xlsx): gINT Tabloide Suelo/Roca (17×11 multipágina con fotos de cajas), Registro de Perforación Campo Vertical y Perfil de Apique INV E-101-22, con logos duales (consultor/cliente), operador, geólogo y cuadro de firmas.",
       "Módulo de Órdenes de Ensayo de Laboratorio (Suelos y Pavimentos con códigos INVIAS 2022 y ASTM): auto-llenado desde sondeos, exportación a PDF, Excel con fórmulas COUNTIF y archivo puente .georder.json para abrir directo en GeoLab.",

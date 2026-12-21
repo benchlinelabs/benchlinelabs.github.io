@@ -167,6 +167,74 @@
     node.classList.add("spt-pop");
   }
 
+  /** Agrega sombra ambiental suave bajo los modelos 3D para presentación orgánica sin recuadros. */
+  function attachSoftShadow(svg, id) {
+    const defs = svgEl("defs");
+    const flt = svgEl("filter", { id, x: "-20%", y: "-20%", width: "140%", height: "145%" });
+    flt.appendChild(svgEl("feDropShadow", { dx: "0", dy: "4", stdDeviation: "4.5", "flood-color": "#14191f", "flood-opacity": "0.14" }));
+    defs.appendChild(flt);
+    svg.appendChild(defs);
+    return `url(#${id})`;
+  }
+
+  /** Ciclo automático orgánico al entrar en pantalla; cede al usuario al interactuar y retoma al reiniciar. */
+  function createAutoCycle(svg, stepFn, intervalMs) {
+    const panel = svg ? svg.closest(".sim-panel") : null;
+    const titleSpan = panel ? panel.querySelector(".sim-bar > span") : null;
+    let dot = null;
+    if (titleSpan && !titleSpan.querySelector(".sim-live-dot")) {
+      dot = document.createElement("i");
+      dot.className = "sim-live-dot";
+      dot.setAttribute("aria-hidden", "true");
+      titleSpan.prepend(dot);
+    } else if (titleSpan) {
+      dot = titleSpan.querySelector(".sim-live-dot");
+    }
+
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let userPaused = false;
+    let inView = true;
+    let timer = null;
+
+    const syncDot = () => {
+      if (dot) dot.classList.toggle("paused", userPaused || reduced);
+    };
+
+    const tick = () => {
+      if (reduced || userPaused || !inView) return;
+      if (svg.offsetParent === null) return;
+      stepFn();
+    };
+
+    const start = () => {
+      if (timer || reduced) return;
+      timer = setInterval(tick, intervalMs);
+      syncDot();
+    };
+
+    if ("IntersectionObserver" in window && svg) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => { inView = e.isIntersecting; });
+        },
+        { threshold: 0.18 }
+      );
+      obs.observe(svg);
+    }
+    start();
+
+    return {
+      pauseByUser() {
+        userPaused = true;
+        syncDot();
+      },
+      resume() {
+        userPaused = false;
+        syncDot();
+      },
+    };
+  }
+
   /* =========================================================
      1. SIMULADOR ISOMÉTRICO SPT (ASTM D1586)
      ========================================================= */
@@ -187,13 +255,16 @@
     let pIdx = 0;
     let spt = { stage: 1, n1: 0, n2: 0, n3: 0 };
 
+    svg.innerHTML = "";
+    const sptFilter = attachSoftShadow(svg, "sptIsoShadow");
+    const gWrap = svgEl("g", { filter: sptFilter });
     const gBack = svgEl("g");
     const gPipe = svgEl("g");
     const gFrontSoil = svgEl("g");
     const gRig = svgEl("g");
     const gShock = svgEl("g");
-    svg.innerHTML = "";
-    svg.append(gBack, gPipe, gFrontSoil, gRig, gShock);
+    gWrap.append(gBack, gPipe, gFrontSoil, gRig, gShock);
+    svg.appendChild(gWrap);
 
     // Suelo en corte L isométrico (3 tramos de 15 cm visibles en la esquina interior)
     const p1 = { top: "#7c9a4d", left: "#cbb18a", right: "#a98c63" };
@@ -327,12 +398,13 @@
       setTimeout(() => syncSpt(0), 120);
     }
 
-    bindPressHold(blowBtn, () => blow(1), 175);
-    bindPressHold(svg, () => blow(1), 175);
+    bindPressHold(blowBtn, () => { auto.pauseByUser(); blow(1); }, 175);
+    bindPressHold(svg, () => { auto.pauseByUser(); blow(1); }, 175);
     svg.style.cursor = "pointer";
-    if (auto5Btn) auto5Btn.addEventListener("click", () => blow(5));
+    if (auto5Btn) auto5Btn.addEventListener("click", () => { auto.pauseByUser(); blow(5); });
     if (soilBtn) {
       soilBtn.addEventListener("click", () => {
+        auto.pauseByUser();
         pIdx = (pIdx + 1) % profiles.length;
         spt = { stage: 1, n1: 0, n2: 0, n3: 0 };
         syncSpt(0);
@@ -342,8 +414,20 @@
       resetBtn.addEventListener("click", () => {
         spt = { stage: 1, n1: 0, n2: 0, n3: 0 };
         syncSpt(0);
+        auto.resume();
       });
     }
+    const auto = createAutoCycle(svg, () => {
+      const target = profiles[pIdx].targets;
+      const done = spt.n1 >= 50 || spt.n2 >= 50 || spt.n3 >= 50 || (spt.stage === 3 && spt.n3 >= target[2]);
+      if (done) {
+        pIdx = (pIdx + 1) % 2; // alterna entre Arena media y Suelo blando para vista fluida
+        spt = { stage: 1, n1: 0, n2: 0, n3: 0 };
+        syncSpt(0);
+      } else {
+        blow(2);
+      }
+    }, 1150);
     syncSpt(0);
   }
 
@@ -360,7 +444,8 @@
 
     function render() {
       svg.innerHTML = "";
-      const g = svgEl("g");
+      const sh = attachSoftShadow(svg, "apqIsoShadow");
+      const g = svgEl("g", { filter: sh });
       svg.appendChild(g);
 
       const sOrg = { top: "#5c8340", left: "#7c5e3c", right: "#5c4227" };
@@ -456,23 +541,38 @@
       }
       render();
     };
-    digBtn.addEventListener("click", digStep);
+    const auto = createAutoCycle(svg, () => {
+      if (apq.depth < 2.5) {
+        apq.depth = Math.round((apq.depth + 0.5) * 10) / 10;
+        if (apq.depth >= 1.0) apq.bag = true;
+        if (apq.depth >= 2.0) apq.water = true;
+        if (apq.depth >= 2.5) apq.block = true;
+      } else {
+        apq = { depth: 0.5, water: false, block: false, bag: false };
+      }
+      render();
+    }, 1750);
+    digBtn.addEventListener("click", () => { auto.pauseByUser(); digStep(); });
     svg.style.cursor = "pointer";
-    svg.addEventListener("click", digStep);
+    svg.addEventListener("click", () => { auto.pauseByUser(); digStep(); });
     el("apqBlockBtn").addEventListener("click", () => {
+      auto.pauseByUser();
       if (apq.depth < 1.5) apq.depth = 1.5;
       apq.bag = true;
       apq.block = true;
       render();
     });
     el("apqWaterBtn").addEventListener("click", () => {
+      auto.pauseByUser();
       apq.water = !apq.water;
       render();
     });
     el("apqResetBtn").addEventListener("click", () => {
       apq = { depth: 0, water: false, block: false, bag: false };
       render();
+      auto.resume();
     });
+    apq = { depth: 1.5, water: false, block: false, bag: true };
     render();
   }
 
@@ -494,7 +594,8 @@
 
     function render(drillDepth) {
       svg.innerHTML = "";
-      const g = svgEl("g");
+      const sh = attachSoftShadow(svg, "rqdIsoShadow");
+      const g = svgEl("g", { filter: sh });
       svg.appendChild(g);
 
       const rock = { top: "#94a3b8", left: "#64748b", right: "#475569" };
@@ -560,21 +661,34 @@
       g.appendChild(leg);
     }
 
+    const auto = createAutoCycle(svg, () => {
+      if (!ran) {
+        ran = true;
+      } else {
+        mode = mode === "fractured" ? "sound" : "fractured";
+      }
+      render(1);
+    }, 3000);
+
     runBtn.addEventListener("click", () => {
+      auto.pauseByUser();
       ran = true;
       render(1);
     });
     el("rqdFractBtn").addEventListener("click", () => {
+      auto.pauseByUser();
       mode = "fractured";
       ran = true;
       render(1);
     });
     el("rqdSoundBtn").addEventListener("click", () => {
+      auto.pauseByUser();
       mode = "sound";
       ran = true;
       render(1);
     });
-    render(0);
+    ran = true;
+    render(1);
   }
 
   /* =========================================================
@@ -596,7 +710,8 @@
 
     function render(lift) {
       svg.innerHTML = "";
-      const g = svgEl("g");
+      const sh = attachSoftShadow(svg, "attIsoShadow");
+      const g = svgEl("g", { filter: sh });
       svg.appendChild(g);
 
       const s = soils[sIdx];
@@ -654,19 +769,32 @@
       if (blows >= 25) return;
       blows = Math.min(25, blows + n);
       render(0.55);
-      setTimeout(() => render(0), 115);
+      setTimeout(() => render(0), 140);
     };
 
-    bindPressHold(dropBtn, () => doDrop(1), 185);
+    const auto = createAutoCycle(svg, () => {
+      if (blows >= 25) {
+        sIdx = (sIdx + 1) % soils.length;
+        blows = 5;
+        render(0);
+      } else {
+        doDrop(5);
+      }
+    }, 1050);
+
+    bindPressHold(dropBtn, () => { auto.pauseByUser(); doDrop(1); }, 185);
     el("attAutoBtn").addEventListener("click", () => {
+      auto.pauseByUser();
       blows = 25;
       render(0);
     });
     el("attSoilBtn").addEventListener("click", () => {
+      auto.pauseByUser();
       sIdx = (sIdx + 1) % soils.length;
       blows = 25;
       render(0);
     });
+    blows = 15;
     render(0);
   }
 
@@ -687,7 +815,8 @@
 
     function render(shearDx) {
       svg.innerHTML = "";
-      const g = svgEl("g");
+      const sh = attachSoftShadow(svg, "shrIsoShadow");
+      const g = svgEl("g", { filter: sh });
       svg.appendChild(g);
 
       const sig = sigmas[sIdx];
@@ -758,20 +887,40 @@
       }
     }
 
-    runBtn.addEventListener("click", () => {
+    const shearOnce = () => {
       const sig = sigmas[sIdx];
       tested[sig] = Math.round((trueC + sig * Math.tan(truePhiRad)) * 10) / 10;
       render(0.85);
       setTimeout(() => render(0), 650);
+    };
+
+    const auto = createAutoCycle(svg, () => {
+      if (Object.keys(tested).length >= 3) {
+        tested = {};
+        sIdx = 0;
+        shearOnce();
+      } else {
+        sIdx = Object.keys(tested).length % sigmas.length;
+        shearOnce();
+      }
+    }, 2000);
+
+    runBtn.addEventListener("click", () => {
+      auto.pauseByUser();
+      shearOnce();
     });
     el("shrSigmaBtn").addEventListener("click", () => {
+      auto.pauseByUser();
       sIdx = (sIdx + 1) % sigmas.length;
       render(0);
     });
     el("shrResetBtn").addEventListener("click", () => {
       tested = {};
       render(0);
+      auto.resume();
     });
+    tested[50] = Math.round((trueC + 50 * Math.tan(truePhiRad)) * 10) / 10;
+    tested[100] = Math.round((trueC + 100 * Math.tan(truePhiRad)) * 10) / 10;
     render(0);
   }
 
@@ -783,7 +932,7 @@
     const ancBtn = el("slpAnchorBtn");
     if (!svg || !ancBtn) return;
 
-    const cam = new IsoCam(112, 134, 11.4);
+    const cam = new IsoCam(118, 126, 12.2);
     const ruVals = [0.0, 0.25, 0.45];
     const khVals = [0.0, 0.15, 0.25];
     let ruIdx = 1;
@@ -792,7 +941,8 @@
 
     function render() {
       svg.innerHTML = "";
-      const g = svgEl("g");
+      const sh = attachSoftShadow(svg, "slopeIsoShadow");
+      const g = svgEl("g", { filter: sh });
       svg.appendChild(g);
 
       const ru = ruVals[ruIdx];
@@ -877,12 +1027,14 @@
         g.appendChild(kl);
       }
 
-      // Etiqueta FS flotante
-      const pillCol = fs >= (kh > 0 ? 1.05 : 1.5) ? "#0f766e" : fs >= 1.05 ? "#d97706" : "#dc2626";
-      g.appendChild(svgEl("rect", { x: "145", y: "10", width: "70", height: "21", rx: "4", fill: pillCol }));
-      const ft = svgEl("text", { x: "180", y: "24", "text-anchor": "middle", "font-size": "9.5", "font-weight": "800", fill: "#ffffff" });
+      // Etiqueta FS flotante integrada al plano
+      const pillCol = fs >= (kh > 0 ? 1.05 : 1.5) ? "#0e4d42" : fs >= 1.05 ? "#b45309" : "#b91c1c";
+      const gBadge = svgEl("g");
+      gBadge.appendChild(svgEl("rect", { x: "148", y: "10", width: "68", height: "22", rx: "3", fill: pillCol }));
+      const ft = svgEl("text", { x: "182", y: "24.5", "text-anchor": "middle", "font-size": "9.5", "font-weight": "700", "font-family": "IBM Plex Mono, Consolas, monospace", fill: "#ffffff" });
       ft.textContent = `FS = ${fs.toFixed(2)}`;
-      g.appendChild(ft);
+      gBadge.appendChild(ft);
+      svg.appendChild(gBadge);
 
       // Actualizar contadores
       ancBtn.textContent = anchors ? "Anclajes: ON" : "Anclajes: OFF";
@@ -905,10 +1057,25 @@
         : `FS = ${fs.toFixed(2)} por debajo del umbral NSR-10 (${minReq.toFixed(2)}): activa anclajes o reduce ru.`;
     }
 
-    ancBtn.addEventListener("click", () => { anchors = !anchors; render(); });
-    el("slpRuBtn").addEventListener("click", () => { ruIdx = (ruIdx + 1) % ruVals.length; render(); });
-    el("slpKhBtn").addEventListener("click", () => { khIdx = (khIdx + 1) % khVals.length; render(); });
-    el("slpResetBtn").addEventListener("click", () => { ruIdx = 1; khIdx = 0; anchors = false; render(); });
+    const scenarios = [
+      { ru: 1, kh: 0, anc: false },
+      { ru: 2, kh: 1, anc: false },
+      { ru: 2, kh: 1, anc: true },
+      { ru: 0, kh: 0, anc: true },
+    ];
+    let scIdx = 0;
+    const auto = createAutoCycle(svg, () => {
+      scIdx = (scIdx + 1) % scenarios.length;
+      ruIdx = scenarios[scIdx].ru;
+      khIdx = scenarios[scIdx].kh;
+      anchors = scenarios[scIdx].anc;
+      render();
+    }, 2600);
+
+    ancBtn.addEventListener("click", () => { auto.pauseByUser(); anchors = !anchors; render(); });
+    el("slpRuBtn").addEventListener("click", () => { auto.pauseByUser(); ruIdx = (ruIdx + 1) % ruVals.length; render(); });
+    el("slpKhBtn").addEventListener("click", () => { auto.pauseByUser(); khIdx = (khIdx + 1) % khVals.length; render(); });
+    el("slpResetBtn").addEventListener("click", () => { ruIdx = 1; khIdx = 0; anchors = false; scIdx = 0; render(); auto.resume(); });
     render();
   }
 
@@ -932,7 +1099,8 @@
 
     function render(ramDrop) {
       svg.innerHTML = "";
-      const g = svgEl("g");
+      const sh = attachSoftShadow(svg, "prcIsoShadow");
+      const g = svgEl("g", { filter: sh });
       svg.appendChild(g);
 
       // Base metálica + molde Proctor cilíndrico + capas compactadas
@@ -985,13 +1153,21 @@
         : `Pulsa "Compactar" para agregar humedades (punto ${count}/5) y hallar γd máx y CBR.`;
     }
 
+    const auto = createAutoCycle(svg, () => {
+      count = count < pts.length ? count + 1 : 1;
+      render(true);
+      setTimeout(() => render(false), 200);
+    }, 1500);
+
     runBtn.addEventListener("click", () => {
+      auto.pauseByUser();
       if (count < pts.length) count += 1;
       render(true);
       setTimeout(() => render(false), 180);
     });
-    el("prcAutoBtn").addEventListener("click", () => { count = 5; render(false); });
-    el("prcResetBtn").addEventListener("click", () => { count = 1; render(false); });
+    el("prcAutoBtn").addEventListener("click", () => { auto.pauseByUser(); count = 5; render(false); });
+    el("prcResetBtn").addEventListener("click", () => { count = 1; render(false); auto.resume(); });
+    count = 3;
     render(false);
   }
 
@@ -1007,7 +1183,8 @@
 
     function render(flash = false) {
       svg.innerHTML = "";
-      const g = svgEl("g");
+      const sh = attachSoftShadow(svg, "hydroIsoShadow");
+      const g = svgEl("g", { filter: sh });
       svg.appendChild(g);
       const r15 = r15Options[r15Idx];
       const thr = Math.max(5, 70 - 0.47 * r15);
@@ -1019,29 +1196,30 @@
       cam.poly(g, [[3.1, -2.2, -1.7], [3.1, 2.2, -1.7], [3.1, 2.2, -0.35], [3.1, -2.2, -0.35]], "#57534e", "#44403c", 0.7);
       // Subsuelo húmedo / infiltración SCS
       const infZ = -1.1 + sat * 0.95;
-      const infNode = cam.poly(g, [[-3.1, 2.2, -1.7], [3.1, 2.2, -1.7], [3.1, 2.2, Math.min(-0.4, infZ)], [-3.1, 2.2, Math.min(1.15, infZ + 0.95)]], "#0284c7", null, 0);
-      infNode.setAttribute("fill-opacity", "0.35");
+      const infNode = cam.poly(g, [[-3.1, 2.2, -1.7], [3.1, 2.2, -1.7], [3.1, 2.2, Math.min(-0.4, infZ)], [-3.1, 2.2, Math.min(1.15, infZ + 0.95)]], "#1b5e8a", null, 0);
+      infNode.setAttribute("fill-opacity", "0.38");
 
       // Ladera alta y valle fluvial
-      cam.poly(g, [[-3.1, -2.2, 1.55], [0.55, -2.2, 0.15], [0.55, 2.2, 0.15], [-3.1, 2.2, 1.55]], trig ? "#b45309" : "#4d7c0f", "#365314", 0.65);
-      cam.poly(g, [[0.55, -2.2, 0.15], [3.1, -2.2, -0.35], [3.1, 2.2, -0.35], [0.55, 2.2, 0.15]], "#65a30d", "#365314", 0.65);
+      cam.poly(g, [[-3.1, -2.2, 1.55], [0.55, -2.2, 0.15], [0.55, 2.2, 0.15], [-3.1, 2.2, 1.55]], trig ? "#9a3d1d" : "#5a7c4b", "#394d32", 0.65);
+      cam.poly(g, [[0.55, -2.2, 0.15], [3.1, -2.2, -0.35], [3.1, 2.2, -0.35], [0.55, 2.2, 0.15]], "#729460", "#394d32", 0.65);
 
       // Cauce / lámina de escorrentía creciente
       const chH = -0.32 + sat * 0.48;
-      const chNode = cam.poly(g, [[1.05, -2.2, chH], [2.25, -2.2, chH], [2.25, 2.2, chH], [1.05, 2.2, chH]], "#0284c7", "#0369a1", 0.7);
-      chNode.setAttribute("fill-opacity", "0.9");
+      const chNode = cam.poly(g, [[1.05, -2.2, chH], [2.25, -2.2, chH], [2.25, 2.2, chH], [1.05, 2.2, chH]], "#1b5e8a", "#14496c", 0.7);
+      chNode.setAttribute("fill-opacity", "0.92");
 
       // Estación pluviométrica IDEAM en la cresta
       cam.cyl(g, -2.1, -0.6, 1.15, 2.05, 0.24, "#cbd5e1", "#f8fafc", "#334155");
-      cam.cyl(g, -2.1, -0.6, 2.05, 2.25, 0.28, "#0369a1", "#38bdf8", "#0f172a");
+      cam.cyl(g, -2.1, -0.6, 2.05, 2.25, 0.28, "#1b5e8a", "#6cb4e0", "#0f172a");
 
-      // Trazo de precipitación (intensidad proporcional a R3)
-      const nDrops = Math.min(16, Math.max(4, Math.round(r3 / 5)));
+      // Trazo continuo de lluvia animada (intensidad proporcional a R3)
+      const nDrops = Math.min(16, Math.max(5, Math.round(r3 / 5)));
       for (let i = 0; i < nDrops; i++) {
         const dx = -2.6 + (i % 5) * 1.25;
         const dy = -1.6 + Math.floor(i / 5) * 1.15;
         const zTop = flash ? 3.5 : 3.25;
-        cam.line(g, [dx, dy, zTop], [dx + 0.18, dy, zTop - 0.95], trig ? "#dc2626" : "#0ea5e9", flash ? 1.8 : 1.3);
+        const drop = cam.line(g, [dx, dy, zTop], [dx + 0.18, dy, zTop - 1.1], trig ? "#b91c1c" : "#1b5e8a", flash ? 1.6 : 1.2, "5,7");
+        drop.classList.add("iso-rain");
       }
 
       const cn = 78;
@@ -1054,25 +1232,44 @@
       el("hydScsTxt").textContent = `${qScs.toFixed(1)} mm`;
       const st = el("hydStatusTxt");
       st.textContent = trig ? "DETONANTE SGC (R3 ≥ Umbral)" : "Bajo envolvente SGC";
-      st.style.color = trig ? "#dc2626" : "var(--accent)";
+      st.style.color = trig ? "#b91c1c" : "var(--app-accent)";
       el("hydMsg").textContent = trig
         ? `R3 (${r3} mm) supera el umbral SGC (${thr.toFixed(1)} mm) con escorrentía SCS de ${qScs.toFixed(1)} mm.`
-        : `Simula pulsos de tormenta R3 o satura la lluvia antecedente R15 para evaluar la envolvente SGC.`;
+        : `Pulsa "+ Tormenta R3" o varía R15 para explorar la envolvente detonante SGC.`;
     }
 
+    const hydroSteps = [
+      { r15: 1, r3: 22 },
+      { r15: 1, r3: 42 },
+      { r15: 2, r3: 64 },
+      { r15: 0, r3: 28 },
+    ];
+    let hIdx = 0;
+    const auto = createAutoCycle(svg, () => {
+      hIdx = (hIdx + 1) % hydroSteps.length;
+      r15Idx = hydroSteps[hIdx].r15;
+      r3 = hydroSteps[hIdx].r3;
+      render(true);
+      setTimeout(() => render(false), 260);
+    }, 2400);
+
     stormBtn.addEventListener("click", () => {
+      auto.pauseByUser();
       r3 = Math.min(120, r3 + 18);
       render(true);
       setTimeout(() => render(false), 180);
     });
     el("hydR15Btn").addEventListener("click", () => {
+      auto.pauseByUser();
       r15Idx = (r15Idx + 1) % r15Options.length;
       render(false);
     });
     el("hydResetBtn").addEventListener("click", () => {
       r3 = 22;
       r15Idx = 1;
+      hIdx = 0;
       render(false);
+      auto.resume();
     });
     render(false);
   }

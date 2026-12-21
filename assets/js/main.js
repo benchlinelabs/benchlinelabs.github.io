@@ -515,22 +515,31 @@
     const cadSvg = el("portalCadSvg");
     const replayBtn = el("replayCadBtn");
     if (!cadSvg) return;
+    let cadVisible = false;
+    let cadLoopId = null;
     const triggerCad = () => {
       cadSvg.classList.remove("play");
       void cadSvg.getBoundingClientRect();
       cadSvg.classList.add("play");
     };
+    const startLoop = () => {
+      if (cadLoopId || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      cadLoopId = setInterval(() => {
+        if (cadVisible && cadSvg.offsetParent !== null) triggerCad();
+      }, 7800);
+    };
     if ("IntersectionObserver" in window) {
       const obs = new IntersectionObserver(
         (entries) => {
           entries.forEach((e) => {
+            cadVisible = e.isIntersecting;
             if (e.isIntersecting) {
-              cadSvg.classList.add("play");
-              obs.disconnect();
+              triggerCad();
+              startLoop();
             }
           });
         },
-        { threshold: 0.2 }
+        { threshold: 0.25 }
       );
       obs.observe(cadSvg);
     } else {

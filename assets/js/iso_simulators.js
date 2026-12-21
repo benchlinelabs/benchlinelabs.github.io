@@ -615,7 +615,7 @@
       // Torta de suelo y ranura V central que cierra hacia 13 mm
       cam.cyl(g, -0.35, 0.0, cupZ + 0.55, cupZ + 0.72, 1.05, "#7c5e3c", "#8d6e63");
       const gap = Math.max(0.03, 0.28 * (1 - frac));
-      cam.prism(g, -1.15, -gap, cupZ + 0.66, 0.45, gap, cupZ + 0.76, { top: "var(--bg-subtle)", left: "#cbd5e1", right: "#94a3b8" }, "none", 0);
+      cam.prism(g, -1.15, -gap, cupZ + 0.66, 0.45, gap, cupZ + 0.76, { top: "var(--surface-alt)", left: "#cbd5e1", right: "#94a3b8" }, "none", 0);
 
       // Etiquetas superiores
       const t1 = svgEl("text", { x: "10", y: "16", "font-size": "8", "font-weight": "700", fill: "currentColor" });

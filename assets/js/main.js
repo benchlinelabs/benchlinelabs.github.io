@@ -5,46 +5,46 @@
   const SHOWCASE_VIEWS = {
     gis: {
       src: "assets/img/hidroclima/ui_gis_light.png",
-      chrome: "benchline://hidroclima-studio/v1.0.1 — GIS & Red Nacional",
+      chrome: "LÁMINA 01 // HIDROCLIMA STUDIO v1.0.1 — GIS Y RED NACIONAL",
       title: "HidroClima Studio · Mapa GIS y red nacional sobre Bogotá D.C.",
       caption: "HidroClima Studio v1.0.1 — Catálogo nacional de 8.973 estaciones, corredor KML/KMZ, curvas IDF, balance FAO-56 y TMAP."
     },
     slope_lem: {
       src: "assets/img/slope/slope_lem.png",
-      chrome: "benchline://slope/v1.2.0 — Fredlund-Krahn GLE & Safety Map",
+      chrome: "LÁMINA 02 // SLOPE v1.2.0 — FREDLUND-KRAHN GLE Y MAPA FS",
       title: "Slope v1.2.0 · Equilibrio Límite GLE, Mapa de Centros FS y Cuerpo Libre",
       caption: "Slope v1.2.0 — Solver Fredlund-Krahn GLE validado con ACADS 1(a), mapa de centros FS y diagrama de cuerpo libre por dovela."
     },
     slope_fem: {
       src: "assets/img/slope/slope_fem.png",
-      chrome: "benchline://slope/v1.2.0 — FEM Darcy & SSRM",
+      chrome: "LÁMINA 03 // SLOPE v1.2.0 — MALLA FEM DARCY Y SSRM",
       title: "Slope v1.2.0 · Malla FEM P1 (Filtración Darcy acoplada y SSRM)",
       caption: "Slope v1.2.0 — Malla triangular FEM P1 para presiones de poro Darcy acoplables a LEM y reducción de resistencia SSRM."
     },
     logs_sec: {
       src: "assets/img/logs/logs_section_2d.png",
-      chrome: "benchline://logs/v1.2.0 — Sección Geológica 2D DXF",
-      title: "Logs v1.2.0 · Sección Geológica 2D CAD DXF y Puente AutoLISP",
-      caption: "Logs v1.2.0 — Perfil topográfico desde curvas DXF, corrección SPT/q_adm/NSR-10 y exportación editable .DXF / AutoLISP (.LSP)."
+      chrome: "LÁMINA 04 // LOGS v1.3.0 — SECCIÓN 2D, PLANTILLAS gINT Y ÓRDENES",
+      title: "Logs v1.3.0 · Plantillas gINT/Campo/Apique, Órdenes de Ensayo y CAD DXF",
+      caption: "Logs v1.3.0 — Registros gINT Tabloide 17×11, Campo y Apique en PDF/Excel, Órdenes de Ensayo (.georder) y secciones CAD DXF."
     },
     geolab: {
       src: "assets/img/geolab/geolab_cons.png",
-      chrome: "benchline://geolab/v1.1.0 — Consolidación 1D & Terzaghi",
-      title: "GeoLab v1.1.0 · Laboratorio de Suelos, Consolidación Terzaghi y Puente a Slope",
-      caption: "GeoLab v1.1.0 — USCS/AASHTO M 145, Proctor/CBR, Mohr-Coulomb y Consolidación 1D con asentamiento Terzaghi (ΔH y t90)."
+      chrome: "LÁMINA 05 // GEOLAB v1.2.0 — FORMATOS ISO 17025 / SGI Y TERZAGHI",
+      title: "GeoLab v1.2.0 · Formatos ISO 17025 / SGI INVIAS 2022 y Consolidación 1D",
+      caption: "GeoLab v1.2.0 — Informes ISO/IEC 17025 y SGI INVIAS 2022 en PDF/Excel con fotos, firmas, órdenes .georder y puente a Slope."
     },
     dark: {
       src: "assets/img/geolab/geolab_dark.png",
-      chrome: "benchline://suite/dark-mode — Consola Técnica Oscura",
+      chrome: "LÁMINA 06 // BENCHLINE — MODO OSCURO TÉCNICO",
       title: "Suite Benchline · Modo Oscuro Estructural para Trabajo Prolongado",
       caption: "Interfaz técnica coherente en modo claro y oscuro en HidroClima Studio, Slope, Logs y GeoLab."
     }
   };
 
   const CITATIONS = {
-    text: "Benchline — Civil, Hydrology & Geosciences Software (2026).\nHidroClima Studio v1.0.1 · Slope v1.2.0 · Logs v1.2.0 · GeoLab v1.1.0.\nLicencia MIT · https://benchlinelabs.github.io/",
-    apa: "Benchline Labs. (2026). Benchline Open Engineering Suite: HidroClima Studio (v1.0.1), Slope (v1.2.0), Logs (v1.2.0) & GeoLab (v1.1.0) [Software de escritorio]. Licencia MIT. https://benchlinelabs.github.io/",
-    bib: "@software{benchline2026,\n  author = {{Benchline Labs}},\n  title = {Benchline: Open-Source Civil, Hydrology \\& Geotechnical Desktop Suite},\n  year = {2026},\n  version = {2026.1},\n  license = {MIT},\n  url = {https://benchlinelabs.github.io/}\n}"
+    text: "Benchline — Civil, Hydrology & Geosciences Software (2026).\nHidroClima Studio v1.0.1 · Slope v1.2.0 · Logs v1.3.0 · GeoLab v1.2.0.\nLicencia MIT · https://benchlinelabs.github.io/",
+    apa: "Benchline Labs. (2026). Benchline Open Engineering Suite: HidroClima Studio (v1.0.1), Slope (v1.2.0), Logs (v1.3.0) & GeoLab (v1.2.0) [Software de escritorio]. Licencia MIT. https://benchlinelabs.github.io/",
+    bib: "@software{benchline2026,\n  author = {{Benchline Labs}},\n  title = {Benchline: Open-Source Civil, Hydrology \\& Geotechnical Desktop Suite},\n  year = {2026},\n  version = {2026.2},\n  license = {MIT},\n  url = {https://benchlinelabs.github.io/}\n}"
   };
 
   let allApps = [];
@@ -69,7 +69,8 @@
   }
 
   function initTheme() {
-    const saved = localStorage.getItem("benchline_theme");
+    const qpTheme = new URLSearchParams(window.location.search).get("theme");
+    const saved = qpTheme || localStorage.getItem("benchline_theme");
     if (saved === "dark") {
       document.documentElement.setAttribute("data-theme", "dark");
     }
@@ -77,7 +78,9 @@
     const syncLabel = () => {
       const dark = document.documentElement.getAttribute("data-theme") === "dark";
       if (btn) {
-        btn.textContent = dark ? "☀" : "◐";
+        btn.innerHTML = dark
+          ? '<svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+          : '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
         btn.title = dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
       }
       syncThemeMarks();
@@ -385,8 +388,8 @@
       { type: "Manual PDF", title: "HC-DOC-04 · Manual de Referencia y Verificación", sub: "17 formatos exportables, 10 hojas Excel y pruebas automatizadas", href: "docs/manuals/04_Manual_Referencia_y_Verificacion.pdf" },
       { type: "Descarga", title: "HidroClimaStudio-Setup-1.0.1.exe", sub: "Instalador Windows / Portable .ZIP / macOS / Linux / pip install", href: "https://github.com/pperillav/HidroClima-Studio/releases/latest" },
       { type: "Descarga", title: "Slope-Setup-1.2.0.exe", sub: "Estabilidad de taludes 2D (Fredlund-Krahn GLE ACADS 1(a), FEM Darcy→LEM, SSRM) + Portable .ZIP", href: "https://github.com/benchlinelabs/Slope/releases/latest" },
-      { type: "Descarga", title: "Logs-Setup-1.2.0.exe", sub: "Exploración SPT/RQD, q_adm, licuación NSR-10 H.7 y puente AutoLISP/DXF + Portable .ZIP", href: "https://github.com/benchlinelabs/Logs/releases/latest" },
-      { type: "Descarga", title: "GeoLab-Setup-1.1.0.exe", sub: "Laboratorio suelos y pavimentos (USCS/AASHTO, Proctor, CBR, Mohr, Consolidación 1D) + Portable .ZIP", href: "https://github.com/benchlinelabs/GeoLab/releases/latest" }
+      { type: "Descarga", title: "Logs-Setup-1.3.0.exe", sub: "Plantillas gINT/Campo/Apique PDF+Excel, Órdenes de Ensayo (.georder), SPT y DXF/AutoLISP + Portable .ZIP", href: "https://github.com/benchlinelabs/Logs/releases/latest" },
+      { type: "Descarga", title: "GeoLab-Setup-1.2.0.exe", sub: "Formatos ISO 17025 / SGI INVIAS 2022 PDF+Excel, logos/fotos/firmas, Órdenes .georder y puente Slope + Portable .ZIP", href: "https://github.com/benchlinelabs/GeoLab/releases/latest" }
     ];
 
     const renderHits = (q) => {

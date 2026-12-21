@@ -490,15 +490,13 @@
           <div class="product-media" data-panel-group="logs">
             <div class="media-tabs">
               <button type="button" class="media-tab active" data-panel-tab="logs-cad">Trazo CAD 2D</button>
-              <button type="button" class="media-tab" data-panel-tab="logs-spt">SPT 3D</button>
-              <button type="button" class="media-tab" data-panel-tab="logs-apq">Apique 3D</button>
-              <button type="button" class="media-tab" data-panel-tab="logs-rqd">Rotatoria RQD</button>
+              <button type="button" class="media-tab" data-panel-tab="logs-shot">Sección 2D en Escritorio</button>
             </div>
 
             <div class="media-pane active" data-panel-pane="logs-cad">
               <div class="sim-panel">
                 <div class="sim-bar">
-                  <span>Trazo Vectorial CAD · Sección Estratigráfica A–A'</span>
+                  <span><i class="sim-live-dot" aria-hidden="true"></i>Trazo Vectorial CAD · Sección Estratigráfica A–A'</span>
                   <button type="button" class="sim-btn" id="replayCadBtn">Repetir trazo</button>
                 </div>
                 <div class="cad-svg-wrap">
@@ -544,84 +542,88 @@
               </div>
             </div>
 
-            <div class="media-pane" data-panel-pane="logs-spt">
-              <div class="sim-panel">
-                <div class="sim-bar">
-                  <span>Simulador Isométrico SPT (ASTM D1586)</span>
-                  <div class="sim-btn-row">
-                    <button type="button" class="sim-btn primary" id="portalSptBlow">Dar Golpe</button>
-                    <button type="button" class="sim-btn" id="portalSptAuto5">+5</button>
-                    <button type="button" class="sim-btn" id="portalSptSoilBtn">Arena media</button>
-                    <button type="button" class="sim-btn" id="portalSptReset">Reiniciar</button>
-                  </div>
-                </div>
-                <div class="sim-flex">
-                  <svg id="portalSptSimSvg" viewBox="0 0 245 245" width="100%" class="sim-svg"></svg>
-                  <div class="sim-metrics">
-                    <div class="metric-row active" id="pRow1"><span>Tramo 1 (asent.)</span><strong id="pSimN1">0</strong></div>
-                    <div class="metric-row" id="pRow2"><span>Tramo 2 (N2)</span><strong id="pSimN2">0</strong></div>
-                    <div class="metric-row" id="pRow3"><span>Tramo 3 (N3)</span><strong id="pSimN3">0</strong></div>
-                    <div class="metric-total">
-                      <div class="metric-kicker">N campo = N2 + N3</div>
-                      <div id="pSimNTotal" class="metric-big">0</div>
-                    </div>
-                  </div>
-                </div>
-                <div id="pSimMsg" class="sim-note">Toca el esquema o mantén pulsado "Dar Golpe" para hincar tramos y detectar rechazo R.</div>
+            <div class="media-pane" data-panel-pane="logs-shot">
+              <div class="media-shot-box">
+                <img src="assets/img/logs/logs_section_2d.png" alt="Logs v1.3.0 — Sección geológica 2D DXF y plantillas corporativas" loading="lazy" />
+                <div class="tour-caption">Logs v1.3.0 — Correlación multipozo sobre curvas DXF, plantillas PDF/Excel y exportación AutoLISP.</div>
               </div>
             </div>
+          </div>
+        </div>
 
-            <div class="media-pane" data-panel-pane="logs-apq">
-              <div class="sim-panel">
-                <div class="sim-bar">
-                  <span>Apique a Cielo Abierto (INV E-101-22)</span>
-                  <div class="sim-btn-row">
-                    <button type="button" class="sim-btn primary" id="apqDigBtn">Excavar +0.5 m</button>
-                    <button type="button" class="sim-btn" id="apqBlockBtn">Bloque</button>
-                    <button type="button" class="sim-btn" id="apqWaterBtn">NF</button>
-                    <button type="button" class="sim-btn" id="apqResetBtn">Reiniciar</button>
-                  </div>
-                </div>
-                <div class="sim-flex">
-                  <svg id="portalApiqueSvg" viewBox="0 0 225 195" width="100%" class="sim-svg"></svg>
-                  <div class="sim-metrics">
-                    <div class="metric-row active"><span>Excavación</span><strong id="apqDepthTxt">0.0 / 2.5 m</strong></div>
-                    <div class="metric-row"><span>Entibado</span><strong id="apqShoringTxt">No req.</strong></div>
-                    <div class="metric-row"><span>Muestras</span><strong id="apqSamplesTxt">0</strong></div>
-                    <div class="metric-total">
-                      <div class="metric-kicker">Horizonte expuesto</div>
-                      <div id="apqStratumTxt" class="metric-big">Superficie (0.0 m)</div>
-                    </div>
-                  </div>
-                </div>
-                <div id="apqMsg" class="sim-note">Pulsa "Excavar +0.5 m" para descender el apique, observar el entibado y tallar bloque inalterado.</div>
+        <!-- OPEN 3-COLUMN FIELD EXPLORATION SIMULATORS (DIRECTLY VISIBLE) -->
+        <div class="sim-strip-block">
+          <div class="sim-strip-head">
+            <span class="sim-strip-label">Métodos de Exploración Soportados · Esquemas Interactivos</span>
+            <span class="sim-strip-hint">Animación continua al desplazar — haz clic en cualquier control para probar manualmente</span>
+          </div>
+          <div class="sim-strip-grid">
+            <div class="sim-card sim-panel">
+              <div class="sim-bar">
+                <span>SPT · Penetración Estándar (ASTM D1586)</span>
               </div>
+              <svg id="portalSptSimSvg" viewBox="0 0 245 236" width="100%" class="sim-svg"></svg>
+              <div class="sim-btn-row">
+                <button type="button" class="sim-btn primary" id="portalSptBlow">Dar Golpe</button>
+                <button type="button" class="sim-btn" id="portalSptAuto5">+5</button>
+                <button type="button" class="sim-btn" id="portalSptSoilBtn">Arena media</button>
+                <button type="button" class="sim-btn" id="portalSptReset">Reiniciar</button>
+              </div>
+              <div class="sim-metrics">
+                <div class="metric-row active" id="pRow1"><span>Tramo 1 (asent.)</span><strong id="pSimN1">0</strong></div>
+                <div class="metric-row" id="pRow2"><span>Tramo 2 (N2)</span><strong id="pSimN2">0</strong></div>
+                <div class="metric-row" id="pRow3"><span>Tramo 3 (N3)</span><strong id="pSimN3">0</strong></div>
+                <div class="metric-total">
+                  <div class="metric-kicker">N campo = N2 + N3</div>
+                  <div id="pSimNTotal" class="metric-big">0</div>
+                </div>
+              </div>
+              <div id="pSimMsg" class="sim-note">Hincado en 3 tramos de 15 cm y detección de rechazo R.</div>
             </div>
 
-            <div class="media-pane" data-panel-pane="logs-rqd">
-              <div class="sim-panel">
-                <div class="sim-bar">
-                  <span>Perforación Rotatoria · TCR y RQD</span>
-                  <div class="sim-btn-row">
-                    <button type="button" class="sim-btn primary" id="rqdRunBtn">Correr 1.5 m</button>
-                    <button type="button" class="sim-btn" id="rqdFractBtn">Fracturada</button>
-                    <button type="button" class="sim-btn" id="rqdSoundBtn">Sana</button>
-                  </div>
-                </div>
-                <div class="sim-flex">
-                  <svg id="portalRqdSvg" viewBox="0 0 225 188" width="100%" class="sim-svg"></svg>
-                  <div class="sim-metrics">
-                    <div class="metric-row"><span>Corrida</span><strong>150 cm</strong></div>
-                    <div class="metric-row active"><span>TCR (%)</span><strong id="rqdTcrTxt">0 %</strong></div>
-                    <div class="metric-row active"><span>RQD ≥10cm</span><strong id="rqdValTxt">0 %</strong></div>
-                    <div class="metric-total">
-                      <div class="metric-kicker">Calidad de roca (Deere)</div>
-                      <div id="rqdClassTxt" class="metric-big">Listo para corrida</div>
-                    </div>
-                  </div>
-                </div>
-                <div id="rqdMsg" class="sim-note">Ejecuta una corrida de 1.50 m para clasificar fragmentos ≥ 10 cm según ASTM D6032.</div>
+            <div class="sim-card sim-panel">
+              <div class="sim-bar">
+                <span>Apique a Cielo Abierto (INV E-101-22)</span>
               </div>
+              <svg id="portalApiqueSvg" viewBox="0 0 225 195" width="100%" class="sim-svg"></svg>
+              <div class="sim-btn-row">
+                <button type="button" class="sim-btn primary" id="apqDigBtn">Excavar +0.5 m</button>
+                <button type="button" class="sim-btn" id="apqBlockBtn">Bloque</button>
+                <button type="button" class="sim-btn" id="apqWaterBtn">NF</button>
+                <button type="button" class="sim-btn" id="apqResetBtn">Reiniciar</button>
+              </div>
+              <div class="sim-metrics">
+                <div class="metric-row active"><span>Excavación</span><strong id="apqDepthTxt">1.5 / 2.5 m</strong></div>
+                <div class="metric-row"><span>Entibado</span><strong id="apqShoringTxt">Activo (≥1.5m)</strong></div>
+                <div class="metric-row"><span>Muestras</span><strong id="apqSamplesTxt">Alterada (M-1)</strong></div>
+                <div class="metric-total">
+                  <div class="metric-kicker">Horizonte expuesto</div>
+                  <div id="apqStratumTxt" class="metric-big">Limo residual (ML)</div>
+                </div>
+              </div>
+              <div id="apqMsg" class="sim-note">Excavación por horizontes, entibado y tallado de bloque inalterado.</div>
+            </div>
+
+            <div class="sim-card sim-panel">
+              <div class="sim-bar">
+                <span>Perforación Rotatoria · TCR y RQD</span>
+              </div>
+              <svg id="portalRqdSvg" viewBox="0 0 225 188" width="100%" class="sim-svg"></svg>
+              <div class="sim-btn-row">
+                <button type="button" class="sim-btn primary" id="rqdRunBtn">Correr 1.5 m</button>
+                <button type="button" class="sim-btn" id="rqdFractBtn">Fracturada</button>
+                <button type="button" class="sim-btn" id="rqdSoundBtn">Sana</button>
+              </div>
+              <div class="sim-metrics">
+                <div class="metric-row"><span>Corrida</span><strong>150 cm</strong></div>
+                <div class="metric-row active"><span>TCR (%)</span><strong id="rqdTcrTxt">0 %</strong></div>
+                <div class="metric-row active"><span>RQD ≥10cm</span><strong id="rqdValTxt">0 %</strong></div>
+                <div class="metric-total">
+                  <div class="metric-kicker">Calidad de roca (Deere)</div>
+                  <div id="rqdClassTxt" class="metric-big">Roca fracturada</div>
+                </div>
+              </div>
+              <div id="rqdMsg" class="sim-note">Clasificación automática de testigos ≥ 10 cm según ASTM D6032.</div>
             </div>
           </div>
         </div>
@@ -690,87 +692,105 @@
 
           <div class="product-media" data-panel-group="geolab">
             <div class="media-tabs">
-              <button type="button" class="media-tab active" data-panel-tab="gl-att">Casagrande 3D</button>
-              <button type="button" class="media-tab" data-panel-tab="gl-shr">Corte Directo 3D</button>
-              <button type="button" class="media-tab" data-panel-tab="gl-prc">Proctor &amp; CBR 3D</button>
+              <button type="button" class="media-tab active" data-panel-tab="gl-ui-cons">Consolidación 1D</button>
+              <button type="button" class="media-tab" data-panel-tab="gl-ui-prc">Proctor &amp; CBR</button>
+              <button type="button" class="media-tab" data-panel-tab="gl-ui-shr">Mohr-Coulomb &amp; Triaxial</button>
             </div>
 
-            <div class="media-pane active" data-panel-pane="gl-att">
-              <div class="sim-panel">
-                <div class="sim-bar">
-                  <span>Atterberg · Copa de Casagrande (INV E-125-22)</span>
-                  <div class="sim-btn-row">
-                    <button type="button" class="sim-btn primary" id="attDropBtn">Dar Golpe</button>
-                    <button type="button" class="sim-btn" id="attAutoBtn">Auto N=25</button>
-                    <button type="button" class="sim-btn" id="attSoilBtn">Suelo: CH</button>
-                  </div>
-                </div>
-                <div class="sim-flex">
-                  <svg id="portalAtterbergSvg" viewBox="0 0 215 185" width="100%" class="sim-svg"></svg>
-                  <div class="sim-metrics">
-                    <div class="metric-row active"><span>Golpes (N)</span><strong id="attBlowsTxt">0 / 25</strong></div>
-                    <div class="metric-row"><span>LL / LP (%)</span><strong id="attLimitsTxt">68 / 27</strong></div>
-                    <div class="metric-row"><span>Índice IP (%)</span><strong id="attIpTxt">41 %</strong></div>
-                    <div class="metric-total">
-                      <div class="metric-kicker">Carta de Plasticidad</div>
-                      <div id="attUscsTxt" class="metric-big">CH · Arcilla alta plasticidad</div>
-                    </div>
-                  </div>
-                </div>
-                <div id="attMsg" class="sim-note">Pulsa o mantén para girar la manivela hasta cerrar 13 mm en N = 25.</div>
+            <div class="media-pane active" data-panel-pane="gl-ui-cons">
+              <div class="media-shot-box">
+                <img src="assets/img/geolab/geolab_cons.png" alt="GeoLab v1.2.0 — Consolidación 1D, Casagrande y Terzaghi" loading="lazy" />
+                <div class="tour-caption">GeoLab v1.2.0 — Consolidación 1D (INV E-151-22), esfuerzo de preconsolidación Casagrande y asentamiento Terzaghi.</div>
               </div>
             </div>
 
-            <div class="media-pane" data-panel-pane="gl-shr">
-              <div class="sim-panel">
-                <div class="sim-bar">
-                  <span>Corte Directo · Mohr-Coulomb (INV E-154-22)</span>
-                  <div class="sim-btn-row">
-                    <button type="button" class="sim-btn primary" id="shrRunBtn">Cizallar</button>
-                    <button type="button" class="sim-btn" id="shrSigmaBtn">σₙ: 100 kPa</button>
-                    <button type="button" class="sim-btn" id="shrResetBtn">Reiniciar</button>
-                  </div>
-                </div>
-                <div class="sim-flex">
-                  <svg id="portalShearSvg" viewBox="0 0 215 185" width="100%" class="sim-svg"></svg>
-                  <div class="sim-metrics">
-                    <div class="metric-row active"><span>Carga normal</span><strong id="shrSigmaTxt">100 kPa</strong></div>
-                    <div class="metric-row"><span>Pico τ</span><strong id="shrTauTxt">—</strong></div>
-                    <div class="metric-row"><span>Ensayos σₙ</span><strong id="shrCountTxt">0 / 3</strong></div>
-                    <div class="metric-total">
-                      <div class="metric-kicker">Parámetros efectivos</div>
-                      <div id="shrPhiTxt" class="metric-big">Cizalla ≥ 2 cargas σₙ</div>
-                    </div>
-                  </div>
-                </div>
-                <div id="shrMsg" class="sim-note">Alterna σₙ (50 / 100 / 200 kPa) y pulsa "Cizallar" para ajustar la envolvente c' y φ'.</div>
+            <div class="media-pane" data-panel-pane="gl-ui-prc">
+              <div class="media-shot-box">
+                <img src="assets/img/geolab/geolab_proctor.png" alt="GeoLab v1.2.0 — Curva Proctor, ZAV y CBR" loading="lazy" />
+                <div class="tour-caption">GeoLab v1.2.0 — Compactación Proctor, curva de Cero Vacíos (ZAV), CBR 95%/98% y Módulo Resiliente Mr.</div>
               </div>
             </div>
 
-            <div class="media-pane" data-panel-pane="gl-prc">
-              <div class="sim-panel">
-                <div class="sim-bar">
-                  <span>Compactación Proctor &amp; CBR (INV E-141 / 148-22)</span>
-                  <div class="sim-btn-row">
-                    <button type="button" class="sim-btn primary" id="prcCompactBtn">Compactar</button>
-                    <button type="button" class="sim-btn" id="prcAutoBtn">Curva 5 pts</button>
-                    <button type="button" class="sim-btn" id="prcResetBtn">Reiniciar</button>
-                  </div>
-                </div>
-                <div class="sim-flex">
-                  <svg id="portalProctorSvg" viewBox="0 0 215 185" width="100%" class="sim-svg"></svg>
-                  <div class="sim-metrics">
-                    <div class="metric-row active"><span>Puntos ensayo</span><strong id="prcPtsTxt">2 / 5</strong></div>
-                    <div class="metric-row"><span>γd máx</span><strong id="prcOptTxt">Compactando…</strong></div>
-                    <div class="metric-row"><span>Humedad w</span><strong id="prcWoptTxt">12.0 %</strong></div>
-                    <div class="metric-total">
-                      <div class="metric-kicker">Soporte subrasante</div>
-                      <div id="prcCbrTxt" class="metric-big">Compacta ≥ 4 puntos</div>
-                    </div>
-                  </div>
-                </div>
-                <div id="prcMsg" class="sim-note">Pulsa "Compactar" para agregar humedades y ajustar γd máx, w óptima y CBR al 95 %.</div>
+            <div class="media-pane" data-panel-pane="gl-ui-shr">
+              <div class="media-shot-box">
+                <img src="assets/img/geolab/geolab_shear.png" alt="GeoLab v1.2.0 — Corte Directo y Círculos de Mohr Triaxial" loading="lazy" />
+                <div class="tour-caption">GeoLab v1.2.0 — Envolvente efectiva Mohr-Coulomb (c', φ', R²) y Círculos de Mohr CU/CD exportables a Slope.</div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OPEN 3-COLUMN LAB TEST SIMULATORS (DIRECTLY VISIBLE) -->
+        <div class="sim-strip-block">
+          <div class="sim-strip-head">
+            <span class="sim-strip-label">Ensayos de Laboratorio · Esquemas Interactivos (INVIAS 2022)</span>
+            <span class="sim-strip-hint">Animación continua al desplazar — haz clic en cualquier control para probar manualmente</span>
+          </div>
+          <div class="sim-strip-grid">
+            <div class="sim-card sim-panel">
+              <div class="sim-bar">
+                <span>Atterberg · Casagrande (INV E-125-22)</span>
+              </div>
+              <svg id="portalAtterbergSvg" viewBox="0 0 215 185" width="100%" class="sim-svg"></svg>
+              <div class="sim-btn-row">
+                <button type="button" class="sim-btn primary" id="attDropBtn">Dar Golpe</button>
+                <button type="button" class="sim-btn" id="attAutoBtn">Auto N=25</button>
+                <button type="button" class="sim-btn" id="attSoilBtn">Suelo: CH</button>
+              </div>
+              <div class="sim-metrics">
+                <div class="metric-row active"><span>Golpes (N)</span><strong id="attBlowsTxt">15 / 25</strong></div>
+                <div class="metric-row"><span>LL / LP (%)</span><strong id="attLimitsTxt">68 / 27</strong></div>
+                <div class="metric-row"><span>Índice IP (%)</span><strong id="attIpTxt">41 %</strong></div>
+                <div class="metric-total">
+                  <div class="metric-kicker">Carta de Plasticidad</div>
+                  <div id="attUscsTxt" class="metric-big">CH · Arcilla alta plasticidad</div>
+                </div>
+              </div>
+              <div id="attMsg" class="sim-note">Cierre de ranura a 13 mm en N = 25 y ubicación automática en USCS.</div>
+            </div>
+
+            <div class="sim-card sim-panel">
+              <div class="sim-bar">
+                <span>Corte Directo · Mohr-Coulomb (INV E-154-22)</span>
+              </div>
+              <svg id="portalShearSvg" viewBox="0 0 215 185" width="100%" class="sim-svg"></svg>
+              <div class="sim-btn-row">
+                <button type="button" class="sim-btn primary" id="shrRunBtn">Cizallar</button>
+                <button type="button" class="sim-btn" id="shrSigmaBtn">σₙ: 100 kPa</button>
+                <button type="button" class="sim-btn" id="shrResetBtn">Reiniciar</button>
+              </div>
+              <div class="sim-metrics">
+                <div class="metric-row active"><span>Carga normal</span><strong id="shrSigmaTxt">100 kPa</strong></div>
+                <div class="metric-row"><span>Pico τ</span><strong id="shrTauTxt">—</strong></div>
+                <div class="metric-row"><span>Ensayos σₙ</span><strong id="shrCountTxt">2 / 3</strong></div>
+                <div class="metric-total">
+                  <div class="metric-kicker">Parámetros efectivos</div>
+                  <div id="shrPhiTxt" class="metric-big">c' = 18.0 kPa · φ' = 29.0°</div>
+                </div>
+              </div>
+              <div id="shrMsg" class="sim-note">Ajuste de envolvente τ = c' + σₙ·tan(φ') con 3 esfuerzos normales.</div>
+            </div>
+
+            <div class="sim-card sim-panel">
+              <div class="sim-bar">
+                <span>Compactación Proctor &amp; CBR (INV E-141/148-22)</span>
+              </div>
+              <svg id="portalProctorSvg" viewBox="0 0 215 185" width="100%" class="sim-svg"></svg>
+              <div class="sim-btn-row">
+                <button type="button" class="sim-btn primary" id="prcCompactBtn">Compactar</button>
+                <button type="button" class="sim-btn" id="prcAutoBtn">Curva 5 pts</button>
+                <button type="button" class="sim-btn" id="prcResetBtn">Reiniciar</button>
+              </div>
+              <div class="sim-metrics">
+                <div class="metric-row active"><span>Puntos ensayo</span><strong id="prcPtsTxt">3 / 5</strong></div>
+                <div class="metric-row"><span>γd máx</span><strong id="prcOptTxt">20.38 kN/m³</strong></div>
+                <div class="metric-row"><span>Humedad w</span><strong id="prcWoptTxt">14.5 %</strong></div>
+                <div class="metric-total">
+                  <div class="metric-kicker">Soporte subrasante</div>
+                  <div id="prcCbrTxt" class="metric-big">CBR 95% = 42.5 % · Mr = 212 MPa</div>
+                </div>
+              </div>
+              <div id="prcMsg" class="sim-note">Curva de compactación frente a Cero Vacíos (ZAV) y soporte CBR.</div>
             </div>
           </div>
         </div>

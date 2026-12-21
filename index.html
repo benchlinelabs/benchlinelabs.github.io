@@ -91,7 +91,7 @@
               Ingeniería de escritorio verificable. <em>De la lluvia al talud.</em>
             </h1>
             <p class="hero-lead">
-              Cuatro aplicaciones de escritorio abiertas e interoperables para <strong>hidrología IDF y pavimentos</strong>, <strong>exploración gINT/SPT y CAD</strong>, <strong>laboratorio ISO 17025 / INVIAS 2022</strong> y <strong>estabilidad de taludes GLE/FEM</strong> — compiladas para Windows (Setup y Portable .ZIP), macOS, Linux y Python.
+              Cuatro aplicaciones de escritorio independientes de código abierto para <strong>hidrología IDF y pavimentos</strong>, <strong>exploración gINT/SPT y CAD</strong>, <strong>laboratorio ISO 17025 / INVIAS 2022</strong> y <strong>estabilidad de taludes GLE/FEM</strong> — úsalas por separado según tu análisis o intercambia archivos abiertos cuando el proyecto lo requiera.
             </p>
             <div class="hero-actions">
               <a href="#hidroclima" class="btn-hero-primary">
@@ -182,38 +182,50 @@
       </div>
     </section>
 
-    <!-- CONNECTED INTEROPERABILITY PIPELINE -->
+    <!-- MODULAR STANDALONE APPLICATIONS BY DISCIPLINE -->
     <section id="interoperabilidad" class="band band-alt pipeline-band">
       <div class="container">
         <div class="sec-head">
-          <div class="kicker-sm">Interoperabilidad Nativa</div>
-          <h2>Un flujo técnico trazable de principio a fin</h2>
-          <p>Cada aplicación entrega formatos editables de consultoría y transfiere datos validados a la etapa siguiente sin re-digitar registros ni perder trazabilidad.</p>
+          <div class="kicker-sm">Aplicaciones Independientes por Disciplina</div>
+          <h2>Usa solo el software que requiere tu análisis</h2>
+          <p>Cada herramienta funciona de forma completamente autónoma en escritorio sin depender de las demás. Si tu proyecto abarca varias disciplinas, también comparten formatos abiertos para evitar re-digitar datos.</p>
         </div>
         <div class="pipeline-grid">
           <a href="#hidroclima" class="pipe-node" style="--node-color:#1b5e8a;">
-            <span class="pipe-step">FASE 01 · CLIMA Y LLUVIAS</span>
-            <h3>HidroClima Studio</h3>
-            <p>Series IDEAM/ERA5, curvas IDF INVIAS/RAS, umbrales detonantes SGC R3–R15 y temperatura TMAP.</p>
-            <div class="pipe-contract"><span>.hclim</span><span>IDF · R3–R15</span><span>SWMM / MEPDG</span></div>
+            <span class="pipe-step">HIDROLOGÍA Y CLIMA</span>
+            <div class="pipe-head">
+              <img src="assets/img/hidroclima-mark.svg" data-light-src="assets/img/hidroclima-mark.svg" data-dark-src="assets/img/hidroclima-mark-dark.svg" alt="" width="20" height="20" />
+              <h3>HidroClima Studio</h3>
+            </div>
+            <p>Análisis autónomo de series IDEAM/ERA5, curvas IDF INVIAS/RAS, balance FAO-56, umbrales SGC R3–R15 y temperatura TMAP.</p>
+            <div class="pipe-contract"><span>Autónomo</span><span>PDF / Word / XLSX</span><span>SWMM / MEPDG</span></div>
           </a>
           <a href="#logs" class="pipe-node" style="--node-color:#0e4d42;">
-            <span class="pipe-step">FASE 02 · EXPLORACIÓN</span>
-            <h3>Logs v1.3.0</h3>
-            <p>Registros gINT 17×11, Campo y Apique en PDF/Excel, SPT/RQD, secciones DXF y Órdenes de Ensayo.</p>
-            <div class="pipe-contract"><span>.georder → GeoLab</span><span>.glogs → Slope</span><span>DXF / LSP</span></div>
+            <span class="pipe-step">EXPLORACIÓN GEOTÉCNICA</span>
+            <div class="pipe-head">
+              <img src="assets/img/logs-mark.svg" data-light-src="assets/img/logs-mark.svg" data-dark-src="assets/img/logs-mark-dark.svg" alt="" width="20" height="20" />
+              <h3>Logs v1.3.0</h3>
+            </div>
+            <p>Registros gINT 17×11, Campo y Apique en PDF/Excel, corrección SPT/RQD, secciones CAD/DXF y Órdenes de Ensayo.</p>
+            <div class="pipe-contract"><span>Autónomo</span><span>PDF / XLSX / DXF</span><span>Puente .georder / .glogs</span></div>
           </a>
           <a href="#geolab" class="pipe-node" style="--node-color:#284b7a;">
-            <span class="pipe-step">FASE 03 · LABORATORIO</span>
-            <h3>GeoLab v1.2.0</h3>
-            <p>Importa órdenes <code>.georder</code>, procesa ensayos INVIAS 2022 y emite informes ISO 17025 / SGI con fotos y firmas.</p>
-            <div class="pipe-contract"><span>material.json → Slope</span><span>ISO 17025 PDF</span><span>XLSX 5 hojas</span></div>
+            <span class="pipe-step">LABORATORIO DE SUELOS</span>
+            <div class="pipe-head">
+              <img src="assets/img/geolab-mark.svg" data-light-src="assets/img/geolab-mark.svg" data-dark-src="assets/img/geolab-mark-dark.svg" alt="" width="20" height="20" />
+              <h3>GeoLab v1.2.0</h3>
+            </div>
+            <p>Procesa ensayos INVIAS 2022 / ASTM desde cero o desde órdenes <code>.georder</code> y emite informes ISO 17025 / SGI con fotos y firmas.</p>
+            <div class="pipe-contract"><span>Autónomo</span><span>ISO 17025 PDF</span><span>XLSX 5 hojas</span></div>
           </a>
           <a href="#slope" class="pipe-node" style="--node-color:#9a3d1d;">
-            <span class="pipe-step">FASE 04 · ESTABILIDAD</span>
-            <h3>Slope v1.2.0</h3>
-            <p>Importa estratigrafía <code>.glogs</code> y parámetros GeoLab para correr GLE, filtración FEM Darcy y SSRM.</p>
-            <div class="pipe-contract"><span>PDF 240 DPI</span><span>DXF / SLOPEDRAW</span><span>NSR-10 H.2.4</span></div>
+            <span class="pipe-step">ESTABILIDAD DE TALUDES</span>
+            <div class="pipe-head">
+              <img src="assets/img/slope-mark.svg" data-light-src="assets/img/slope-mark.svg" data-dark-src="assets/img/slope-mark-dark.svg" alt="" width="20" height="20" />
+              <h3>Slope v1.2.0</h3>
+            </div>
+            <p>Modela geometrías y materiales propios o importados (DXF / <code>.glogs</code>) con 7 métodos GLE, filtración FEM Darcy y SSRM.</p>
+            <div class="pipe-contract"><span>Autónomo</span><span>PDF 240 DPI</span><span>DXF / SLOPEDRAW</span></div>
           </a>
         </div>
       </div>

@@ -601,29 +601,36 @@ code {
   background: currentColor;
 }
 
-/* ========================= CONNECTED ENGINEERING PIPELINE ========================= */
+/* ========================= INDEPENDENT MODULAR APPLICATIONS GRID ========================= */
 .pipeline-band { padding: 54px 0; }
 
 .pipeline-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--border-strong);
-  border-left: 1px solid var(--border-strong);
-  background: var(--surface);
+  gap: 14px;
 }
 
 .pipe-node {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
   padding: 20px 18px 18px;
-  border-right: 1px solid var(--border-strong);
-  border-bottom: 1px solid var(--border-strong);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
   border-top: 2px solid var(--node-color, var(--primary));
-  transition: background 0.14s ease;
+  border-radius: var(--radius);
+  transition: border-color 0.14s ease, background 0.14s ease;
 }
 
-.pipe-node:hover { background: var(--surface-alt); }
+.pipe-node:hover { border-color: var(--node-color, var(--primary)); background: var(--surface-alt); }
+
+.pipe-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pipe-head img { width: 20px; height: 20px; flex-shrink: 0; }
 
 .pipe-step {
   font-family: var(--font-mono);

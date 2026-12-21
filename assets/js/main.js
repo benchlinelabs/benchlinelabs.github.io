@@ -1,38 +1,50 @@
-/* Benchline Portal — Interactividad, Tabs de Producto, Búsqueda Ctrl+K, Galería y Tema */
+/* Benchline Portal — Interactividad, ScrollSpy, Tabs, QA Filter, Citas, Búsqueda Ctrl+K y Tema */
 (function () {
   "use strict";
 
   const SHOWCASE_VIEWS = {
     gis: {
       src: "assets/img/hidroclima/ui_gis_light.png",
+      chrome: "benchline://hidroclima-studio/v1.0.1 — GIS & Red Nacional",
       title: "HidroClima Studio · Mapa GIS y red nacional sobre Bogotá D.C.",
       caption: "HidroClima Studio v1.0.1 — Catálogo nacional de 8.973 estaciones, corredor KML/KMZ, curvas IDF, balance FAO-56 y TMAP."
     },
     slope_lem: {
-      src: "assets/img/slope/slope_anchored.png",
-      title: "Slope v1.2.0 · Equilibrio Límite GLE, Mapa de Centros FS y Anclajes",
-      caption: "Slope v1.2.0 — Solver Fredlund-Krahn GLE validado con ACADS 1(a), mapa de centros FS, anclajes postensados y auditoría NSR-10 H.2.4."
+      src: "assets/img/slope/slope_lem.png",
+      chrome: "benchline://slope/v1.2.0 — Fredlund-Krahn GLE & Safety Map",
+      title: "Slope v1.2.0 · Equilibrio Límite GLE, Mapa de Centros FS y Cuerpo Libre",
+      caption: "Slope v1.2.0 — Solver Fredlund-Krahn GLE validado con ACADS 1(a), mapa de centros FS y diagrama de cuerpo libre por dovela."
     },
     slope_fem: {
       src: "assets/img/slope/slope_fem.png",
+      chrome: "benchline://slope/v1.2.0 — FEM Darcy & SSRM",
       title: "Slope v1.2.0 · Malla FEM P1 (Filtración Darcy acoplada y SSRM)",
       caption: "Slope v1.2.0 — Malla triangular FEM P1 para presiones de poro Darcy acoplables a LEM y reducción de resistencia SSRM."
     },
     logs_sec: {
       src: "assets/img/logs/logs_section_2d.png",
+      chrome: "benchline://logs/v1.2.0 — Sección Geológica 2D DXF",
       title: "Logs v1.2.0 · Sección Geológica 2D CAD DXF y Puente AutoLISP",
       caption: "Logs v1.2.0 — Perfil topográfico desde curvas DXF, corrección SPT/q_adm/NSR-10 y exportación editable .DXF / AutoLISP (.LSP)."
     },
     geolab: {
-      src: "assets/img/geolab/geolab_grad.png",
-      title: "GeoLab v1.1.0 · Laboratorio de Suelos, Pavimentos y Puente a Slope",
-      caption: "GeoLab v1.1.0 — Granulometría, Atterberg (USCS/AASHTO M 145), Proctor + ZAV + CBR/Mr, Mohr-Coulomb y Consolidación 1D Terzaghi."
+      src: "assets/img/geolab/geolab_cons.png",
+      chrome: "benchline://geolab/v1.1.0 — Consolidación 1D & Terzaghi",
+      title: "GeoLab v1.1.0 · Laboratorio de Suelos, Consolidación Terzaghi y Puente a Slope",
+      caption: "GeoLab v1.1.0 — USCS/AASHTO M 145, Proctor/CBR, Mohr-Coulomb y Consolidación 1D con asentamiento Terzaghi (ΔH y t90)."
     },
     dark: {
       src: "assets/img/geolab/geolab_dark.png",
+      chrome: "benchline://suite/dark-mode — Consola Técnica Oscura",
       title: "Suite Benchline · Modo Oscuro Estructural para Trabajo Prolongado",
       caption: "Interfaz técnica coherente en modo claro y oscuro en HidroClima Studio, Slope, Logs y GeoLab."
     }
+  };
+
+  const CITATIONS = {
+    text: "Benchline — Civil, Hydrology & Geosciences Software (2026).\nHidroClima Studio v1.0.1 · Slope v1.2.0 · Logs v1.2.0 · GeoLab v1.1.0.\nLicencia MIT · https://benchlinelabs.github.io/",
+    apa: "Benchline Labs. (2026). Benchline Open Engineering Suite: HidroClima Studio (v1.0.1), Slope (v1.2.0), Logs (v1.2.0) & GeoLab (v1.1.0) [Software de escritorio]. Licencia MIT. https://benchlinelabs.github.io/",
+    bib: "@software{benchline2026,\n  author = {{Benchline Labs}},\n  title = {Benchline: Open-Source Civil, Hydrology \\& Geotechnical Desktop Suite},\n  year = {2026},\n  version = {2026.1},\n  license = {MIT},\n  url = {https://benchlinelabs.github.io/}\n}"
   };
 
   let allApps = [];
@@ -95,10 +107,33 @@
     });
   }
 
+  function initScrollSpy() {
+    const navLinks = Array.from(document.querySelectorAll(".header-nav a[href^='#']"));
+    const sections = navLinks
+      .map((a) => ({ a, sec: document.querySelector(a.getAttribute("href")) }))
+      .filter((x) => x.sec);
+    if (!sections.length || !("IntersectionObserver" in window)) return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navLinks.forEach((l) => l.classList.remove("active"));
+            const hit = sections.find((s) => s.sec === entry.target);
+            if (hit) hit.a.classList.add("active");
+          }
+        });
+      },
+      { rootMargin: "-25% 0px -65% 0px" }
+    );
+    sections.forEach((s) => obs.observe(s.sec));
+  }
+
   function initShowcaseSwitcher() {
     const btns = document.querySelectorAll("[data-showcase-key]");
     const img = el("heroShowcaseImg");
     const cap = el("heroShowcaseCaption");
+    const chrome = el("heroChromeLabel");
     const stage = el("heroShowcaseStage");
     if (!btns.length || !img || !cap) return;
 
@@ -112,6 +147,7 @@
         img.src = view.src;
         img.alt = view.title;
         cap.textContent = view.caption;
+        if (chrome) chrome.textContent = view.chrome;
       });
     });
 
@@ -140,6 +176,45 @@
         });
       });
     });
+  }
+
+  function initQaFilters() {
+    const btns = document.querySelectorAll("[data-qa-filter]");
+    const rows = document.querySelectorAll("#qaTable tbody tr[data-qa-app]");
+    if (!btns.length || !rows.length) return;
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-qa-filter") || "all";
+        btns.forEach((b) => b.classList.toggle("active", b === btn));
+        rows.forEach((tr) => {
+          const show = target === "all" || tr.getAttribute("data-qa-app") === target;
+          tr.style.display = show ? "" : "none";
+        });
+      });
+    });
+  }
+
+  function initCitations() {
+    const box = el("citationBox");
+    const copyBtn = el("copyCitationBtn");
+    const tabs = document.querySelectorAll("[data-cite-fmt]");
+    if (!box || !tabs.length) return;
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const fmt = tab.getAttribute("data-cite-fmt") || "text";
+        tabs.forEach((t) => t.classList.toggle("active", t === tab));
+        box.textContent = CITATIONS[fmt] || CITATIONS.text;
+      });
+    });
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        copyText(box.textContent || "").then(() => {
+          const prev = copyBtn.textContent;
+          copyBtn.textContent = "✓ Cita copiada";
+          setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+        });
+      });
+    }
   }
 
   function initLightbox() {
@@ -270,7 +345,7 @@
                   <strong>${escapeHtml(d.label)}</strong>
                   <small>${escapeHtml(d.meta)}</small>
                 </div>
-                <span class="dl-badge secondary">Abrir ↗</span>
+                <span class="dl-badge">Abrir ↗</span>
               </a>
             `).join("")}
           </div>
@@ -481,33 +556,49 @@
     document.body.removeChild(ta);
   }
 
-  function initCopyPipButtons() {
+  function initCopyButtons() {
     document.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-copy-pip]");
-      if (!btn) return;
-      const cmd = btn.getAttribute("data-copy-pip") || "";
-      if (!cmd) return;
-      copyText(cmd).then(() => {
-        const sub = btn.querySelector(".dl-card-sub");
-        const prev = sub ? sub.textContent : "";
-        btn.classList.add("copied");
-        if (sub) sub.textContent = "¡Copiado al portapapeles!";
-        clearTimeout(btn._copyTid);
-        btn._copyTid = setTimeout(() => {
-          btn.classList.remove("copied");
-          if (sub) sub.textContent = prev;
-        }, 1800);
-      });
+      const pipBtn = e.target.closest("[data-copy-pip]");
+      if (pipBtn) {
+        const cmd = pipBtn.getAttribute("data-copy-pip") || "";
+        if (!cmd) return;
+        copyText(cmd).then(() => {
+          const sub = pipBtn.querySelector(".dl-card-sub");
+          const prev = sub ? sub.textContent : "";
+          pipBtn.classList.add("copied");
+          if (sub) sub.textContent = "✓ Copiado al portapapeles";
+          clearTimeout(pipBtn._copyTid);
+          pipBtn._copyTid = setTimeout(() => {
+            pipBtn.classList.remove("copied");
+            if (sub) sub.textContent = prev;
+          }, 1800);
+        });
+        return;
+      }
+
+      const txtBtn = e.target.closest("[data-copy-text]");
+      if (txtBtn) {
+        const txt = txtBtn.getAttribute("data-copy-text") || "";
+        if (!txt) return;
+        copyText(txt).then(() => {
+          const prev = txtBtn.textContent;
+          txtBtn.textContent = "✓ Copiado";
+          setTimeout(() => { txtBtn.textContent = prev; }, 1600);
+        });
+      }
     });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initMobileNav();
+    initScrollSpy();
     initShowcaseSwitcher();
     initProductPanelTabs();
+    initQaFilters();
+    initCitations();
     initLightbox();
-    initCopyPipButtons();
+    initCopyButtons();
     initFiltersAndModals();
     initSearchPalette();
     initCadDemo();

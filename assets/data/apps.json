@@ -80,7 +80,7 @@
   {
     "id": "slope",
     "name": "Slope",
-    "version": "v1.2.0",
+    "version": "v1.3.0",
     "icon": "assets/img/slope-mark.svg",
     "domain": "Geotecnia y Estabilidad de Taludes",
     "category": "geotecnia",
@@ -90,36 +90,36 @@
     "license": "MIT · Código Abierto",
     "platform": "Windows 10/11 · macOS · Linux · Python pip",
     "pip_cmd": "pip install git+https://github.com/benchlinelabs/Slope.git",
-    "short": "Suite de escritorio para estabilidad de taludes 2D bajo una sola definición geométrica: Equilibrio Límite (7 métodos + no circular), filtración FEM Darcy acoplada a LEM, FEM SSRM, anclajes activos, sísmica Newmark y confiabilidad Monte Carlo.",
-    "tags": ["7 Métodos LEM", "FEM Darcy → LEM", "FEM SSRM", "Anclajes & .GLOGS"],
+    "short": "Suite de escritorio para estabilidad de taludes 2D bajo una sola definición geométrica: Equilibrio Límite (7 métodos + no circular), filtración FEM Darcy acoplada a LEM, FEM SSRM, anclajes activos, sísmica Newmark, Monte Carlo y 3 plantillas corporativas de memoria NSR-10.",
+    "tags": ["7 Métodos GLE", "FEM Darcy & SSRM", "Memorias NSR-10", "Anclajes & .GLOGS"],
     "features": [
-      "Edición tabular interactiva (terreno, nivel freático, falla no circular, anclajes activos y estratos Mohr-Coulomb / Hoek-Brown 2002) sin JSON crudo, más 4 casos de referencia incluyendo ACADS 1(a).",
-      "7 métodos de Equilibrio Límite 2D con formulación rigurosa Fredlund-Krahn GLE (ACADS 1(a)), Mapa de Centros FS, diagrama interactivo de cuerpo libre por dovela (W, N', U, τ) y chequeo NSR-10 H.2.4 Permanente y Construcción.",
-      "Malla triangular FEM P1 conforme al talud: filtración Darcy u(x, z) acoplable directamente al cálculo LEM y Reducción de Resistencia FEM SSRM (SRF y banda cortante plástica con escalas y ejes).",
-      "Módulos avanzados 2×2: sísmica Newmark (ky y Dn Ambraseys-Menu), confiabilidad Monte Carlo + varianza Taylor FOSM, Tornado, curvas duales kh/ru, Modo Diseño y Retroanálisis.",
-      "Puente bidireccional con Logs (.glogs), GeoLab (materiales JSON) y AutoCAD (.DXF con capa SLOPE-ANCLAJES, AutoLISP SLOPEDRAW, PDF 240 DPI y Excel formulado)."
+      "Edición tabular interactiva (terreno, nivel freático, falla no circular, anclajes activos y estratos Mohr-Coulomb / Hoek-Brown 2002) con 6 menús de escritorio y 4 casos de referencia incluyendo ACADS 1(a).",
+      "7 métodos de Equilibrio Límite 2D con formulación rigurosa Fredlund-Krahn GLE (ACADS 1(a)), Mapa de Centros FS, diagrama interactivo de cuerpo libre por dovela (W, N', U, τ) y chequeo NSR-10 H.2.4.",
+      "Tres plantillas corporativas seleccionables en PDF y Excel formulado (Memoria NSR-10, Informe SGI Vial INVIAS y Ficha Ejecutiva 1 pág.) con logos duales, 3 firmas PNG y sección estratigráfica sombreada 240 DPI.",
+      "Malla triangular FEM P1 conforme al talud: filtración Darcy u(x, z) acoplable a LEM y Reducción de Resistencia FEM SSRM (SRF y banda cortante plástica), más Newmark, Monte Carlo y Tornado.",
+      "Puente bidireccional con Logs (.glogs), GeoLab (materiales JSON) y AutoCAD (.DXF con capa SLOPE-ANCLAJES y AutoLISP SLOPEDRAW)."
     ],
     "standards": ["ACADS 1(a) GLE Benchmark", "NSR-10 Título H (H.2.4)", "Manual de Estabilidad de Taludes INVIAS", "Guías SGC Movimientos en Masa", "Griffiths & Lane FEM SSRM"],
     "downloads": [
       {
-        "label": "Instalador Windows (Setup 1.2.0)",
-        "meta": "Slope-Setup-1.2.0.exe · Asistente clásico por usuario",
-        "url": "https://github.com/benchlinelabs/Slope/releases/latest/download/Slope-Setup-1.2.0.exe"
+        "label": "Instalador Windows (Setup 1.3.0)",
+        "meta": "Slope-Setup-1.3.0.exe · Asistente clásico por usuario",
+        "url": "https://github.com/benchlinelabs/Slope/releases/latest/download/Slope-Setup-1.3.0.exe"
       },
       {
         "label": "Versión Portable Windows (.zip)",
-        "meta": "Slope-1.2.0-Windows-Portable.zip · Sin instalación (USB / local)",
-        "url": "https://github.com/benchlinelabs/Slope/releases/latest/download/Slope-1.2.0-Windows-Portable.zip"
+        "meta": "Slope-1.3.0-Windows-Portable.zip · Sin instalación (USB / local)",
+        "url": "https://github.com/benchlinelabs/Slope/releases/latest/download/Slope-1.3.0-Windows-Portable.zip"
       },
       {
         "label": "macOS (.dmg / .zip) & Linux (.tar.gz)",
-        "meta": "Slope-1.2.0-macOS.dmg · Slope-1.2.0-Linux-x64.tar.gz",
+        "meta": "Slope-1.3.0-macOS.dmg · Slope-1.3.0-Linux-x64.tar.gz",
         "url": "https://github.com/benchlinelabs/Slope/releases/latest"
       },
       {
         "label": "Paquete Python (.whl / pip install)",
         "meta": "geoslope-studio · pip install git+https://github.com/benchlinelabs/Slope.git",
-        "url": "https://github.com/benchlinelabs/Slope/releases/latest/download/geoslope_studio-1.2.0-py3-none-any.whl"
+        "url": "https://github.com/benchlinelabs/Slope/releases/latest/download/geoslope_studio-1.3.0-py3-none-any.whl"
       },
       {
         "label": "Código Fuente en GitHub",
@@ -131,7 +131,7 @@
   {
     "id": "logs",
     "name": "Logs",
-    "version": "v1.3.0",
+    "version": "v1.4.0",
     "icon": "assets/img/logs-mark.svg",
     "domain": "Geología e Investigación del Subsuelo",
     "category": "geologia",
@@ -141,25 +141,25 @@
     "license": "MIT · Código Abierto",
     "platform": "Windows 10/11 · macOS · Linux · Python pip",
     "pip_cmd": "pip install git+https://github.com/benchlinelabs/Logs.git",
-    "short": "Software de escritorio offline para exploración geotécnica integral — sondeos en suelo y roca (TCR/RQD), ensayos in-situ (SPT), apiques y calicatas — con 3 plantillas seleccionables en PDF y Excel, logos/firmas, Órdenes de Ensayo (.georder) y secciones CAD en AutoCAD/Civil 3D.",
-    "tags": ["Sondeos Suelo/Roca", "Plantillas PDF / Excel", "Apiques & Ensayos In-Situ", "Órdenes & CAD DXF"],
+    "short": "Software de escritorio offline para exploración geotécnica integral — sondeos suelo/roca (TCR/RQD), ensayos in-situ (SPT, CPTu, Veleta FVT, DCP, Lefranc/Lugeon, PMT, Is50), piezómetros y apiques — con 4 plantillas estilo gINT, vista previa en vivo (Vectorial + PDF), Órdenes de Ensayo y secciones CAD.",
+    "tags": ["4 Plantillas gINT + Preview", "Piezómetros Casagrande", "SPT · CPTu · FVT · Is50", "Órdenes & CAD DXF"],
     "features": [
-      "Tres plantillas corporativas seleccionables en PDF y Excel (.xlsx): gINT Tabloide Suelo/Roca (17×11 multipágina con fotos de cajas), Registro de Perforación Campo Vertical y Perfil de Apique INV E-101-22, con logos duales (consultor/cliente), operador, geólogo y cuadro de firmas.",
-      "Módulo de Órdenes de Ensayo de Laboratorio (Suelos y Pavimentos con códigos INVIAS 2022 y ASTM): auto-llenado desde sondeos, exportación a PDF, Excel con fórmulas COUNTIF y archivo puente .georder.json para abrir directo en GeoLab.",
-      "Motor geotécnico integrado: validación de intervalos, N60/(N1)60 ASTM D1586, capacidad portante preliminar q_adm (Bowles/Meyerhof), tamizaje de licuación NSR-10 H.7 y perfil sísmico A.2.4.",
+      "Cuatro plantillas seleccionables con Estudio de Vista Previa en Vivo (Vectorial instantánea y PDF Real) en PDF y Excel (.xlsx): gINT Tabloide Suelo/Roca (17×11), gINT Pozo / Piezómetro Casagrande, Registro Campo Vertical INVIAS y Perfil de Apique INV E-101-22.",
+      "Exploración multiprueba In-Situ más allá del SPT: interpreta automáticamente Piezocono CPTu (Rf/SBT), Veleta de Campo FVT (St), Cono Dinámico DCP (CBR/Mr), Permeabilidad Lefranc/Lugeon, Presiómetro PMT y Carga Puntual Is(50).",
+      "Módulo de Órdenes de Ensayo de Laboratorio (INVIAS 2022 y ASTM): auto-llenado desde sondeos, PDF corporativo, Excel con fórmulas COUNTIF y puente .georder.json hacia GeoLab.",
       "Correlación estratigráfica multipozo cortando topografía DXF y entrega editable en AutoCAD DXF AC1009, rutina AutoLISP LOGSDRAW con HATCH nativos y estándar internacional AGS 4.1."
     ],
-    "standards": ["ASTM D1586 / INV E-111-22", "INV E-101-22", "ASTM D6032 (RQD)", "ASTM D2487 (USCS)", "AGS 4.1 / NSR-10"],
+    "standards": ["ASTM D1586 / INV E-111-22", "ASTM D5778 / D2573 / D5731", "INV E-101-22", "ASTM D6032 (RQD)", "AGS 4.1 / NSR-10"],
     "downloads": [
       {
-        "label": "Instalador Windows (Setup 1.3.0)",
-        "meta": "Logs-Setup-1.3.0.exe · Asistente clásico por usuario",
-        "url": "https://github.com/benchlinelabs/Logs/releases/latest/download/Logs-Setup-1.3.0.exe"
+        "label": "Instalador Windows (Setup 1.4.0)",
+        "meta": "Logs-Setup-1.4.0.exe · Asistente clásico por usuario",
+        "url": "https://github.com/benchlinelabs/Logs/releases/latest/download/Logs-Setup-1.4.0.exe"
       },
       {
         "label": "Versión Portable Windows (.zip)",
-        "meta": "Logs-1.3.0-Windows-Portable.zip · Sin instalación (USB / local)",
-        "url": "https://github.com/benchlinelabs/Logs/releases/latest/download/Logs-1.3.0-Windows-Portable.zip"
+        "meta": "Logs-1.4.0-Windows-Portable.zip · Sin instalación (USB / local)",
+        "url": "https://github.com/benchlinelabs/Logs/releases/latest/download/Logs-1.4.0-Windows-Portable.zip"
       },
       {
         "label": "macOS / Linux (GitHub Releases)",
@@ -169,7 +169,7 @@
       {
         "label": "Paquete Python (.whl / pip install)",
         "meta": "geologs-studio · pip install git+https://github.com/benchlinelabs/Logs.git",
-        "url": "https://github.com/benchlinelabs/Logs/releases/latest/download/geologs_studio-1.3.0-py3-none-any.whl"
+        "url": "https://github.com/benchlinelabs/Logs/releases/latest/download/geologs_studio-1.4.0-py3-none-any.whl"
       },
       {
         "label": "Código Fuente en GitHub",
@@ -181,7 +181,7 @@
   {
     "id": "geolab",
     "name": "GeoLab",
-    "version": "v1.2.0",
+    "version": "v1.3.0",
     "icon": "assets/img/geolab-mark.svg",
     "domain": "Laboratorio de Suelos, Rocas y Pavimentos",
     "category": "geotecnia",
@@ -191,35 +191,35 @@
     "license": "MIT · Código Abierto",
     "platform": "Windows 10/11 · macOS · Linux · Python pip",
     "pip_cmd": "pip install git+https://github.com/benchlinelabs/GeoLab.git",
-    "short": "Suite de escritorio para laboratorio de suelos y pavimentos bajo normas INVIAS 2022 y ASTM vigentes, con formatos seleccionables (ISO/IEC 17025, SGI INVIAS y Ejecutivo) en PDF y Excel, logos, 4 firmas, registro fotográfico de probetas y Órdenes de Ensayo.",
-    "tags": ["Formatos ISO 17025 / SGI", "INVIAS 2022 / ASTM", "Proctor, CBR & Mohr", "Fotos & Órdenes .georder"],
+    "short": "Suite de escritorio para laboratorio de suelos, rocas y pavimentos bajo normas INVIAS 2022 y ASTM vigentes, con Compresión Inconfinada (UCS), Relaciones de Fases, 3 formatos corporativos (ISO/IEC 17025, SGI INVIAS, Ejecutivo), Cuadro Resumen General multi-muestra, vista previa PDF y Órdenes de Ensayo.",
+    "tags": ["ISO 17025 / SGI", "Resumen General PDF/XLSX", "UCS (qu) & Fases", "Órdenes .georder"],
     "features": [
-      "Tres formatos seleccionables en PDF y Excel (.xlsx): Informe Corporativo Acreditado ISO/IEC 17025 (Carta de Entrega opcional, hojas por ensayo, T °C / %HR y 4 firmas), Formato SGI Consultoría INVIAS y Resumen Ejecutivo.",
-      "Registro fotográfico de muestras y probetas (antes y después de falla) embebido en PDF y Excel, más gestión de Órdenes de Ensayo con importación directa .georder.json desde Logs.",
-      "Clasificación USCS (ASTM D2487-17e1) y AASHTO M 145, Granulometría/Atterberg (INV E-122/123/125/126/214-22), Proctor + ZAV + CBR/Mr (INV E-141/142/148-22).",
-      "Resistencia al corte Mohr-Coulomb (Corte Directo INV E-154-22 y Triaxial CU/CD INV E-153-22) y Consolidación 1D (INV E-151-22) con asentamiento Terzaghi (ΔH y t90) y puente directo a Slope."
+      "Tres formatos seleccionables con vista previa PDF (ISO/IEC 17025, SGI INVIAS y Ejecutivo) + Cuadro Resumen General Multi-Muestra en Carta Apaisada (PDF) y Excel formulado con AVERAGE/MIN/MAX.",
+      "Compresión Inconfinada (INV E-152-22 / ASTM D2166: qu, Su, ε_falla, E50 y consistencia) + Relaciones de Fases volumétrico-gravimétricas (γnat, γd, e0, n, Sr%).",
+      "Clasificación USCS (ASTM D2487-17e1) y AASHTO M 145, Granulometría/Atterberg (INV E-122 a E-214-22), Proctor + ZAV + CBR/Mr (INV E-141/142/148-22).",
+      "Resistencia al corte Mohr-Coulomb (Corte Directo INV E-154-22 y Triaxial CU/CD INV E-153-22), Consolidación 1D (INV E-151-22) con asentamiento Terzaghi, importación .georder desde Logs y puente JSON hacia Slope."
     ],
-    "standards": ["INVIAS 2022 (INV E-122 a E-154-22)", "ISO/IEC 17025", "ASTM D2487 / D4318 / D1557 / D1883-21", "AASHTO M 145 / D3080 / D4767 / D2435"],
+    "standards": ["INVIAS 2022 (INV E-122 a E-154-22)", "ISO/IEC 17025", "ASTM D2487 / D4318 / D2166-16", "AASHTO M 145 / D1883-21 / D3080 / D4767 / D2435"],
     "downloads": [
       {
-        "label": "Instalador Windows (Setup 1.2.0)",
-        "meta": "GeoLab-Setup-1.2.0.exe · Asistente clásico por usuario",
-        "url": "https://github.com/benchlinelabs/GeoLab/releases/latest/download/GeoLab-Setup-1.2.0.exe"
+        "label": "Instalador Windows (Setup 1.3.0)",
+        "meta": "GeoLab-Setup-1.3.0.exe · Asistente clásico por usuario",
+        "url": "https://github.com/benchlinelabs/GeoLab/releases/latest/download/GeoLab-Setup-1.3.0.exe"
       },
       {
         "label": "Versión Portable Windows (.zip)",
-        "meta": "GeoLab-1.2.0-Windows-Portable.zip · Sin instalación (USB / local)",
-        "url": "https://github.com/benchlinelabs/GeoLab/releases/latest/download/GeoLab-1.2.0-Windows-Portable.zip"
+        "meta": "GeoLab-1.3.0-Windows-Portable.zip · Sin instalación (USB / local)",
+        "url": "https://github.com/benchlinelabs/GeoLab/releases/latest/download/GeoLab-1.3.0-Windows-Portable.zip"
       },
       {
         "label": "macOS (.dmg / .zip) & Linux (.tar.gz)",
-        "meta": "GeoLab-1.2.0-macOS.dmg · GeoLab-1.2.0-Linux-x64.tar.gz",
+        "meta": "GeoLab-1.3.0-macOS.dmg · GeoLab-1.3.0-Linux-x64.tar.gz",
         "url": "https://github.com/benchlinelabs/GeoLab/releases/latest"
       },
       {
         "label": "Paquete Python (.whl / pip install)",
         "meta": "geolab-studio · pip install git+https://github.com/benchlinelabs/GeoLab.git",
-        "url": "https://github.com/benchlinelabs/GeoLab/releases/latest/download/geolab_studio-1.2.0-py3-none-any.whl"
+        "url": "https://github.com/benchlinelabs/GeoLab/releases/latest/download/geolab_studio-1.3.0-py3-none-any.whl"
       },
       {
         "label": "Código Fuente en GitHub",

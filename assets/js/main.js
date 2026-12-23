@@ -11,27 +11,27 @@
     },
     slope_lem: {
       src: "assets/img/slope/slope_lem.png",
-      chrome: "Slope v1.2.0 — Equilibrio Límite GLE y Mapa FS",
-      title: "Slope v1.2.0 · Equilibrio Límite GLE, Mapa de Centros FS y Cuerpo Libre",
-      caption: "Slope v1.2.0 — Solver Fredlund-Krahn GLE validado con ACADS 1(a), mapa de centros FS y diagrama de cuerpo libre por dovela."
+      chrome: "Slope v1.3.0 — Equilibrio Límite GLE y Memorias NSR-10",
+      title: "Slope v1.3.0 · Equilibrio Límite GLE, Mapa de Centros FS y Memorias NSR-10",
+      caption: "Slope v1.3.0 — Solver Fredlund-Krahn GLE validado con ACADS 1(a), mapa de centros FS y 3 plantillas de memoria corporativa NSR-10."
     },
     slope_fem: {
       src: "assets/img/slope/slope_fem.png",
-      chrome: "Slope v1.2.0 — Malla FEM Darcy y SSRM",
-      title: "Slope v1.2.0 · Malla FEM P1 (Filtración Darcy acoplada y SSRM)",
-      caption: "Slope v1.2.0 — Malla triangular FEM P1 para presiones de poro Darcy acoplables a LEM y reducción de resistencia SSRM."
+      chrome: "Slope v1.3.0 — Malla FEM Darcy y SSRM",
+      title: "Slope v1.3.0 · Malla FEM P1 (Filtración Darcy acoplada y SSRM)",
+      caption: "Slope v1.3.0 — Malla triangular FEM P1 para presiones de poro Darcy acoplables a LEM y reducción de resistencia SSRM."
     },
     logs_sec: {
-      src: "assets/img/logs/logs_section_2d.png",
-      chrome: "Logs v1.3.0 — Sección 2D, Registros y Órdenes",
-      title: "Logs v1.3.0 · Sondeos Suelo/Roca, Plantillas PDF/Excel, Órdenes y CAD DXF",
-      caption: "Logs v1.3.0 — Registros de perforación y apiques en PDF/Excel, Órdenes de Ensayo (.georder) y secciones CAD DXF."
+      src: "assets/img/logs/logs_gint_preview.png",
+      chrome: "Logs v1.4.0 — Estudio de Vista Previa gINT y 4 Plantillas",
+      title: "Logs v1.4.0 · Plantillas gINT con Vista Previa en Vivo, Ensayos In-Situ y CAD DXF",
+      caption: "Logs v1.4.0 — 4 plantillas estilo gINT (incl. Piezómetro Casagrande) con vista previa vectorial y PDF real, ensayos In-Situ y secciones DXF."
     },
     geolab: {
-      src: "assets/img/geolab/geolab_cons.png",
-      chrome: "GeoLab v1.2.0 — Informes ISO 17025 y Consolidación 1D",
-      title: "GeoLab v1.2.0 · Formatos ISO 17025 / SGI INVIAS 2022 y Consolidación 1D",
-      caption: "GeoLab v1.2.0 — Informes ISO/IEC 17025 y SGI INVIAS 2022 en PDF/Excel con fotos, firmas, órdenes .georder y puente a Slope."
+      src: "assets/img/geolab/geolab_shear.png",
+      chrome: "GeoLab v1.3.0 — Corte, Triaxial, UCS e Informes ISO 17025",
+      title: "GeoLab v1.3.0 · Corte Directo, Triaxial, UCS (qu) y Cuadro Resumen General",
+      caption: "GeoLab v1.3.0 — Ensayos INVIAS 2022 / ASTM, Compresión Inconfinada (qu/Su/E50), informes ISO 17025 y Cuadro Resumen General."
     },
     dark: {
       src: "assets/img/geolab/geolab_dark.png",
@@ -42,9 +42,9 @@
   };
 
   const CITATIONS = {
-    text: "Benchline — Civil, Hydrology & Geosciences Software (2026).\nHidroClima Studio v1.0.1 · Slope v1.2.0 · Logs v1.3.0 · GeoLab v1.2.0.\nLicencia MIT · https://benchlinelabs.github.io/",
-    apa: "Benchline Labs. (2026). Benchline Open Engineering Suite: HidroClima Studio (v1.0.1), Slope (v1.2.0), Logs (v1.3.0) & GeoLab (v1.2.0) [Software de escritorio]. Licencia MIT. https://benchlinelabs.github.io/",
-    bib: "@software{benchline2026,\n  author = {{Benchline Labs}},\n  title = {Benchline: Open-Source Civil, Hydrology \\& Geotechnical Desktop Suite},\n  year = {2026},\n  version = {2026.2},\n  license = {MIT},\n  url = {https://benchlinelabs.github.io/}\n}"
+    text: "Benchline — Civil, Hydrology & Geosciences Software (2026).\nHidroClima Studio v1.0.1 · Slope v1.3.0 · Logs v1.4.0 · GeoLab v1.3.0.\nLicencia MIT · https://benchlinelabs.github.io/",
+    apa: "Benchline Labs. (2026). Benchline Open Engineering Suite: HidroClima Studio (v1.0.1), Slope (v1.3.0), Logs (v1.4.0) & GeoLab (v1.3.0) [Software de escritorio]. Licencia MIT. https://benchlinelabs.github.io/",
+    bib: "@software{benchline2026,\n  author = {{Benchline Labs}},\n  title = {Benchline: Open-Source Civil, Hydrology \\& Geotechnical Desktop Suite},\n  year = {2026},\n  version = {2026.3},\n  license = {MIT},\n  url = {https://benchlinelabs.github.io/}\n}"
   };
 
   let allApps = [];
@@ -386,10 +386,16 @@
       { type: "Manual PDF", title: "HC-DOC-02 · Manual Tutorial y Casos Prácticos", sub: "Caso guiado Bogotá D.C. (21205791 + 21205580), Thornthwaite y puentes", href: "docs/manuals/02_Manual_Tutorial.pdf" },
       { type: "Manual PDF", title: "HC-DOC-03 · Manual Científico y Formulación", sub: "Ecuaciones FAO-56, INVIAS, RAS 0330, SGC, RUSLE, SPEI y Shell TMAP", href: "docs/manuals/03_Manual_Cientifico.pdf" },
       { type: "Manual PDF", title: "HC-DOC-04 · Manual de Referencia y Verificación", sub: "17 formatos exportables, 10 hojas Excel y pruebas automatizadas", href: "docs/manuals/04_Manual_Referencia_y_Verificacion.pdf" },
+      { type: "Ejemplo PDF", title: "Slope · Memoria de Estabilidad NSR-10", sub: "Sección estratigráfica 240 DPI, 7 métodos GLE, dovelas y verificación H.2.4", href: "docs/samples/Slope_Memoria_NSR10_Ejemplo.pdf" },
+      { type: "Ejemplo PDF", title: "Logs · Registro gINT Suelo / Roca (17\"×11\")", sub: "Escala dual Prof/Cota, USCS, SPT/RQD, ensayos In-Situ y fotos de cajas", href: "docs/samples/Logs_Registro_gINT_17x11_Ejemplo.pdf" },
+      { type: "Ejemplo PDF", title: "Logs · Registro de Pozo / Piezómetro gINT", sub: "Columna gráfica Casagrande con cemento, bentonita, arena sílice y filtro PVC", href: "docs/samples/Logs_Registro_Piezometro_gINT_Ejemplo.pdf" },
+      { type: "Ejemplo PDF", title: "Logs / GeoLab · Orden de Ensayos INVIAS 2022", sub: "Matriz de programación de ensayos de suelos y pavimentos con firmas", href: "docs/samples/Logs_Orden_Ensayos_INVIAS2022_Ejemplo.pdf" },
+      { type: "Ejemplo PDF", title: "GeoLab · Informe Acreditado ISO/IEC 17025", sub: "Granulometría, Casagrande, Proctor/CBR, UCS, Corte, Triaxial y Consolidación", href: "docs/samples/GeoLab_Informe_ISO17025_Ejemplo.pdf" },
+      { type: "Ejemplo PDF", title: "GeoLab · Cuadro Resumen General Multi-Muestra", sub: "Tabla maestra consolidada en Carta Apaisada con fases, UCS, c'/φ' y promedios", href: "docs/samples/GeoLab_Cuadro_Resumen_General_Ejemplo.pdf" },
       { type: "Descarga", title: "HidroClimaStudio-Setup-1.0.1.exe", sub: "Instalador Windows / Portable .ZIP / macOS / Linux / pip install", href: "https://github.com/pperillav/HidroClima-Studio/releases/latest" },
-      { type: "Descarga", title: "Slope-Setup-1.2.0.exe", sub: "Estabilidad de taludes 2D (Fredlund-Krahn GLE ACADS 1(a), FEM Darcy→LEM, SSRM) + Portable .ZIP", href: "https://github.com/benchlinelabs/Slope/releases/latest" },
-      { type: "Descarga", title: "Logs-Setup-1.3.0.exe", sub: "Plantillas gINT/Campo/Apique PDF+Excel, Órdenes de Ensayo (.georder), SPT y DXF/AutoLISP + Portable .ZIP", href: "https://github.com/benchlinelabs/Logs/releases/latest" },
-      { type: "Descarga", title: "GeoLab-Setup-1.2.0.exe", sub: "Formatos ISO 17025 / SGI INVIAS 2022 PDF+Excel, logos/fotos/firmas, Órdenes .georder y puente Slope + Portable .ZIP", href: "https://github.com/benchlinelabs/GeoLab/releases/latest" }
+      { type: "Descarga", title: "Slope-Setup-1.3.0.exe", sub: "Estabilidad de taludes 2D (7 GLE ACADS, FEM Darcy/SSRM, 3 plantillas NSR-10) + Portable .ZIP", href: "https://github.com/benchlinelabs/Slope/releases/latest" },
+      { type: "Descarga", title: "Logs-Setup-1.4.0.exe", sub: "4 plantillas gINT + vista previa en vivo, Piezómetro, 6 ensayos In-Situ y DXF + Portable .ZIP", href: "https://github.com/benchlinelabs/Logs/releases/latest" },
+      { type: "Descarga", title: "GeoLab-Setup-1.3.0.exe", sub: "ISO 17025 / SGI INVIAS 2022, UCS (qu), Fases, Resumen General y puente .georder + Portable .ZIP", href: "https://github.com/benchlinelabs/GeoLab/releases/latest" }
     ];
 
     const renderHits = (q) => {

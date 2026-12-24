@@ -33,18 +33,36 @@
       title: "GeoLab v1.3.0 · Corte Directo, Triaxial, UCS (qu) y Cuadro Resumen General",
       caption: "GeoLab v1.3.0 — Ensayos INVIAS 2022 / ASTM, Compresión Inconfinada (qu/Su/E50), informes ISO 17025 y Cuadro Resumen General."
     },
-    dark: {
-      src: "assets/img/geolab/geolab_dark.png",
-      chrome: "Benchline — Tema Oscuro de Escritorio",
-      title: "Suite Benchline · Modo Oscuro para Trabajo Prolongado",
-      caption: "Interfaz coherente en tema claro y oscuro en HidroClima Studio, Slope, Logs y GeoLab."
+    geophys: {
+      src: "assets/img/geophys/geophys_ert.png",
+      chrome: "Geophys v1.0.0 — Tomografía ERT 2D, SEV 1D, Sísmica y Vs30",
+      title: "Geophys v1.0.0 · Flujo Zond (SEV 1D, ERT 2D L2/L1, Refracción GRM y MASW Vs30)",
+      caption: "Geophys v1.0.0 — Inversión SEV 1D O'Neill, Tomografía ERT 2D estilo ZondRes2D, Refracción GRM y clasificación sísmica NSR-10 Vs30."
+    },
+    foundations: {
+      src: "assets/img/foundations/foundations_piles.png",
+      chrome: "Foundations v1.0.0 — Pilotes Excavados CCP-14 y Balastro Kh",
+      title: "Foundations v1.0.0 · Pilotes Excavados CCP-14, Balastro Kh y Excel 5 Hojas Vivas",
+      caption: "Foundations v1.0.0 — Pilotes excavados CCP-14 Sec. 10.8.3.5, balastro horizontal Kh para SAP2000/ETABS, zapatas B×L y libro Excel formulado."
+    },
+    monitor: {
+      src: "assets/img/monitor/monitor_inc.png",
+      chrome: "Monitor v1.0.0 — Inclinómetros IncliNalysis y Tablero TARP KLION",
+      title: "Monitor v1.0.0 · 4 Paneles IncliNalysis (ASTM D6230), Piezómetros VW, Asaoka y TARP",
+      caption: "Monitor v1.0.0 — Reducción A0/A180, Checksums ±50, corrección Bias-Shift Mikkelsen, Fukuzono 1/v, piezómetros VW y tablero KLION TARP."
+    },
+    insar: {
+      src: "assets/img/insar/insar_map.png",
+      chrome: "InSAR & Risk v1.0.0 — Sentinel-1 SBAS/PSI y Riesgo SGC Decreto 1077",
+      title: "InSAR & Risk v1.0.0 · Descomposición 2D Sentinel-1, AHP Saaty, Mora-Vahrson y ROC-AUC",
+      caption: "InSAR & Risk v1.0.0 — Dispersores PS/DS Sentinel-1, descomposición 2D v_Up/v_EW, susceptibilidad AHP+Mora-Vahrson y exportación GeoJSON/KML."
     }
   };
 
   const CITATIONS = {
-    text: "Benchline — Civil, Hydrology & Geosciences Software (2026).\nHidroClima Studio v1.0.1 · Slope v1.3.0 · Logs v1.4.0 · GeoLab v1.3.0.\nLicencia MIT · https://benchlinelabs.github.io/",
-    apa: "Benchline Labs. (2026). Benchline Open Engineering Suite: HidroClima Studio (v1.0.1), Slope (v1.3.0), Logs (v1.4.0) & GeoLab (v1.3.0) [Software de escritorio]. Licencia MIT. https://benchlinelabs.github.io/",
-    bib: "@software{benchline2026,\n  author = {{Benchline Labs}},\n  title = {Benchline: Open-Source Civil, Hydrology \\& Geotechnical Desktop Suite},\n  year = {2026},\n  version = {2026.3},\n  license = {MIT},\n  url = {https://benchlinelabs.github.io/}\n}"
+    text: "Benchline — Open Engineering & Geosciences Desktop Suite (2026).\nHidroClima v1.0.1 · Slope v1.3.0 · Logs v1.4.0 · GeoLab v1.3.0 · Geophys v1.0.0 · Foundations v1.0.0 · Monitor v1.0.0 · InSAR & Risk v1.0.0.\nLicencia MIT · https://benchlinelabs.github.io/",
+    apa: "Benchline Labs. (2026). Benchline Open Engineering & Geosciences Suite (8 programas de escritorio: HidroClima, Slope, Logs, GeoLab, Geophys, Foundations, Monitor e InSAR & Risk) [Software]. Licencia MIT. https://benchlinelabs.github.io/",
+    bib: "@software{benchline2026,\n  author = {{Benchline Labs}},\n  title = {Benchline: Open-Source Civil, Hydrology, Geotechnical, Geophysical \\& InSAR Desktop Suite},\n  year = {2026},\n  version = {2026.4},\n  license = {MIT},\n  url = {https://benchlinelabs.github.io/}\n}"
   };
 
   let allApps = [];
@@ -392,10 +410,18 @@
       { type: "Ejemplo PDF", title: "Logs / GeoLab · Orden de Ensayos INVIAS 2022", sub: "Matriz de programación de ensayos de suelos y pavimentos con firmas", href: "docs/samples/Logs_Orden_Ensayos_INVIAS2022_Ejemplo.pdf" },
       { type: "Ejemplo PDF", title: "GeoLab · Informe Acreditado ISO/IEC 17025", sub: "Granulometría, Casagrande, Proctor/CBR, UCS, Corte, Triaxial y Consolidación", href: "docs/samples/GeoLab_Informe_ISO17025_Ejemplo.pdf" },
       { type: "Ejemplo PDF", title: "GeoLab · Cuadro Resumen General Multi-Muestra", sub: "Tabla maestra consolidada en Carta Apaisada con fases, UCS, c'/φ' y promedios", href: "docs/samples/GeoLab_Cuadro_Resumen_General_Ejemplo.pdf" },
+      { type: "Ejemplo PDF", title: "Geophys · Informe Integral SEV, ERT 2D, Sísmica y Vs30", sub: "Inversión SEV O'Neill, Tomografía ERT con .glogs, Refracción GRM y perfil NSR-10 Vs30", href: "docs/samples/Geophys_Informe_Integral_Ejemplo.pdf" },
+      { type: "Ejemplo PDF", title: "Foundations · Memoria Pilotes CCP-14, Balastro Kh y Zapatas", sub: "Estructura recomendada multi-diámetro, balastro Kh SAP2000, matriz B×L y consolidación 1D", href: "docs/samples/Foundations_Memoria_Pilotes_CCP14_Ejemplo.pdf" },
+      { type: "Ejemplo PDF", title: "Monitor · Boletín Integral KLION / IncliNalysis", sub: "4 paneles ASTM D6230, Checksums ±50, Bias-Shift Mikkelsen, VW, Asaoka y matriz TARP", href: "docs/samples/Monitor_Boletin_Auscultacion_Ejemplo.pdf" },
+      { type: "Ejemplo PDF", title: "InSAR & Risk · Informe Sentinel-1 y Riesgo Decreto 1077", sub: "Mapa velocidades PS/DS, descomposición 2D v_Up/v_EW, AHP+Mora-Vahrson y curva ROC-AUC", href: "docs/samples/InSAR_Informe_Riesgo_SGC_Ejemplo.pdf" },
       { type: "Descarga", title: "HidroClimaStudio-Setup-1.0.1.exe", sub: "Instalador Windows / Portable .ZIP / macOS / Linux / pip install", href: "https://github.com/pperillav/HidroClima-Studio/releases/latest" },
       { type: "Descarga", title: "Slope-Setup-1.3.0.exe", sub: "Estabilidad de taludes 2D (7 GLE ACADS, FEM Darcy/SSRM, 3 plantillas NSR-10) + Portable .ZIP", href: "https://github.com/benchlinelabs/Slope/releases/latest" },
       { type: "Descarga", title: "Logs-Setup-1.4.0.exe", sub: "4 plantillas gINT + vista previa en vivo, Piezómetro, 6 ensayos In-Situ y DXF + Portable .ZIP", href: "https://github.com/benchlinelabs/Logs/releases/latest" },
-      { type: "Descarga", title: "GeoLab-Setup-1.3.0.exe", sub: "ISO 17025 / SGI INVIAS 2022, UCS (qu), Fases, Resumen General y puente .georder + Portable .ZIP", href: "https://github.com/benchlinelabs/GeoLab/releases/latest" }
+      { type: "Descarga", title: "GeoLab-Setup-1.3.0.exe", sub: "ISO 17025 / SGI INVIAS 2022, UCS (qu), Fases, Resumen General y puente .georder + Portable .ZIP", href: "https://github.com/benchlinelabs/GeoLab/releases/latest" },
+      { type: "Descarga", title: "Geophys-Setup-1.0.0.exe", sub: "Geofísica aplicada flujo Zond (SEV 1D, ERT 2D, Refracción GRM, MASW Vs30) + Portable .ZIP", href: "https://github.com/benchlinelabs/Geophys/releases/latest" },
+      { type: "Descarga", title: "Foundations-Setup-1.0.0.exe", sub: "Pilotes excavados CCP-14, Balastro Kh, Zapatas B×L y Excel 5 hojas vivas + Portable .ZIP", href: "https://github.com/benchlinelabs/Foundations/releases/latest" },
+      { type: "Descarga", title: "Monitor-Setup-1.0.0.exe", sub: "Auscultación KLION / IncliNalysis (ASTM D6230, VW, Asaoka, TARP) + Portable .ZIP", href: "https://github.com/benchlinelabs/Monitor/releases/latest" },
+      { type: "Descarga", title: "InSAR-Setup-1.0.0.exe", sub: "Sentinel-1 SBAS/PSI 2D, Susceptibilidad AHP+Mora-Vahrson y Riesgo Decreto 1077 + Portable .ZIP", href: "https://github.com/benchlinelabs/InSAR/releases/latest" }
     ];
 
     const renderHits = (q) => {

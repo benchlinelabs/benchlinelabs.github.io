@@ -231,84 +231,201 @@
   {
     "id": "geophys",
     "name": "Geophys",
-    "version": "En desarrollo",
-    "domain": "Geofísica Aplicada",
+    "version": "v1.0.0",
+    "icon": "assets/img/geophys-mark.svg",
+    "domain": "Geofísica Aplicada · Zond Workflow",
     "category": "geofisica",
-    "status": "En desarrollo",
-    "status_class": "status-dev",
+    "status": "Disponible",
+    "status_class": "status-live",
     "featured": false,
     "license": "MIT · Código Abierto",
-    "platform": "Windows · macOS · Linux · Python pip",
-    "short": "Procesamiento, visualización e interpretación de sondeos eléctricos verticales (SEV), tomografías de resistividad eléctrica (ERT), refracción sísmica y perfiles MASW Vs30.",
-    "tags": ["Refracción Sísmica", "MASW Vs30", "Tomografía ERT", "Curvas SEV"],
+    "platform": "Windows 10/11 · macOS · Linux · Python pip",
+    "pip_cmd": "pip install git+https://github.com/benchlinelabs/Geophys.git",
+    "short": "Suite de geofísica aplicada inspirada en el flujo profesional Zond (ZondIP1D / ZondRes2D / ZondST2D): inversión 1D SEV (bloques LM y suave Occam + IP), tomografía eléctrica ERT 2D (L2 y Robusta L1 IRLS), refracción sísmica GRM 2D y perfil sísmico MASW Vs30 (NSR-10 A.2.4).",
+    "tags": ["SEV 1D / IP (O'Neill)", "ERT 2D L2 & Robusta L1", "Refracción GRM 2D", "MASW Vs30 NSR-10"],
     "features": [
-      "Lectura de arreglos geofísicos estándar (Wenner, Schlumberger, Dipolo-Dipolo y tendidos sísmicos SEG-2/SU).",
-      "Trazado de curvas tiempo-distancia (dromocronas), curvas de dispersión Rayleigh y cálculo ponderado de Vs30.",
-      "Integración conjunta de secciones de resistividad aparente y velocidad de ondas de corte con registros de perforación.",
-      "Clasificación sísmica automática del perfil de suelo para estudios de microzonificación y diseño estructural."
+      "SEV 1D estilo ZondIP1D: modelado directo exacto O'Neill (1975) / Wenner, inversión de bloques Levenberg-Marquardt y suave Occam 1D, cargabilidad IP, bandas de equivalencia, parámetros de Dar Zarrouk (S, T, λ) y buffer M1–M5.",
+      "Tomografía ERT 2D estilo ZondRes2D: seudosección observada, calculada y modelo invertido 2D (Suave Occam L2 y Robusta L1 IRLS), sensibilidad DOI, convergencia RMS, detección de anomalías y superposición de sondeos .glogs.",
+      "Refracción Sísmica 2D estilo ZondST2D (ASTM D5777): dromocronas directo/reverso, Tiempo de Intercepto, GRM Plus-Minus 2D, módulo dinámico Ed y excavabilidad Caterpillar (D8/D9/D10/D11).",
+      "MASW / ReMi Vs30 (ASTM D7400 / NSR-10 A.2.4 / ASCE 7-22 / EC8): curva de dispersión Rayleigh, media armónica Vs30, factores Fa/Fv, T0, Gmax, alerta de licuación, 3 plantillas PDF, Excel formulado de 5 hojas, DXF y GEOPHYSDRAW.lsp."
     ],
-    "standards": ["NSR-10 A.2.4 (Perfil de Suelo Vs30)", "ASTM D5777", "ASTM D6431"]
+    "standards": ["NSR-10 A.2.4 / ASCE 7-22", "ASTM G57 / D6431 (SEV & ERT)", "ASTM D5777 (Refracción)", "ASTM D7400 (MASW Vs30)"],
+    "downloads": [
+      {
+        "label": "Instalador Windows (Setup 1.0.0)",
+        "meta": "Geophys-Setup-1.0.0.exe · Asistente clásico por usuario",
+        "url": "https://github.com/benchlinelabs/Geophys/releases/latest/download/Geophys-Setup-1.0.0.exe"
+      },
+      {
+        "label": "Versión Portable Windows (.zip)",
+        "meta": "Geophys-1.0.0-Windows-Portable.zip · Sin instalación (USB / local)",
+        "url": "https://github.com/benchlinelabs/Geophys/releases/latest/download/Geophys-1.0.0-Windows-Portable.zip"
+      },
+      {
+        "label": "macOS (.dmg / .zip) & Linux (.tar.gz)",
+        "meta": "Geophys-1.0.0-macOS.zip · Geophys-1.0.0-Linux-x64.tar.gz",
+        "url": "https://github.com/benchlinelabs/Geophys/releases/latest"
+      },
+      {
+        "label": "Paquete Python (.whl / pip install)",
+        "meta": "geophys-studio · pip install git+https://github.com/benchlinelabs/Geophys.git",
+        "url": "https://github.com/benchlinelabs/Geophys/releases/latest/download/geophys_studio-1.0.0-py3-none-any.whl"
+      },
+      {
+        "label": "Código Fuente en GitHub",
+        "meta": "github.com/benchlinelabs/Geophys · Licencia MIT",
+        "url": "https://github.com/benchlinelabs/Geophys"
+      }
+    ]
   },
   {
     "id": "foundations",
     "name": "Foundations",
-    "version": "Planificado",
+    "version": "v1.0.0",
+    "icon": "assets/img/foundations-mark.svg",
     "domain": "Cimentaciones Superficiales y Profundas",
     "category": "geotecnia",
-    "status": "Planificado",
-    "status_class": "status-plan",
+    "status": "Disponible",
+    "status_class": "status-live",
     "featured": false,
     "license": "MIT · Código Abierto",
-    "platform": "Windows · macOS · Linux · Python pip",
-    "short": "Diseño, verificación normativa y optimización multicriterio de zapatas, losas y grupos de pilotes conectados con perfiles estratigráficos reales de sondeos.",
-    "tags": ["Zapatas & Losas", "Pilotes & Grupos", "Asentamientos 1D/3D", "Exportación DXF / PDF"],
+    "platform": "Windows 10/11 · macOS · Linux · Python pip",
+    "pip_cmd": "pip install git+https://github.com/benchlinelabs/Foundations.git",
+    "short": "Diseño geotécnico de cimentaciones superficiales, pilotes excavados, caissons en roca, coeficientes de balastro horizontal Kh y asentamientos 1D bajo CCP-14 (AASHTO LRFD Sec. 10.6 y 10.8) y NSR-10 Título H, con exportación de libros Excel de 5 hojas totalmente formuladas.",
+    "tags": ["Pilotes CCP-14 / Poulos", "Balastro Kh SAP2000", "Zapatas B×L LRFD", "Excel 5 Hojas Vivas"],
     "features": [
-      "Capacidad portante y asentamientos para cimentaciones superficiales (Terzaghi, Meyerhof, Hansen y Vesic) bajo cargas inclinadas, excéntricas y nivel freático.",
-      "Ábacos L × D y optimización multicriterio para grupos de pilotes (capacidad por fuste y punta, eficiencia Converse-Labarre, volumen de concreto y análisis lateral).",
-      "Asentamiento de balsa equivalente (Steinbrenner, Fox y consolidación Terzaghi) con verificación de distorsiones angulares entre columnas vecinas.",
-      "Lectura directa de perfiles multicapa desde Logs, importación de ejes estructurales en DXF y emisión de memorias PDF, Word (.docx) y Excel formulado."
+      "Pilotes Excavados y Caissons (CCP-14 Sec. 10.8.3.5): discretización cada Δz = 0.5 m, cota de cabezal, nivel freático, exclusión de 1.5 m de fuste, métodos Alfa (C), Beta OCR (F), Roca Horvath-Kenney (R), Poulos ASD, barrido multi-diámetro (0.4–1.5 m), asentamiento Vesic (S1+S2+S3) y grupo Converse-Labarre.",
+      "Coeficiente de Balastro Horizontal Kh(z, D) en kN/m³ y Ton/m³ más rigidez nodal de resortes laterales k_resorte (kN/m) lista para SAP2000, ETABS y CSiBridge.",
+      "Cimientos Superficiales (CCP-14 Sec. 10.6.3 y 10.6.2.4): factores exactos Nc/Nq/Nγ, forma, profundidad, inclinación, excentricidad, nivel freático Cwq/Cwγ, matriz B×L, asentamiento ELS (βz), consolidación primaria 1D Terzaghi con bulbo Boussinesq y balastro kv.",
+      "Libro Excel formulado de 5 hojas con fórmulas vivas (.xlsx), 3 plantillas PDF corporativas (220 DPI), AutoCAD .DXF / FOUNDDRAW.lsp e importación directa .glogs (Logs) y material.json (GeoLab)."
     ],
-    "standards": ["NSR-10 Título H / C", "FHWA GEC-12 (Pilotes)", "AASHTO LRFD", "ASTM / INV E"]
+    "standards": ["CCP-14 / AASHTO LRFD Sec. 10.6 & 10.8", "NSR-10 Título H", "Poulos / Vesic", "SAP2000 / ETABS Kh"],
+    "downloads": [
+      {
+        "label": "Instalador Windows (Setup 1.0.0)",
+        "meta": "Foundations-Setup-1.0.0.exe · Asistente clásico por usuario",
+        "url": "https://github.com/benchlinelabs/Foundations/releases/latest/download/Foundations-Setup-1.0.0.exe"
+      },
+      {
+        "label": "Versión Portable Windows (.zip)",
+        "meta": "Foundations-1.0.0-Windows-Portable.zip · Sin instalación (USB / local)",
+        "url": "https://github.com/benchlinelabs/Foundations/releases/latest/download/Foundations-1.0.0-Windows-Portable.zip"
+      },
+      {
+        "label": "macOS (.zip) & Linux (.tar.gz)",
+        "meta": "Foundations-1.0.0-macOS.zip · Foundations-1.0.0-Linux-x64.tar.gz",
+        "url": "https://github.com/benchlinelabs/Foundations/releases/latest"
+      },
+      {
+        "label": "Paquete Python (.whl / pip install)",
+        "meta": "geofoundations-studio · pip install git+https://github.com/benchlinelabs/Foundations.git",
+        "url": "https://github.com/benchlinelabs/Foundations/releases/latest/download/geofoundations_studio-1.0.0-py3-none-any.whl"
+      },
+      {
+        "label": "Código Fuente en GitHub",
+        "meta": "github.com/benchlinelabs/Foundations · Licencia MIT",
+        "url": "https://github.com/benchlinelabs/Foundations"
+      }
+    ]
   },
   {
     "id": "monitor",
     "name": "Monitor",
-    "version": "Planificado",
-    "domain": "Instrumentación y Auscultación Geotécnica",
+    "version": "v1.0.0",
+    "icon": "assets/img/monitor-mark.svg",
+    "domain": "Instrumentación y Auscultación · KLION / IncliNalysis",
     "category": "geotecnia",
-    "status": "Planificado",
-    "status_class": "status-plan",
+    "status": "Disponible",
+    "status_class": "status-live",
     "featured": false,
     "license": "MIT · Código Abierto",
-    "platform": "Windows · macOS · Linux · Python pip",
-    "short": "Procesamiento, control de calidad y análisis de series temporales para inclinómetros, piezómetros de cuerda vibrante, celdas de asentamiento y deformación en obras geotécnicas.",
-    "tags": ["Inclinómetros", "Piezómetros VW", "Asentamientos", "Umbrales de Alerta"],
+    "platform": "Windows 10/11 · macOS · Linux · Python pip",
+    "pip_cmd": "pip install git+https://github.com/benchlinelabs/Monitor.git",
+    "short": "Suite de auscultación geotécnica modelada sobre KLION (Sisgeo) e IncliNalysis (RST): inclinómetros ASTM D6230 (A0/A180, Checksums ±50, Bias-Shift Mikkelsen, Fukuzono 1/v), piezómetros de cuerda vibrante, consolidación Asaoka y tablero TARP con mapa offline.",
+    "tags": ["IncliNalysis 4 Paneles", "Bias-Shift & Checksum", "Piezómetros VW & Asaoka", "Tablero TARP KLION"],
     "features": [
-      "Lectura y reducción de perfiles inclinómetricos incrementales y acumulados (ejes A/B y vector resultante) frente a profundidad.",
-      "Cálculo calibrado de presiones de poro en piezómetros de cuerda vibrante con corrección barométrica y térmica.",
-      "Seguimiento de series temporales para celdas de asentamiento, extensómetros multipunto, prismas y fisurómetros.",
-      "Correlación automática de deformaciones y presiones de poro frente a avances constructivos, lluvia detonante y umbrales de alerta."
+      "Inclinómetros ASTM D6230 (flujo IncliNalysis): reducción bidireccional A0/A180 y B0/B180, Checksums con límite ±50 u., corrección de sesgo Bias-Shift (Mikkelsen) manual y automática, rotación azimutal, 4 gráficas sincronizadas (Acumulado, Incremental, Checksum, Vector Polar) y pronóstico Fukuzono (1/v).",
+      "Piezómetros de Cuerda Vibrante (VW) y Casagrande: conversión desde dígitos B (f²/1000) con corrección térmica y barométrica, nivel freático, exceso Δu, relación ru y correlación con lluvia antecedente.",
+      "Celdas de Asentamiento y Prismas: método gráfico de Asaoka (1978) para asentamiento final S∞ y grado de consolidación U%, más distorsión angular β = ΔS/L (Bjerrum / NSR-10).",
+      "Tablero de Umbrales TARP estilo KLION (VERDE / AMARILLO / NARANJA / ROJO) sobre mapa Leaflet offline, importación CSV de campañas, 3 plantillas de boletín PDF y libro Excel formulado de 5 hojas."
     ],
-    "standards": ["ASTM D6230 (Inclinómetros)", "NSR-10 / Guías de Auscultación", "SGC / Gestión de Riesgo"]
+    "standards": ["ASTM D6230 (Inclinómetros)", "KLION TARP / IncliNalysis QC", "Asaoka (1978) / Fukuzono", "NSR-10 / Auscultación"],
+    "downloads": [
+      {
+        "label": "Instalador Windows (Setup 1.0.0)",
+        "meta": "Monitor-Setup-1.0.0.exe · Asistente clásico por usuario",
+        "url": "https://github.com/benchlinelabs/Monitor/releases/latest/download/Monitor-Setup-1.0.0.exe"
+      },
+      {
+        "label": "Versión Portable Windows (.zip)",
+        "meta": "Monitor-1.0.0-Windows-Portable.zip · Sin instalación (USB / local)",
+        "url": "https://github.com/benchlinelabs/Monitor/releases/latest/download/Monitor-1.0.0-Windows-Portable.zip"
+      },
+      {
+        "label": "macOS (.zip) & Linux (.tar.gz)",
+        "meta": "Monitor-1.0.0-macOS.zip · Monitor-1.0.0-Linux-x64.tar.gz",
+        "url": "https://github.com/benchlinelabs/Monitor/releases/latest"
+      },
+      {
+        "label": "Paquete Python (.whl / pip install)",
+        "meta": "geomoni-studio · pip install git+https://github.com/benchlinelabs/Monitor.git",
+        "url": "https://github.com/benchlinelabs/Monitor/releases/latest/download/geomoni_studio-1.0.0-py3-none-any.whl"
+      },
+      {
+        "label": "Código Fuente en GitHub",
+        "meta": "github.com/benchlinelabs/Monitor · Licencia MIT",
+        "url": "https://github.com/benchlinelabs/Monitor"
+      }
+    ]
   },
   {
     "id": "insar",
     "name": "InSAR & Risk",
-    "version": "Planificado",
-    "domain": "Teledetección y Amenazas Naturales",
+    "version": "v1.0.0",
+    "icon": "assets/img/insar-mark.svg",
+    "domain": "Teledetección Sentinel-1 y Amenazas SGC",
     "category": "teledeteccion",
-    "status": "Planificado",
-    "status_class": "status-plan",
+    "status": "Disponible",
+    "status_class": "status-live",
     "featured": false,
     "license": "MIT · Código Abierto",
-    "platform": "Windows · macOS · Linux · Python pip",
-    "short": "Análisis multitemporal de desplazamientos superficiales mediante interferometría radar (InSAR Sentinel-1) e integración con inventarios de susceptibilidad y riesgo.",
-    "tags": ["Sentinel-1 InSAR", "Series SBAS/PSI", "Velocidad LOS", "Susceptibilidad"],
+    "platform": "Windows 10/11 · macOS · Linux · Python pip",
+    "pip_cmd": "pip install git+https://github.com/benchlinelabs/InSAR.git",
+    "short": "Análisis multitemporal de desplazamientos superficiales Sentinel-1 (SBAS/PSI), descomposición geométrica 2D Ascendente/Descendente (v_Up y v_EW) y zonificación de susceptibilidad y riesgo SGC / Decreto 1077 validada con ROC-AUC sobre inventario SIMMA.",
+    "tags": ["Sentinel-1 SBAS/PSI", "Descomposición 2D v_Up/v_EW", "AHP + Mora-Vahrson", "ROC-AUC & GeoJSON/KML"],
     "features": [
-      "Ingesta de series temporales interferométricas (LOS ascendente/descendente y descomposición vertical / Este-Oeste).",
-      "Correlación espacial de tasas de subsidencia y reptación activa con umbrales detonantes de lluvia y litología.",
-      "Generación de cartografía vectorial (GeoPackage / GeoJSON) para estudios de gestión del riesgo y ordenamiento territorial."
+      "Procesamiento multitemporal de dispersores PS/DS: ajuste cinemático lineal + aceleración + componente estacional hidroclimática, filtrado por coherencia γ y detección de focos activos sobre mapa Leaflet offline.",
+      "Descomposición geométrica exacta 2D de órbitas Ascendente y Descendente para separar subsidencia vertical (v_Up) y desplazamiento horizontal de ladera (v_EW).",
+      "Susceptibilidad y Riesgo SGC / Decreto 1077: ponderación multicriterio AHP (Saaty 1980 con Razón de Consistencia CR < 0.10), modelo Mora-Vahrson, validación ROC-AUC contra SIMMA y matriz de riesgo por sector.",
+      "Entregables corporativos: 3 plantillas PDF (220 DPI), libro Excel formulado de 4 hojas, exportación SIG GeoJSON (QGIS / ArcGIS) y KML (Google Earth)."
     ],
-    "standards": ["Decreto 1077 de 2015 (Estudios Básicos y Detallados)", "Guías Metodológicas SGC / UNGRD"]
+    "standards": ["Decreto 1077 de 2015", "Guías SGC / UNGRD / SIMMA", "Sentinel-1 C-band SBAS/PSI", "AHP Saaty & Mora-Vahrson"],
+    "downloads": [
+      {
+        "label": "Instalador Windows (Setup 1.0.0)",
+        "meta": "InSAR-Setup-1.0.0.exe · Asistente clásico por usuario",
+        "url": "https://github.com/benchlinelabs/InSAR/releases/latest/download/InSAR-Setup-1.0.0.exe"
+      },
+      {
+        "label": "Versión Portable Windows (.zip)",
+        "meta": "InSAR-1.0.0-Windows-Portable.zip · Sin instalación (USB / local)",
+        "url": "https://github.com/benchlinelabs/InSAR/releases/latest/download/InSAR-1.0.0-Windows-Portable.zip"
+      },
+      {
+        "label": "macOS (.zip) & Linux (.tar.gz)",
+        "meta": "InSAR-1.0.0-macOS.zip · InSAR-1.0.0-Linux-x64.tar.gz",
+        "url": "https://github.com/benchlinelabs/InSAR/releases/latest"
+      },
+      {
+        "label": "Paquete Python (.whl / pip install)",
+        "meta": "insar-risk-studio · pip install git+https://github.com/benchlinelabs/InSAR.git",
+        "url": "https://github.com/benchlinelabs/InSAR/releases/latest/download/insar_risk_studio-1.0.0-py3-none-any.whl"
+      },
+      {
+        "label": "Código Fuente en GitHub",
+        "meta": "github.com/benchlinelabs/InSAR · Licencia MIT",
+        "url": "https://github.com/benchlinelabs/InSAR"
+      }
+    ]
   }
 ]
